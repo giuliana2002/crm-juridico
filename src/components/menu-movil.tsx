@@ -11,10 +11,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import type { Perfil } from "@/features/acceso/perfil";
+import { Cuenta } from "./cuenta";
 import { Marca } from "./marca";
 import { Navegacion } from "./navegacion";
 
-export function MenuMovil() {
+export function MenuMovil({ perfil }: { perfil: Perfil }) {
   const [abierto, setAbierto] = useState(false);
 
   return (
@@ -39,6 +41,7 @@ export function MenuMovil() {
           </div>
           <SheetDescription className="sr-only">Secciones de la aplicación</SheetDescription>
           <Navegacion alNavegar={() => setAbierto(false)} />
+          <Cuenta perfil={perfil} />
         </SheetContent>
       </Sheet>
     </header>
