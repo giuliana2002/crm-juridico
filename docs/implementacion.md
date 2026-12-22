@@ -69,10 +69,10 @@ tests/e2e/                  recorridos en el navegador
 
 **Produce:** `formatearFecha(iso: string): string` en `src/lib/fechas.ts`; estructura de pantallas con menú; comandos `lint`, `typecheck`, `test`, `test:e2e` y `build`.
 
-- [ ] Crear el proyecto Next.js con TypeScript, ESLint, Tailwind, `src/` y App Router; añadir shadcn/ui, Vitest y Playwright.
-- [ ] Prueba: `formatearFecha("2026-12-30")` devuelve `"30/12/2026"`. Comprobar que falla, implementarla y comprobar que pasa.
-- [ ] Definir colores, tipografía y menú lateral: Inicio, Clientes, Expedientes, Documentos y Plazos. En el móvil, el menú se abre con un botón.
-- [ ] Añadir en GitHub Actions las comprobaciones de cada pull request.
+- [x] Crear el proyecto Next.js con TypeScript, ESLint, Tailwind, `src/` y App Router; añadir shadcn/ui, Vitest y Playwright.
+- [x] Prueba: `formatearFecha("2026-12-30")` devuelve `"30/12/2026"`. Comprobar que falla, implementarla y comprobar que pasa.
+- [x] Definir colores, tipografía y menú lateral: Inicio, Clientes, Expedientes, Documentos y Plazos. En el móvil, el menú se abre con un botón.
+- [x] Añadir en GitHub Actions las comprobaciones de cada pull request.
 - [ ] Conectar Vercel con el repositorio y comprobar que la dirección de prueba abre.
 
 ## Tarea 2. `feat/acceso`
