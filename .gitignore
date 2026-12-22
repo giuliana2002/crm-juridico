@@ -1,0 +1,24 @@
+# Dependencias y compilación
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Claves
+.env*
+!.env.example
+
+# Pruebas
+coverage/
+test-results/
+playwright-report/
+playwright/.auth/
+
+# Herramientas
+.vercel/
+supabase/.temp/
+supabase/.branches/
+.claude/settings.local.json
+.DS_Store
+*.log
