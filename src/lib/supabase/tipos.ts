@@ -45,7 +45,9 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "crear_despacho":
+{ Args: { "nombre_despacho": string,"nombre_persona": string }; Returns: string
+                           }
           }
           Enums: {
             [_ in never]: never

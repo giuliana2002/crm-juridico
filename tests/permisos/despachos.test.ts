@@ -50,11 +50,37 @@ describe("permisos entre despachos", () => {
     expect(error?.code).toBe("42501");
   });
 
-  it("no se puede crear una cuenta desde fuera", async () => {
-    const { error } = await nuevoCliente().auth.signUp({
-      email: "intruso@example.com",
-      password: "una-clave-larga-123",
+  it("quien se registra crea un despacho propio y solo ve ese", async () => {
+    const nuevo = nuevoCliente();
+    const email = `registro-${crypto.randomUUID()}@example.com`;
+    const alta = await nuevo.auth.signUp({ email, password: "una-clave-larga-123" });
+    expect(alta.error).toBeNull();
+    expect((await nuevo.from("despachos").select("id")).data).toEqual([]);
+
+    const datos = { nombre_despacho: "Despacho nuevo", nombre_persona: "Persona nueva" };
+    const envios = await Promise.all([
+      nuevo.rpc("crear_despacho", datos),
+      nuevo.rpc("crear_despacho", datos),
+    ]);
+    expect(envios.map(({ error }) => error)).toEqual([null, null]);
+    expect(envios[0].data).toBe(envios[1].data);
+    expect((await nuevo.from("despachos").select("id")).data).toEqual([{ id: envios[0].data }]);
+    expect((await nuevo.from("perfiles").select("nombre")).data).toEqual([
+      { nombre: "Persona nueva" },
+    ]);
+
+    const admin = createClient(url, process.env.SUPABASE_SECRET_KEY!, {
+      auth: { persistSession: false },
     });
-    expect(error?.code).toBe("signup_disabled");
+    expect((await admin.auth.admin.deleteUser(alta.data.user!.id)).error).toBeNull();
+    expect((await admin.from("despachos").delete().eq("id", envios[0].data)).error).toBeNull();
+  });
+
+  it("sin sesión no se puede crear un despacho", async () => {
+    const { error } = await nuevoCliente().rpc("crear_despacho", {
+      nombre_despacho: "Intruso",
+      nombre_persona: "Intruso",
+    });
+    expect(error?.code).toBe("42501");
   });
 });
