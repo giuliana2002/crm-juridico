@@ -5,7 +5,27 @@ export type Database = {
   
   "public": {
           Tables: {
-            "despachos": {
+            "clientes": {
+                  Row: {
+                    "actualizado_en": string,"busqueda": string,"creado_en": string,"despacho_id": string,"direccion": string | null,"email": string | null,"estado": Database["public"]['Enums']["estado_cliente"],"id": string,"nif": string | null,"nombre": string,"notas": string | null,"telefono": string | null,"tipo": Database["public"]['Enums']["tipo_cliente"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"busqueda"?: never,"creado_en"?: string,"despacho_id"?: string,"direccion"?: string | null,"email"?: string | null,"estado"?: Database["public"]['Enums']["estado_cliente"],"id"?: string,"nif"?: string | null,"nombre": string,"notas"?: string | null,"telefono"?: string | null,"tipo"?: Database["public"]['Enums']["tipo_cliente"]
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"busqueda"?: never,"creado_en"?: string,"despacho_id"?: string,"direccion"?: string | null,"email"?: string | null,"estado"?: Database["public"]['Enums']["estado_cliente"],"id"?: string,"nif"?: string | null,"nombre"?: string,"notas"?: string | null,"telefono"?: string | null,"tipo"?: Database["public"]['Enums']["tipo_cliente"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clientes_despacho_id_fkey"
+      columns: ["despacho_id"]
+isOneToOne: false
+      referencedRelation: "despachos"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"despachos": {
                   Row: {
                     "creado_en": string,"id": string,"nombre": string
                   }
@@ -48,7 +68,7 @@ isOneToOne: false
             [_ in never]: never
           }
           Enums: {
-            [_ in never]: never
+            "estado_cliente": "activo"|"potencial"|"inactivo","tipo_cliente": "fisica"|"juridica"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -164,7 +184,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            
+            "estado_cliente": ["activo", "potencial", "inactivo"],"tipo_cliente": ["fisica", "juridica"]
           }
         }
 } as const
