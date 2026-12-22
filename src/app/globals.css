@@ -23,7 +23,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-cartulina: var(--cartulina);
+  --color-dorado: var(--dorado);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
   --radius-sm: calc(var(--radius) * 0.6);
@@ -32,29 +34,31 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Mesa verde grisácea, hoja blanca encima y amarillo de carpetilla para señalar. */
+/* Colores de despachator.com: azul marino, dorado y grises azulados. */
 :root {
-  --background: #d9e5df;
-  --foreground: #14261f;
+  --background: #f5f7fb;
+  --foreground: #0b1f3a;
   --card: #ffffff;
-  --card-foreground: #14261f;
+  --card-foreground: #0b1f3a;
   --popover: #ffffff;
-  --popover-foreground: #14261f;
-  --primary: #0f5a45;
+  --popover-foreground: #0b1f3a;
+  --primary: #0b1f3a;
   --primary-foreground: #ffffff;
-  --secondary: #eaf1ed;
-  --secondary-foreground: #14261f;
-  --muted: #eef3f0;
-  --muted-foreground: #50635a;
-  --accent: #eaf1ed;
-  --accent-foreground: #14261f;
+  --secondary: #e4e9f0;
+  --secondary-foreground: #0b1f3a;
+  --muted: #f4f6f9;
+  --muted-foreground: #4b5c78;
+  --accent: #e4e9f0;
+  --accent-foreground: #0b1f3a;
   --destructive: #b3261e;
-  --border: #cbd8d1;
-  --input: #84978d;
-  --ring: #0f5a45;
-  --cartulina: #f4c542;
-  --sidebar-foreground: #2b4238;
-  --sidebar-accent: #c8d9d1;
+  --border: #dfe5ed;
+  --input: #8493a8;
+  --ring: #0b1f3a;
+  --dorado: #c9a227;
+  --sidebar: #08172c;
+  --sidebar-foreground: #d8dce3;
+  --sidebar-accent: #17294a;
+  --sidebar-ring: #e3c574;
   --radius: 0.625rem;
 }
 
@@ -70,7 +74,7 @@
 /* La sección activa es la pestaña de la hoja: se une a ella con una curva. */
 @utility pestana {
   position: relative;
-  box-shadow: inset 5px 0 0 var(--cartulina);
+  box-shadow: inset 5px 0 0 var(--dorado);
 
   &::before,
   &::after {
