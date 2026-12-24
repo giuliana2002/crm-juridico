@@ -1,11 +1,68 @@
 # CRM jurídico
 
-Aplicación web para que un despacho de abogados gestione sus clientes, expedientes y archivos. En desarrollo.
+Aplicación web para que un despacho pequeño tenga en un solo sitio sus clientes, expedientes, documentos y plazos.
 
-- [Plan: alcance, tecnologías, ramas y fechas](docs/plan.md)
-- [Plan de implementación](docs/implementacion.md)
+Resuelve un problema concreto: **llama un cliente y nadie encuentra sus papeles ni sabe en qué punto está su asunto.** Aquí se pulsa Ctrl+K, se escribe su nombre o su teléfono y aparecen su ficha, sus expedientes y sus documentos.
 
-Todos los datos de ejemplo son ficticios.
+**Web:** https://crm-juridico-ivory.vercel.app. El usuario de prueba y su contraseña van en el mensaje de entrega.
+
+Todos los datos son ficticios: personas, empresas, juzgados y documentos.
+
+## Qué se puede hacer
+
+- **Clientes:** crear, editar y buscar por nombre, teléfono, NIF o correo. La ficha reúne sus asuntos, sus documentos y qué conviene saber antes de llamarle.
+- **Expedientes:** cada uno es una carpeta ligada a un cliente, con su fase, los datos del juzgado, lo que toca hacer y todo lo que ha pasado.
+- **Documentos:** se suben arrastrándolos a un cliente o a un expediente, hasta 50 MB cada uno. Se buscan por archivo, cliente o asunto, y los PDF y las imágenes se ven sin descargarlos.
+- **Plazos y tareas:** ordenados por urgencia, con los vencidos primero. Inicio enseña lo más urgente y los próximos diez días.
+- **Buscador general** desde cualquier pantalla, sin que importen tildes ni espacios.
+
+Funciona en ordenador y en móvil.
+
+## Cómo está hecho
+
+Next.js y TypeScript, publicados en Vercel. Supabase pone la base de datos, el inicio de sesión y el almacén de archivos, en la Unión Europea. Todo con planes gratuitos.
+
+```
+src/app/         páginas y direcciones
+src/features/    una carpeta por parte: acceso, clientes, expedientes, documentos, plazos y búsqueda
+src/components/  piezas comunes: formularios, menú y paginación
+src/lib/         fechas, validación, búsqueda y conexión con Supabase
+supabase/        tablas y permisos, en migraciones
+scripts/         datos ficticios
+tests/           pruebas de permisos y recorridos en el navegador
+```
+
+Cada parte se hizo en su rama y tiene su pull request. El porqué de cada decisión está en el [plan](docs/plan.md) y los pasos, en el [plan de implementación](docs/implementacion.md).
+
+### Seguridad
+
+- Los permisos están en la base de datos: cada tabla comprueba el despacho de quien pregunta. Aunque fallara una pantalla, no se verían datos de otro despacho.
+- Los archivos están en un almacén privado y se abren con enlaces que caducan a los cinco minutos.
+- La actividad de un expediente no se puede editar ni borrar. Los clientes no se borran: pasan a inactivos.
+- Las claves están en variables de entorno, fuera del repositorio.
+
+## Herramientas de IA
+
+Todo el proyecto se ha hecho con **Claude Code**, de Anthropic:
+
+- **Planificar:** comparar tecnologías, repartir el trabajo en ramas y decidir qué dejar fuera.
+- **Diseñar:** estudiar otros programas para despachos y preparar una maqueta, corregida varias veces antes de programar.
+- **Programar:** escribir el código, las tablas y los permisos.
+- **Comprobar:** escribir y ejecutar las pruebas, y revisar capturas de cada pantalla en ordenador y móvil.
+- **Datos y textos:** inventar los datos de prueba y redactar esta documentación.
+
+Las decisiones de alcance, plazos y diseño las ha tomado Giuliana. La aplicación publicada no envía datos a ninguna IA.
+
+## Mejoras pendientes
+
+- Registro de abogados y clientes con código de invitación o solicitud, y lista de espera.
+- Lectura de documentos con IA: resumen, partes y fechas, siempre con confirmación del abogado antes de crear un plazo.
+- Avisos de plazos por correo.
+- Quitar un documento subido por error. Hoy no se puede.
+- Reanudar subidas grandes si se corta la conexión. Hoy se reintentan desde el principio.
+- Buscar dentro del texto de los documentos.
+
+La aplicación no calcula plazos procesales: la fecha la pone el abogado.
 
 ## Ponerlo en marcha
 

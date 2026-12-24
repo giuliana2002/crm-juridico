@@ -209,7 +209,9 @@ isOneToOne: false
                 }
           }
           Functions: {
-            [_ in never]: never
+            "latido":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           }
           }
           Enums: {
             "estado_cliente": "activo"|"potencial"|"inactivo","estado_documento": "pendiente"|"listo","estado_expediente": "abierto"|"cerrado"|"archivado","fase_expediente": "estudio"|"reclamacion"|"demanda"|"juicio"|"sentencia","materia": "laboral"|"familia"|"civil"|"penal"|"administrativo"|"otra","tipo_actuacion": "llamada"|"correo"|"reunion"|"escrito"|"nota"|"fase","tipo_cliente": "fisica"|"juridica","tipo_plazo": "plazo"|"vista"|"tarea"
