@@ -1,4 +1,5 @@
 import { Navegacion } from "@/components/navegacion";
+import { VentanaBusqueda } from "@/features/busqueda/ventana";
 import { obtenerPerfil } from "@/features/acceso/perfil";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
@@ -14,6 +15,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       </a>
       {children}
       <Navegacion />
+      <VentanaBusqueda />
     </div>
   );
 }

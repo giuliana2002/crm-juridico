@@ -166,6 +166,14 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"expedientes_buscables": {
+                  Row: {
+                    "actualizado_en": string,"busqueda": string | null,"cliente": string,"estado": Database["public"]['Enums']["estado_expediente"],"id": string,"materia": Database["public"]['Enums']["materia"],"referencia": string,"titulo": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Functions: {
