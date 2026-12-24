@@ -7,14 +7,14 @@ export type Database = {
           Tables: {
             "clientes": {
                   Row: {
-                    "actualizado_en": string,"busqueda": string,"creado_en": string,"despacho_id": string,"direccion": string | null,"email": string | null,"estado": Database["public"]['Enums']["estado_cliente"],"id": string,"nif": string | null,"nombre": string,"notas": string | null,"telefono": string | null,"tipo": Database["public"]['Enums']["tipo_cliente"]
+                    "actualizado_en": string,"busqueda": string,"conflicto_revisado_en": string | null,"consentimiento_en": string | null,"creado_en": string,"despacho_id": string,"direccion": string | null,"email": string | null,"estado": Database["public"]['Enums']["estado_cliente"],"id": string,"nif": string | null,"nombre": string,"notas": string | null,"origen": string | null,"telefono": string | null,"tipo": Database["public"]['Enums']["tipo_cliente"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "actualizado_en"?: string,"busqueda"?: never,"creado_en"?: string,"despacho_id"?: string,"direccion"?: string | null,"email"?: string | null,"estado"?: Database["public"]['Enums']["estado_cliente"],"id"?: string,"nif"?: string | null,"nombre": string,"notas"?: string | null,"telefono"?: string | null,"tipo"?: Database["public"]['Enums']["tipo_cliente"]
+                    "actualizado_en"?: string,"busqueda"?: never,"conflicto_revisado_en"?: string | null,"consentimiento_en"?: string | null,"creado_en"?: string,"despacho_id"?: string,"direccion"?: string | null,"email"?: string | null,"estado"?: Database["public"]['Enums']["estado_cliente"],"id"?: string,"nif"?: string | null,"nombre": string,"notas"?: string | null,"origen"?: string | null,"telefono"?: string | null,"tipo"?: Database["public"]['Enums']["tipo_cliente"]
                   }
                   Update: {
-                    "actualizado_en"?: string,"busqueda"?: never,"creado_en"?: string,"despacho_id"?: string,"direccion"?: string | null,"email"?: string | null,"estado"?: Database["public"]['Enums']["estado_cliente"],"id"?: string,"nif"?: string | null,"nombre"?: string,"notas"?: string | null,"telefono"?: string | null,"tipo"?: Database["public"]['Enums']["tipo_cliente"]
+                    "actualizado_en"?: string,"busqueda"?: never,"conflicto_revisado_en"?: string | null,"consentimiento_en"?: string | null,"creado_en"?: string,"despacho_id"?: string,"direccion"?: string | null,"email"?: string | null,"estado"?: Database["public"]['Enums']["estado_cliente"],"id"?: string,"nif"?: string | null,"nombre"?: string,"notas"?: string | null,"origen"?: string | null,"telefono"?: string | null,"tipo"?: Database["public"]['Enums']["tipo_cliente"]
                   }
                   Relationships: [
                     {

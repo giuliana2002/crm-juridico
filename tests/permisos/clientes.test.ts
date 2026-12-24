@@ -66,14 +66,20 @@ describe("clientes", () => {
   });
 
   it("señala cada campo incorrecto", async () => {
-    const datos = { id: nuevoId(), nombre: " ", nif: "12345678A", email: "sin-arroba", telefono: "12" };
+    const datos = { id: nuevoId(), nombre: " ", nif: "12345678A", email: "sin-arroba", telefono: "12", consentimiento_en: "2026-02-30" };
     const resultado = await guardarCliente(a, datos, { nuevo: true });
     expect(resultado.ok ? [] : Object.keys(resultado.errores).sort()).toEqual([
+      "consentimiento_en",
       "email",
       "nif",
       "nombre",
       "telefono",
     ]);
+  });
+
+  it("una dirección inventada no encuentra ningún cliente", async () => {
+    expect(await obtenerCliente(a, "no-es-un-id")).toBeNull();
+    expect(await obtenerCliente(a, nuevoId())).toBeNull();
   });
 
   it("al editar se cambian los datos y se pueden vaciar", async () => {

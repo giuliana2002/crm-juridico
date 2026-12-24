@@ -26,6 +26,9 @@ create table public.clientes (
   telefono text check (char_length(telefono) <= 40),
   direccion text check (char_length(direccion) <= 300),
   notas text check (char_length(notas) <= 5000),
+  origen text check (char_length(origen) <= 200),
+  consentimiento_en date,
+  conflicto_revisado_en date,
   creado_en timestamptz not null default now(),
   actualizado_en timestamptz not null default now(),
   busqueda text not null generated always as (
@@ -64,9 +67,11 @@ revoke all on public.clientes from anon, authenticated;
 grant all on public.clientes to service_role;
 grant select on public.clientes to authenticated;
 -- Sin `despacho_id`: un cliente no se puede mover de despacho. Sin borrado: se pasa a inactivo.
-grant insert (id, tipo, estado, nombre, nif, email, telefono, direccion, notas)
+grant insert (id, tipo, estado, nombre, nif, email, telefono, direccion, notas,
+  origen, consentimiento_en, conflicto_revisado_en)
   on public.clientes to authenticated;
-grant update (tipo, estado, nombre, nif, email, telefono, direccion, notas)
+grant update (tipo, estado, nombre, nif, email, telefono, direccion, notas,
+  origen, consentimiento_en, conflicto_revisado_en)
   on public.clientes to authenticated;
 
 create policy "Ver los clientes del despacho" on public.clientes

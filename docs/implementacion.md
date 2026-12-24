@@ -92,8 +92,8 @@ tests/e2e/                  recorridos en el navegador
 - [x] Pruebas de NIF: `12345678Z` y `X1234567L` son válidos; `12345678A` no lo es; `" 12345678-z "` se normaliza a `12345678Z`. Admitir también el CIF.
 - [x] Prueba de búsqueda: `normalizarBusqueda("García ")` devuelve `"garcia"`.
 - [x] Migración de `clientes` con permisos, NIF único por despacho e índice de búsqueda sin tildes.
-- [ ] Pruebas en navegador: crear, editar y encontrar un cliente por nombre sin tilde, NIF y teléfono con espacios; un NIF repetido muestra «Ya existe un cliente con este NIF»; una doble pulsación crea una sola ficha.
-- [ ] Implementar listado, ficha y formulario. Solo el nombre es obligatorio.
+- [x] Pruebas en navegador: crear, editar y encontrar un cliente por nombre sin tilde, NIF y teléfono con espacios; un NIF repetido muestra «Ya existe un cliente con este NIF»; una doble pulsación crea una sola ficha.
+- [x] Implementar listado, ficha y formulario. Solo el nombre es obligatorio.
 
 ## Tarea 4. `feat/expedientes`
 

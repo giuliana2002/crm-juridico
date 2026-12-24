@@ -1,13 +1,15 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { z } from "zod";
 import { terminosBusqueda } from "@/lib/busqueda";
 import type { Database } from "@/lib/supabase/tipos";
 import { esquemaCliente, type CampoCliente, type DatosCliente } from "./validacion";
 
 type Supabase = SupabaseClient<Database>;
 
+export type ErroresCliente = Partial<Record<CampoCliente | "general", string>>;
 export type ResultadoCliente =
   | { ok: true; id: string }
-  | { ok: false; errores: Partial<Record<CampoCliente | "general", string>> };
+  | { ok: false; errores: ErroresCliente };
 
 const RESUMEN = "id, nombre, tipo, estado, nif, email, telefono";
 export const CLIENTES_POR_PAGINA = 50;
@@ -23,7 +25,7 @@ export async function guardarCliente(
 ): Promise<ResultadoCliente> {
   const revision = esquemaCliente.safeParse(datos);
   if (!revision.success) {
-    const errores: Partial<Record<CampoCliente | "general", string>> = {};
+    const errores: ErroresCliente = {};
     for (const { path, message } of revision.error.issues) {
       errores[(path[0] as CampoCliente | undefined) ?? "general"] ??= message;
     }
@@ -50,9 +52,12 @@ export async function guardarCliente(
 }
 
 export async function obtenerCliente(supabase: Supabase, id: string) {
+  if (!z.uuid().safeParse(id).success) return null;
   const { data, error } = await supabase
     .from("clientes")
-    .select(`${RESUMEN}, direccion, notas, creado_en, actualizado_en`)
+    .select(
+      `${RESUMEN}, direccion, notas, origen, consentimiento_en, conflicto_revisado_en, creado_en`,
+    )
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error("No se ha podido leer el cliente.", { cause: error });
@@ -73,3 +78,6 @@ export async function buscarClientes(supabase: Supabase, texto = "", pagina = 0)
   if (error) throw new Error("No se han podido buscar los clientes.", { cause: error });
   return { clientes: data, total: count ?? 0 };
 }
+
+export type ResumenCliente = Awaited<ReturnType<typeof buscarClientes>>["clientes"][number];
+export type FichaCliente = NonNullable<Awaited<ReturnType<typeof obtenerCliente>>>;

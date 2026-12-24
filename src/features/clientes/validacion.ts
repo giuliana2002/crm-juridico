@@ -10,6 +10,11 @@ const opcional = (maximo: number, mensaje: string) =>
     .nullish()
     .transform((valor) => valor ?? null);
 
+const fecha = z
+  .union([z.literal(""), z.iso.date("La fecha no es correcta.")], "La fecha no es correcta.")
+  .nullish()
+  .transform((valor) => valor || null);
+
 export const esquemaCliente = z.object({
   id: z.uuid(),
   tipo: z.enum(["fisica", "juridica"]).default("fisica"),
@@ -29,7 +34,10 @@ export const esquemaCliente = z.object({
     "El teléfono debe tener al menos 9 cifras.",
   ),
   direccion: opcional(300, "La dirección es demasiado larga."),
-  notas: opcional(5000, "Las notas son demasiado largas."),
+  notas: opcional(5000, "El texto es demasiado largo."),
+  origen: opcional(200, "El texto es demasiado largo."),
+  consentimiento_en: fecha,
+  conflicto_revisado_en: fecha,
 });
 
 export type DatosCliente = z.input<typeof esquemaCliente>;
