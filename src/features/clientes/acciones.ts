@@ -2,7 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
+import { buscarConflictos, type Conflictos } from "./conflictos";
 import { guardarCliente, type ErroresCliente } from "./datos";
 import type { DatosCliente } from "./validacion";
 
@@ -20,4 +22,17 @@ export async function guardar(
 
   revalidatePath("/clientes", "layout");
   redirect(`/clientes/${resultado.id}`);
+}
+
+const esquemaConflicto = z.object({
+  clienteId: z.uuid().optional(),
+  cliente: z.string().max(200).optional(),
+  contrario: z.string().max(200).optional(),
+});
+
+/** Se llama mientras se rellena un formulario, antes de aceptar el asunto. */
+export async function mirarConflictos(
+  datos: z.input<typeof esquemaConflicto>,
+): Promise<Conflictos> {
+  return buscarConflictos(await crearClienteServidor(), esquemaConflicto.parse(datos));
 }

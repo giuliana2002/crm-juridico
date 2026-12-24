@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { cache, ViewTransition } from "react";
 import { Cabecera } from "@/components/cabecera";
 import { Pantalla } from "@/components/pantalla";
+import { AvisoConflicto } from "@/features/clientes/aviso-conflicto";
+import { buscarConflictos, type Conflictos } from "@/features/clientes/conflictos";
 import { buscarDocumentos } from "@/features/documentos/datos";
 import { Documentos } from "@/features/documentos/hojas";
 import { cambiarFase } from "@/features/expedientes/acciones";
@@ -57,14 +59,19 @@ export default async function ExpedientePage({
   const parte: Parte =
     typeof pedida === "string" && Object.hasOwn(partes, pedida) ? (pedida as Parte) : "resumen";
   const supabase = await crearClienteServidor();
-  const [actividad, { documentos, total }, pendientes, hechos] = await Promise.all([
+  const { clientes: cliente } = expediente;
+  const [actividad, { documentos, total }, pendientes, hechos, conflictos] = await Promise.all([
     listarActuaciones(supabase, expediente.id),
     buscarDocumentos(supabase, { expedienteId: expediente.id }),
     listarPlazos(supabase, { expedienteId: expediente.id }),
     listarPlazos(supabase, { expedienteId: expediente.id, hechos: true, limite: 50 }),
+    buscarConflictos(supabase, {
+      clienteId: cliente.id,
+      cliente: cliente.nombre,
+      contrario: expediente.contrario,
+    }),
   ]);
   const proximo = pendientes.plazos.at(0);
-  const { clientes: cliente } = expediente;
 
   return (
     <Pantalla>
@@ -174,7 +181,11 @@ export default async function ExpedientePage({
                   <ViewTransition key={parte} enter="pestana" exit="pestana" default="none">
                     <div>
                       {parte === "resumen" && (
-                        <Resumen expediente={expediente} ultima={actividad.at(0)} />
+                        <Resumen
+                          expediente={expediente}
+                          ultima={actividad.at(0)}
+                          conflictos={conflictos}
+                        />
                       )}
                       {parte === "plazos" && (
                         <Plazos
@@ -244,9 +255,11 @@ type Actuaciones = Awaited<ReturnType<typeof listarActuaciones>>;
 function Resumen({
   expediente,
   ultima,
+  conflictos,
 }: {
   expediente: FichaExpediente;
   ultima?: Actuaciones[number];
+  conflictos: Conflictos;
 }) {
   const datos = [
     ["Procedimiento", expediente.procedimiento],
@@ -261,6 +274,9 @@ function Resumen({
   return (
     <div className="grid gap-10 lg:grid-cols-[2fr_1fr] lg:gap-16">
       <div className="min-w-0">
+        <div className="mb-7 empty:hidden">
+          <AvisoConflicto conflictos={conflictos} />
+        </div>
         <section className="aviso rounded-[1.625rem] p-6">
           <h2 className="font-titulo text-2xl font-medium">Lo último</h2>
           <p className="mt-2 line-clamp-6 text-xl leading-relaxed whitespace-pre-line wrap-anywhere">
