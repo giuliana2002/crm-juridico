@@ -16,6 +16,7 @@ Todos los datos son ficticios: personas, empresas, juzgados y documentos.
 - **Plazos y tareas:** ordenados por urgencia, con los vencidos primero. Inicio enseña lo más urgente y los próximos diez días.
 - **Quién puede entrar:** la administración acepta o rechaza solicitudes, invita con códigos de un solo uso y quita accesos. Quien necesita un abogado deja su nombre, su teléfono y cuándo llamarle. Cada cliente ve solo por dónde van sus asuntos.
 - **Perfiles:** cada abogado pone su foto, sus datos y si está en línea, no disponible o de vacaciones, con quién atiende mientras. Cada cliente completa su foto, su DNI y sus datos, que solo ve su despacho.
+- **A gusto de cada uno:** el despacho pone su nombre, logotipo, color y saludo; cada abogado, su fondo, el orden de las carpetas y con cuántos días se destaca un plazo; cada cliente, el tamaño de la letra, el fondo, cómo se le llama y cómo prefiere que le avisen.
 - **Buscador general** desde cualquier pantalla, sin que importen tildes ni espacios.
 
 Funciona en ordenador y en móvil.
@@ -58,7 +59,7 @@ Las decisiones de alcance, plazos y diseño las ha tomado Giuliana. La aplicaci�
 ## Mejoras pendientes
 
 - Lectura de documentos con IA: resumen, partes y fechas, siempre con confirmación del abogado antes de crear un plazo.
-- Avisos de plazos por correo.
+- Avisos por correo. Por ahora, lo que elige el cliente se ve en su ficha y el despacho le avisa a mano.
 - Quitar un documento subido por error. Hoy no se puede.
 - Reanudar subidas grandes si se corta la conexión. Hoy se reintentan desde el principio.
 - Buscar dentro del texto de los documentos.

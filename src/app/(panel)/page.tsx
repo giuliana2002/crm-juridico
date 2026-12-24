@@ -12,7 +12,15 @@ import { Volver } from "@/features/navegacion/volver";
 import { listarPlazos, type Plazo } from "@/features/plazos/datos";
 import { DiezDias } from "@/features/plazos/diez-dias";
 import { BotonMarcar, fechaYHora } from "@/features/plazos/lista";
-import { cuandoEs, estadoPlazo, formatearFecha, hoy, saludo, sumarDias } from "@/lib/fechas";
+import {
+  cuandoEs,
+  diasHasta,
+  estadoPlazo,
+  formatearFecha,
+  hoy,
+  saludo,
+  sumarDias,
+} from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Inicio" };
@@ -38,13 +46,13 @@ function resumen(plazos: Plazo[]): string {
 
 export default async function InicioPage() {
   const supabase = await crearClienteServidor();
-  const [perfil, { expedientes }, { plazos }] = await Promise.all([
-    obtenerPerfil(),
-    listarExpedientes(supabase, { estado: "abierto" }),
+  const perfil = await obtenerPerfil();
+  const [{ expedientes }, { plazos }] = await Promise.all([
+    listarExpedientes(supabase, { estado: "abierto", orden: perfil.orden }),
     listarPlazos(supabase),
   ]);
   const esperando = perfil.papel === "administracion" ? await contarPendientes() : 0;
-  const primero = plazos.at(0);
+  const primero = plazos.slice(0, 1).find(({ fecha }) => diasHasta(fecha) <= perfil.avisoDias);
   const dia = hoy();
 
   return (

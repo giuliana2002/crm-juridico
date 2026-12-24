@@ -150,7 +150,7 @@ describe("quién entra al despacho", () => {
   it("un código sirve una vez, y da el papel con el que se creó", async () => {
     const codigo = await invitar("abogado");
     expect(codigo).toMatch(/^AB-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/);
-    expect((await clienteSinSesion().rpc("mirar_codigo", { codigo })).data).toEqual([
+    expect((await clienteSinSesion().rpc("mirar_codigo", { codigo })).data).toMatchObject([
       { papel: "abogado", nombre: marca, despacho: "Robledo y Asociados" },
     ]);
     const primera = await cuentaNueva();

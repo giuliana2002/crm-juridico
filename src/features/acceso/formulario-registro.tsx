@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { Formulario } from "@/components/formulario";
 import { Button } from "@/components/ui/button";
+import { Logotipo } from "@/features/personalizar/marca-despacho";
 import { CampoCristal, ERROR_CRISTAL } from "./campo-cristal";
 import { MarcoAcceso } from "./marco";
 import { comprobarCodigo, crearCuenta, type Invitado } from "./registro";
@@ -65,6 +66,20 @@ function Cuenta({ invitado }: { invitado: Invitado }) {
 
   return (
     <MarcoAcceso titulo="Crea tu cuenta" texto={`Te ha invitado ${invitado.despacho}.`}>
+      <div
+        data-fondo={invitado.color}
+        className="mx-auto -mt-2 mb-7 grid max-w-md justify-items-center gap-3 text-center"
+      >
+        <Logotipo
+          id={invitado.despacho_id}
+          nombre={invitado.despacho}
+          logoEn={invitado.logo_en}
+          className="size-16 rounded-2xl text-2xl"
+        />
+        {invitado.papel === "cliente" && invitado.saludo && (
+          <p className="text-lg wrap-anywhere">{invitado.saludo}</p>
+        )}
+      </div>
       <Formulario accion={accion} estado={estado} className="mx-auto grid max-w-md gap-5">
         <input type="hidden" name="codigo" value={invitado.codigo} />
         <CampoCristal

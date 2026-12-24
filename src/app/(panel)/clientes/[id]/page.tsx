@@ -15,6 +15,7 @@ import { CarpetaPequena } from "@/features/expedientes/carpetas";
 import { listarExpedientes } from "@/features/expedientes/datos";
 import { Volver } from "@/features/navegacion/volver";
 import { cuentaDeCliente } from "@/features/perfiles/datos";
+import { CANALES } from "@/features/personalizar/opciones";
 import { formatearFecha } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
@@ -43,6 +44,8 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
     [cliente.tipo === "juridica" ? "CIF" : "NIF", cliente.nif],
     ["Dirección", cliente.direccion],
     ...(cliente.horario ? [["Prefiere que le llamen", HORARIOS[cliente.horario as Horario]]] : []),
+    ...(cuenta?.avisar_por ? [["Prefiere que le avisen por", CANALES[cuenta.avisar_por]]] : []),
+    ...(cuenta?.trato ? [["Quiere que le llamen", cuenta.trato]] : []),
     ...(cliente.nacido_en ? [["Nació el", formatearFecha(cliente.nacido_en)]] : []),
     ...(cliente.contacto ? [["También se puede llamar a", cliente.contacto]] : []),
     ["Llegó por", cliente.origen],

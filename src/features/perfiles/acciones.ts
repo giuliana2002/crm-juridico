@@ -65,7 +65,7 @@ export async function cambiarFoto(formulario: FormData): Promise<{ error?: strin
   const perfil = await buscarPerfil();
   if (!perfil) return { error: "Vuelve a entrar para cambiar la foto." };
   const supabase = await crearClienteServidor();
-  const foto = formulario.get("foto");
+  const foto = formulario.get("imagen");
 
   if (foto instanceof File) {
     const bytes = new Uint8Array(await foto.arrayBuffer());

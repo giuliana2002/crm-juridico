@@ -4,6 +4,7 @@ import { misAsuntos } from "@/features/accesos/datos";
 import { leerEquipo } from "@/features/perfiles/datos";
 import { FichaAbogado } from "@/features/perfiles/ficha-abogado";
 import { presenciaActual } from "@/features/perfiles/presencia";
+import { SALUDO } from "@/features/personalizar/opciones";
 import { ESTADOS, FASES, MATERIAS } from "@/features/expedientes/validacion";
 
 export const metadata: Metadata = { title: "Mi carpeta" };
@@ -16,12 +17,12 @@ export default async function MiCarpetaPage() {
   return (
     <>
       <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
-        Hola, {perfil.nombre.split(" ")[0]}
+        Hola, {perfil.trato ?? perfil.nombre.split(" ")[0]}
       </h1>
       <p className="mt-3 text-lg text-[#d8dfeb]">
         {asuntos.length === 0
           ? `${perfil.despacho} todavía no ha abierto tu asunto. Cuando lo haga, lo verás aquí.`
-          : `Así van tus asuntos en ${perfil.despacho}.`}
+          : (perfil.saludo ?? SALUDO)}
       </p>
       <div className="mt-9 grid items-start gap-9 lg:grid-cols-[1.7fr_1fr]">
         {asuntos.length > 0 && (

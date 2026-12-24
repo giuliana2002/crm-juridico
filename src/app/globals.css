@@ -71,6 +71,49 @@
   }
 }
 
+/* Fondos que se pueden elegir. Sin elegir, «noche». */
+:root,
+[data-fondo="noche"] {
+  --noche-1: #234f9f;
+  --noche-2: #17386f;
+  --noche-3: #0a1a38;
+  --noche-4: #050d1e;
+  --muestra: #1c3f99;
+}
+
+[data-fondo="bosque"] {
+  --noche-1: #1b6458;
+  --noche-2: #12463f;
+  --noche-3: #08282a;
+  --noche-4: #041416;
+  --muestra: #126b5f;
+}
+
+[data-fondo="vino"] {
+  --noche-1: #7d3058;
+  --noche-2: #4c1c3c;
+  --noche-3: #2c0f26;
+  --noche-4: #150712;
+  --muestra: #843468;
+}
+
+[data-fondo="grafito"] {
+  --noche-1: #4a5976;
+  --noche-2: #2c374e;
+  --noche-3: #1a2132;
+  --noche-4: #0c101a;
+  --muestra: #4a5977;
+}
+
+/* Letra más grande para quien lo elige: todo se mide en rem, así que crece la página entera. */
+html:has([data-letra="grande"]) {
+  font-size: 115%;
+}
+
+html:has([data-letra="enorme"]) {
+  font-size: 130%;
+}
+
 /* Superficies de la maqueta: luz arriba, sombra abajo. */
 @utility claro {
   background:
@@ -80,9 +123,14 @@
 
 @utility noche {
   background:
-    radial-gradient(1100px 760px at 92% -6%, #234f9f, transparent 70%),
-    radial-gradient(900px 700px at -8% 62%, #17386f, transparent 70%),
-    linear-gradient(180deg, #0a1a38, #050d1e);
+    radial-gradient(1100px 760px at 92% -6%, var(--noche-1), transparent 70%),
+    radial-gradient(900px 700px at -8% 62%, var(--noche-2), transparent 70%),
+    linear-gradient(180deg, var(--noche-3), var(--noche-4));
+}
+
+/* El color de un despacho o de un fondo, para siglas y muestras. */
+@utility muestra {
+  background: var(--muestra);
 }
 
 @utility hoja {

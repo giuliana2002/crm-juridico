@@ -4,6 +4,7 @@ import Link from "next/link";
 import { leerPagina, Paginacion } from "@/components/paginacion";
 import { Pagina } from "@/components/pagina";
 import { Button } from "@/components/ui/button";
+import { obtenerPerfil } from "@/features/acceso/perfil";
 import { Mesa } from "@/features/expedientes/carpetas";
 import { EXPEDIENTES_POR_PAGINA, listarExpedientes } from "@/features/expedientes/datos";
 import type { Estado } from "@/features/expedientes/validacion";
@@ -25,9 +26,11 @@ export default async function ExpedientesPage({ searchParams }: PageProps<"/expe
       ? parametros.estado
       : "abierto";
   const pagina = leerPagina(parametros.pagina);
+  const { orden } = await obtenerPerfil();
   const { expedientes, total } = await listarExpedientes(await crearClienteServidor(), {
     estado,
     pagina: pagina - 1,
+    orden: estado === "abierto" ? orden : undefined,
   });
   const paginas = Math.ceil(total / EXPEDIENTES_POR_PAGINA);
 

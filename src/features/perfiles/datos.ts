@@ -54,7 +54,7 @@ export async function cuentaDeCliente(clienteId: string) {
     await crearClienteServidor()
   )
     .from("perfiles")
-    .select("id, nombre, foto_en")
+    .select("id, nombre, foto_en, trato, avisar_por")
     .eq("cliente_id", clienteId)
     .eq("activo", true)
     .order("creado_en")

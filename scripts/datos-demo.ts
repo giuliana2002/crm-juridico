@@ -21,9 +21,10 @@ const supabase = createClient(leer("NEXT_PUBLIC_SUPABASE_URL"), leer("SUPABASE_S
 });
 
 const despachos = [
-  { id: "a0000000-0000-4000-8000-000000000001", nombre: "Robledo y Asociados", recibe_solicitudes: true },
+  { id: "a0000000-0000-4000-8000-000000000001", nombre: "Robledo y Asociados", recibe_solicitudes: true,
+    color: "noche", logo_en: null, saludo: "Estamos contigo. Aquí verás cómo va tu asunto." },
   // Solo sirve para comprobar que los despachos no se ven entre sí.
-  { id: "b0000000-0000-4000-8000-000000000001", nombre: "Bufete Marazul", recibe_solicitudes: false },
+  { id: "b0000000-0000-4000-8000-000000000001", nombre: "Bufete Marazul", recibe_solicitudes: false, color: "bosque", logo_en: null, saludo: null },
 ];
 
 const usuarios = [
@@ -541,7 +542,8 @@ for (const { email, ...perfil } of usuarios) {
   idsUsuarios.push(id);
   const { error } = await supabase.from("perfiles").upsert({
     id, activo: true, cliente_id: null, foto_en: null, presencia: "en_linea", vuelta_en: null,
-    suplente_id: null, ...perfil,
+    suplente_id: null, fondo: null, orden: "movimiento", aviso_dias: 7, trato: null, letra: "normal",
+    avisar_por: null, ...perfil,
   });
   if (error) throw error;
 }

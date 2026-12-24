@@ -4,7 +4,8 @@ import { buscarClientes, guardarCliente, obtenerCliente } from "@/features/clien
 import type { Database } from "@/lib/supabase/tipos";
 import { DESPACHO_B, entrar } from "./sesion";
 
-const marca = `prueba${Date.now()}`;
+// Con letra final: otro archivo puede empezar en el mismo milisegundo.
+const marca = `prueba${Date.now()}c`;
 const nombre = `García Peña ${marca}`;
 const nuevoId = () => crypto.randomUUID();
 

@@ -1,4 +1,4 @@
-import { CircleUserRound, LogOut, UserRoundCheck } from "lucide-react";
+import { Building2, CircleUserRound, LogOut, Palette, UserRoundCheck } from "lucide-react";
 import Link from "next/link";
 import { Foto } from "@/components/foto";
 import { salir } from "@/features/acceso/acciones";
@@ -52,6 +52,22 @@ export function Cuenta({
             {PRESENCIAS[perfil.presencia]}
           </span>
         </Link>
+        <Link
+          href="/espacio"
+          className="-mx-2 flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-secondary focus-visible:outline-3"
+        >
+          <Palette aria-hidden className="size-5" />
+          Mi espacio
+        </Link>
+        {pendientes !== undefined && (
+          <Link
+            href="/despacho"
+            className="-mx-2 flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-secondary focus-visible:outline-3"
+          >
+            <Building2 aria-hidden className="size-5" />
+            El despacho
+          </Link>
+        )}
         {pendientes !== undefined && (
           <Link
             href="/accesos"

@@ -22,8 +22,12 @@ describe("permisos entre despachos", () => {
     const cambio = await a.from("perfiles").update({ despacho_id: DESPACHO_B }).neq("nombre", "");
     expect(cambio.error?.code).toBe("42501");
 
-    const otro = await a.from("despachos").update({ nombre: "Cambiado" }).eq("id", DESPACHO_B);
-    expect(otro.error?.code).toBe("42501");
+    const otro = await a
+      .from("despachos")
+      .update({ nombre: "Cambiado" })
+      .eq("id", DESPACHO_B)
+      .select("id");
+    expect(otro.data).toEqual([]);
 
     const b = await entrar("otro@example.com");
     const { data } = await b.from("despachos").select("nombre");

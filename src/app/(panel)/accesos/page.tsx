@@ -15,6 +15,7 @@ import {
 } from "@/features/accesos/datos";
 import { FormularioInvitar } from "@/features/accesos/formulario-invitar";
 import { estadoInvitacion, HORARIOS, PAPELES, type Horario } from "@/features/accesos/validacion";
+import { Ajustes } from "@/features/personalizar/ajustes";
 import { formatearFecha } from "@/lib/fechas";
 
 export const metadata: Metadata = { title: "Quién puede entrar" };
@@ -29,6 +30,7 @@ export default async function AccesosPage() {
 
   return (
     <Pagina titulo="Quién puede entrar" oscura>
+      <Ajustes papel={perfil.papel} />
       <CodigoNuevo>
         <div className="hoja grid gap-x-12 gap-y-10 rounded-[1.75rem] p-5 text-foreground md:p-8 lg:grid-cols-[1.5fr_1fr]">
           <div className="grid content-start gap-10">
