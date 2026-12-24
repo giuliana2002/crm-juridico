@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import "./globals.css";
 
-// Distingue bien 0/O y 1/l/I, algo que importa al leer NIF y números de autos.
-const atkinson = Atkinson_Hyperlegible_Next({
-  subsets: ["latin"],
-  variable: "--font-atkinson",
-  adjustFontFallback: false,
-});
+const texto = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
+const titulos = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
 
 export const metadata: Metadata = {
   title: { default: "CRM jurídico", template: "%s | CRM jurídico" },
@@ -17,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={atkinson.variable}>
+    <html lang="es" className={`${texto.variable} ${titulos.variable}`}>
       <body>{children}</body>
     </html>
   );

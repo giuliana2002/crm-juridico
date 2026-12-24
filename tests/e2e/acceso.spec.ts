@@ -16,18 +16,15 @@ test("con datos incorrectos no se entra y se conserva el correo", async ({ page 
   await expect(page.getByLabel("Correo electrónico")).toHaveValue("demo@example.com");
 });
 
-test("se entra en la página pedida, y al salir vuelve a estar protegida", async ({
-  page,
-  isMobile,
-}) => {
+test("se entra en la página pedida, y al salir vuelve a estar protegida", async ({ page }) => {
   await page.goto("/clientes");
   await expect(page).toHaveURL(/\/login\?siguiente=%2Fclientes$/);
 
   await entrar(page, process.env.DEMO_PASSWORD!);
   await expect(page).toHaveURL(/\/clientes$/);
 
-  if (isMobile) await page.getByRole("button", { name: "Abrir menú" }).click();
-  await expect(page.getByText("Robledo y Asociados").locator("visible=true")).toBeVisible();
+  await page.getByRole("button", { name: "Cuenta de Lucía Robledo" }).click();
+  await expect(page.getByText("Robledo y Asociados")).toBeVisible();
   await page.getByRole("button", { name: "Cerrar sesión" }).click();
   await expect(page.getByRole("heading", { name: "Entra en tu despacho" })).toBeVisible();
 

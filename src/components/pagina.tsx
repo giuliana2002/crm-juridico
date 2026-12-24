@@ -1,9 +1,34 @@
-/** Título de una sección y, mientras no haya datos, qué aparecerá en ella. */
-export function Pagina({ titulo, vacio }: { titulo: string; vacio: string }) {
+import { obtenerPerfil } from "@/features/acceso/perfil";
+import { Cuenta } from "./cuenta";
+import { Marca } from "./marca";
+
+/** Página clara con el logotipo y la cuenta arriba. */
+export async function Pagina({
+  titulo,
+  accion,
+  children,
+}: {
+  titulo: string;
+  accion?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const perfil = await obtenerPerfil();
+
   return (
-    <>
-      <h1 className="text-3xl font-bold tracking-tight">{titulo}</h1>
-      <p className="mt-3 max-w-prose text-muted-foreground">{vacio}</p>
-    </>
+    <div className="mx-auto max-w-6xl px-5 pt-7 pb-36 md:px-12">
+      <header className="flex items-center justify-between gap-4">
+        <Marca />
+        <Cuenta perfil={perfil} />
+      </header>
+      <main id="contenido" tabIndex={-1} className="mt-10 outline-none md:mt-14">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+          <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight md:text-5xl">
+            {titulo}
+          </h1>
+          {accion}
+        </div>
+        <div className="mt-8">{children}</div>
+      </main>
+    </div>
   );
 }
