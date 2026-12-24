@@ -99,10 +99,10 @@ tests/e2e/                  recorridos en el navegador
 
 **Consume:** `obtenerCliente`. **Produce:** `guardarExpediente(datos)`, `obtenerExpediente(id)`, `listarExpedientes(filtros)` y `registrarActuacion(datos)` en `src/features/expedientes/`.
 
-- [ ] Migración de `expedientes` y `actuaciones` con permisos. La referencia es automática, `AAAA/NNN`, única por despacho.
-- [ ] Prueba: dos expedientes creados a la vez reciben referencias distintas.
-- [ ] Prueba en navegador: crear un expediente desde la ficha del cliente, cambiar su estado, anotar una llamada y verla como última actuación.
-- [ ] Implementar listado con filtros por estado y ficha con la cabecera «en qué punto está». Por defecto no se muestran los archivados ni los cerrados.
+- [x] Migración de `expedientes` y `actuaciones` con permisos. La referencia es automática, `AAAA/NNNN`, única por despacho.
+- [x] Prueba: dos expedientes creados a la vez reciben referencias distintas.
+- [x] Prueba en navegador: crear un expediente desde la ficha del cliente, cambiar su estado, anotar una llamada y verla como última actuación.
+- [x] Implementar listado con filtros por estado y ficha con la cabecera «en qué punto está». Por defecto no se muestran los archivados ni los cerrados.
 
 ## Tarea 5. `feat/archivos`
 

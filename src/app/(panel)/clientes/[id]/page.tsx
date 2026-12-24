@@ -1,10 +1,12 @@
-import { ChevronLeft, Mail, Phone } from "lucide-react";
+import { ChevronLeft, Mail, Phone, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Button } from "@/components/ui/button";
 import { obtenerCliente } from "@/features/clientes/datos";
+import { CarpetaPequena } from "@/features/expedientes/carpetas";
+import { listarExpedientes } from "@/features/expedientes/datos";
 import { formatearFecha } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
@@ -20,6 +22,10 @@ const estados = { activo: "Cliente", potencial: "Cliente potencial", inactivo: "
 export default async function ClientePage({ params }: PageProps<"/clientes/[id]">) {
   const cliente = await leer((await params).id);
   if (!cliente) notFound();
+
+  const { expedientes } = await listarExpedientes(await crearClienteServidor(), {
+    clienteId: cliente.id,
+  });
 
   const datos = [
     ["Correo", cliente.email],
@@ -98,9 +104,28 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
             {cliente.notas ?? "Apunta aquí a qué hora prefiere hablar o qué le preocupa."}
           </p>
         </section>
-        <section className="mt-10">
-          <h2 className="font-titulo text-2xl font-medium">Sus asuntos</h2>
-          <p className="mt-3 text-lg text-muted-foreground">Todavía no tiene expedientes.</p>
+        <section className="mt-10 max-w-3xl">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-titulo text-2xl font-medium">Sus asuntos</h2>
+            <Link
+              href={`/expedientes/nuevo?cliente=${cliente.id}`}
+              className="tinta flex h-12 items-center gap-2 rounded-[0.875rem] px-5 font-medium outline-offset-3 focus-visible:outline-3"
+            >
+              <Plus aria-hidden className="size-5" />
+              Nuevo expediente
+            </Link>
+          </div>
+          {expedientes.length > 0 ? (
+            <ul className="mt-5 grid gap-5 md:grid-cols-2">
+              {expedientes.map((expediente) => (
+                <li key={expediente.id}>
+                  <CarpetaPequena expediente={expediente} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-lg text-muted-foreground">Todavía no tiene expedientes.</p>
+          )}
         </section>
       </div>
     </main>

@@ -80,6 +80,79 @@ const clientes = [
   ...cliente,
 }));
 
+// El primero es el que se abre al entrar en Expedientes. La referencia la pone la base de datos.
+const expedientes = [
+  {
+    cliente: 1, titulo: "Despido de Elena Prieto", materia: "laboral", fase: "juicio",
+    abierto_en: "2026-09-24", procedimiento: "Despido disciplinario",
+    descripcion: "A Elena la despidieron por bajo rendimiento el 24 de septiembre, tras nueve años en la empresa. La carta no concreta ningún hecho. Pedimos que el despido se declare improcedente.",
+    pretension: "Readmisión o 18.900 €", contrario: "Distribuciones Inventadas SL",
+    juzgado: "Social n.º 99 de Madrid", autos: "912/2026", honorarios: "1.500 €, 400 € cobrados",
+    actuaciones: [
+      ["nota", "2026-09-24", "Primera visita. Trae la carta de despido y las nóminas de 2026."],
+      ["reunion", "2026-10-08", "Acto de conciliación, sin acuerdo."],
+      ["escrito", "2026-10-15", "Presentada la demanda por despido."],
+      ["correo", "2026-10-29", "El juzgado admite la demanda y señala juicio para el 3 de febrero a las 10:00."],
+      ["llamada", "2026-12-21", "Elena pregunta por el juicio. Le confirmo el día y la hora. Nos falta su evaluación de 2025."],
+    ],
+  },
+  {
+    cliente: 2, titulo: "Divorcio de Marta Iglesias", materia: "familia", fase: "demanda",
+    abierto_en: "2026-06-11", procedimiento: "Divorcio contencioso",
+    descripcion: "Marta quiere divorciarse y mantener la custodia compartida de sus dos hijos. No hay acuerdo sobre el uso de la vivienda.",
+    pretension: "Custodia compartida y uso de la vivienda", juzgado: "Familia n.º 99 de Getafe",
+    autos: "640/2026",
+    actuaciones: [
+      ["reunion", "2026-06-11", "Primera reunión. Quiere intentar un acuerdo antes de demandar."],
+      ["correo", "2026-09-03", "La otra parte rechaza la propuesta de convenio."],
+      ["escrito", "2026-11-19", "Presentada la demanda de divorcio."],
+    ],
+  },
+  {
+    cliente: 4, titulo: "Facturas impagadas de Talleres Quimera", materia: "civil", fase: "reclamacion",
+    abierto_en: "2026-10-20", procedimiento: "Reclamación de cantidad",
+    descripcion: "Un cliente del taller debe tres facturas de reparación de furgonetas. Reconoce la deuda, pero no paga.",
+    pretension: "7.420 € más intereses", contrario: "Transportes Imaginarios SL",
+    actuaciones: [
+      ["escrito", "2026-11-03", "Enviado un burofax con las tres facturas."],
+      ["llamada", "2026-12-16", "Rosa confirma que siguen sin pagar. Preparamos el monitorio."],
+    ],
+  },
+  {
+    cliente: 3, titulo: "Alcoholemia de Óscar Núñez", materia: "penal", fase: "estudio",
+    abierto_en: "2026-10-02", procedimiento: "Juicio rápido",
+    descripcion: "Control de alcoholemia al volver del trabajo. Asistencia en comisaría durante la guardia.",
+    actuaciones: [["nota", "2026-10-02", "Asistencia en la guardia. Pendiente de recibir el atestado."]],
+  },
+  {
+    cliente: 6, titulo: "Herencia de Carmen Vidal", materia: "civil", fase: "sentencia",
+    estado: "cerrado", abierto_en: "2025-01-15", procedimiento: "División de herencia",
+    descripcion: "Reparto de la herencia de su padre entre tres hermanos.",
+    actuaciones: [["escrito", "2025-11-28", "Sentencia firme. Entregada la copia a Carmen."]],
+  },
+].map(({ cliente, actuaciones, ...expediente }, posicion) => ({
+  fila: {
+    id: `e0000000-0000-4000-8000-${String(posicion + 1).padStart(12, "0")}`,
+    despacho_id: despachos[0].id,
+    cliente_id: clientes[cliente - 1].id,
+    estado: "abierto",
+    pretension: null,
+    contrario: null,
+    juzgado: null,
+    autos: null,
+    honorarios: null,
+    ...expediente,
+  },
+  actuaciones: actuaciones.map(([tipo, fecha, texto], orden) => ({
+    id: `d0000000-0000-4000-8000-${String((posicion + 1) * 100 + orden).padStart(12, "0")}`,
+    despacho_id: despachos[0].id,
+    expediente_id: `e0000000-0000-4000-8000-${String(posicion + 1).padStart(12, "0")}`,
+    tipo,
+    fecha,
+    texto,
+  })),
+}));
+
 async function guardarUsuario(email: string): Promise<string> {
   const { data: lista, error: errorLista } = await supabase.auth.admin.listUsers({ perPage: 1000 });
   if (errorLista) throw errorLista;
@@ -95,8 +168,10 @@ async function guardarUsuario(email: string): Promise<string> {
 const { error: errorDespachos } = await supabase.from("despachos").upsert(despachos);
 if (errorDespachos) throw errorDespachos;
 
+const idsUsuarios: string[] = [];
 for (const { email, nombre, despacho_id } of usuarios) {
   const id = await guardarUsuario(email);
+  idsUsuarios.push(id);
   const { error } = await supabase.from("perfiles").upsert({ id, nombre, despacho_id });
   if (error) throw error;
 }
@@ -104,6 +179,18 @@ for (const { email, nombre, despacho_id } of usuarios) {
 const { error: errorClientes } = await supabase.from("clientes").upsert(clientes);
 if (errorClientes) throw errorClientes;
 
+const { error: errorExpedientes } = await supabase
+  .from("expedientes")
+  .upsert(expedientes.map(({ fila }) => fila));
+if (errorExpedientes) throw errorExpedientes;
+
+const { error: errorActuaciones } = await supabase.from("actuaciones").upsert(
+  expedientes.flatMap(({ actuaciones }) =>
+    actuaciones.map((actuacion) => ({ ...actuacion, autor_id: idsUsuarios[0] })),
+  ),
+);
+if (errorActuaciones) throw errorActuaciones;
+
 console.log(
-  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios y ${clientes.length} clientes.`,
+  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios, ${clientes.length} clientes y ${expedientes.length} expedientes.`,
 );

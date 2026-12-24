@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { terminosBusqueda } from "@/lib/busqueda";
 import type { Database } from "@/lib/supabase/tipos";
+import { erroresPorCampo } from "@/lib/validacion";
 import { esquemaCliente, type CampoCliente, type DatosCliente } from "./validacion";
 
 type Supabase = SupabaseClient<Database>;
@@ -24,13 +25,7 @@ export async function guardarCliente(
   { nuevo }: { nuevo: boolean },
 ): Promise<ResultadoCliente> {
   const revision = esquemaCliente.safeParse(datos);
-  if (!revision.success) {
-    const errores: ErroresCliente = {};
-    for (const { path, message } of revision.error.issues) {
-      errores[(path[0] as CampoCliente | undefined) ?? "general"] ??= message;
-    }
-    return { ok: false, errores };
-  }
+  if (!revision.success) return { ok: false, errores: erroresPorCampo(revision.error) };
 
   const { id, ...campos } = revision.data;
   const { data, error } = nuevo
@@ -77,6 +72,13 @@ export async function buscarClientes(supabase: Supabase, texto = "", pagina = 0)
     .range(desde, desde + CLIENTES_POR_PAGINA - 1);
   if (error) throw new Error("No se han podido buscar los clientes.", { cause: error });
   return { clientes: data, total: count ?? 0 };
+}
+
+/** Nombre de cada cliente por su `id`, para elegir uno al abrir un expediente. */
+export async function nombresClientes(supabase: Supabase): Promise<Record<string, string>> {
+  const { data, error } = await supabase.from("clientes").select("id, nombre").order("nombre");
+  if (error) throw new Error("No se han podido leer los clientes.", { cause: error });
+  return Object.fromEntries(data.map(({ id, nombre }) => [id, nombre]));
 }
 
 export type ResumenCliente = Awaited<ReturnType<typeof buscarClientes>>["clientes"][number];
