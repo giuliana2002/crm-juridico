@@ -83,7 +83,7 @@ export async function listarActuaciones(supabase: Supabase, expedienteId: string
   return data;
 }
 
-/** Sin `estado` devuelve todos. Cada expediente trae su última actuación. */
+/** Sin `estado` devuelve todos. Cada expediente trae su última actuación y su próximo plazo. */
 export async function listarExpedientes(
   supabase: Supabase,
   { estado, clienteId, pagina = 0 }: { estado?: Estado; clienteId?: string; pagina?: number },
@@ -91,9 +91,10 @@ export async function listarExpedientes(
   let consulta = supabase
     .from("expedientes")
     .select(
-      "id, referencia, titulo, materia, fase, estado, clientes (id, nombre, telefono), actuaciones (texto, fecha)",
+      "id, referencia, titulo, materia, fase, estado, clientes (id, nombre, telefono), actuaciones (texto, fecha), plazos (titulo, fecha, hora)",
       { count: "exact" },
     );
+  consulta = consulta.eq("plazos.hecho", false);
   if (estado) consulta = consulta.eq("estado", estado);
   if (clienteId) consulta = consulta.eq("cliente_id", clienteId);
 
@@ -104,14 +105,30 @@ export async function listarExpedientes(
     .order("fecha", { referencedTable: "actuaciones", ascending: false })
     .order("creado_en", { referencedTable: "actuaciones", ascending: false })
     .limit(1, { referencedTable: "actuaciones" })
+    .order("fecha", { referencedTable: "plazos" })
+    .order("hora", { referencedTable: "plazos", nullsFirst: false })
+    .limit(1, { referencedTable: "plazos" })
     .range(desde, desde + EXPEDIENTES_POR_PAGINA - 1);
   if (error) throw new Error("No se han podido leer los expedientes.", { cause: error });
 
-  const expedientes = data.map(({ actuaciones, ...expediente }) => ({
+  const expedientes = data.map(({ actuaciones, plazos, ...expediente }) => ({
     ...expediente,
     ultima: actuaciones.at(0) ?? null,
+    proximo: plazos.at(0) ?? null,
   }));
   return { expedientes, total: count ?? 0 };
+}
+
+/** Expedientes abiertos, para elegir uno en un formulario. */
+export async function listarOpciones(supabase: Supabase) {
+  const { data, error } = await supabase
+    .from("expedientes")
+    .select("id, titulo, referencia")
+    .eq("estado", "abierto")
+    .order("titulo")
+    .limit(1000);
+  if (error) throw new Error("No se han podido leer los expedientes.", { cause: error });
+  return data;
 }
 
 export type FichaExpediente = NonNullable<Awaited<ReturnType<typeof obtenerExpediente>>>;

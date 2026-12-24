@@ -125,10 +125,10 @@ tests/e2e/                  recorridos en el navegador
 
 **Produce:** `estadoPlazo(fecha: string, ahora: Date): "vencido" | "hoy" | "proximo" | "futuro"` en `src/lib/fechas.ts`; `guardarPlazo(datos)` y `completarPlazo(id)` en `src/features/plazos/`.
 
-- [ ] Pruebas de `estadoPlazo` para el `2026-12-28`: a las `2026-12-27T23:30:00Z` es `"hoy"`; a las `2026-12-28T23:30:00Z` es `"vencido"`. «Próximo» son los 7 días siguientes.
-- [ ] Migración de `plazos` con permisos.
-- [ ] Prueba en navegador: crear un plazo, verlo en Inicio y en su expediente, completarlo y deshacerlo.
-- [ ] Implementar la lista por urgencia y añadir los plazos a Inicio y a la cabecera del expediente.
+- [x] Pruebas de `estadoPlazo` para el `2026-12-28`: a las `2026-12-27T23:30:00Z` es `"hoy"`; a las `2026-12-28T23:30:00Z` es `"vencido"`. «Próximo» son los 7 días siguientes.
+- [x] Migración de `plazos` con permisos.
+- [x] Prueba en navegador: crear un plazo, verlo en Inicio y en su expediente, completarlo y deshacerlo.
+- [x] Implementar la lista por urgencia y añadir los plazos a Inicio y a la cabecera del expediente.
 
 ## Tarea 8. `feat/ia-documentos`
 

@@ -14,6 +14,15 @@ export const fechaOpcional = z
   .nullish()
   .transform((valor) => valor || null);
 
+/** Las claves de un catálogo, para `z.enum`. */
+export function claves<T extends string>(opciones: Record<T, string>) {
+  return Object.keys(opciones) as [T, ...T[]];
+}
+
+export const fechaObligatoria = z.iso
+  .date("Pon una fecha correcta.")
+  .refine((fecha) => fecha >= "1950-01-01" && fecha <= "2100-12-31", "Revisa el año.");
+
 /** Primer error de cada campo, para enseñarlo junto a él. */
 export function erroresPorCampo<Campo extends string>(
   error: z.ZodError,

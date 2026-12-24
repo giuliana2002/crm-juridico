@@ -84,7 +84,7 @@ test("en la mesa solo hay una carpeta abierta, y lleva a su expediente", async (
 
 test("las pantallas de expedientes caben en la ventana", async ({ page }) => {
   const elena = "/expedientes/e0000000-0000-4000-8000-000000000001";
-  for (const ruta of ["/expedientes", "/expedientes/nuevo", elena, `${elena}?parte=actividad`, `${elena}/editar`]) {
+  for (const ruta of ["/expedientes", "/expedientes/nuevo", elena, `${elena}?parte=actividad`, `${elena}?parte=plazos`, "/plazos", "/", `${elena}/editar`]) {
     await page.goto(ruta);
     const sobra = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

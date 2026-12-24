@@ -1,6 +1,6 @@
 import { Phone } from "lucide-react";
 import Link from "next/link";
-import { formatearFecha } from "@/lib/fechas";
+import { cuandoEs, formatearFecha } from "@/lib/fechas";
 import { cn } from "@/lib/utils";
 import type { ResumenExpediente } from "./datos";
 import { ESTADOS, FASES, MATERIAS, type Materia } from "./validacion";
@@ -40,6 +40,17 @@ export function Mesa({ expedientes }: { expedientes: ResumenExpediente[] }) {
             </summary>
             <div className="grid gap-6 rounded-[0.625rem] bg-linear-to-b from-white to-[#f1f5fd] p-5 text-foreground shadow-lg @lg:grid-cols-2 md:p-6">
               <div className="min-w-0">
+                {expediente.proximo && (
+                  <div className="mb-5">
+                    <p className="text-sm text-muted-foreground">Ahora toca</p>
+                    <p className="mt-1 line-clamp-3 text-lg leading-snug font-medium wrap-anywhere">
+                      {expediente.proximo.titulo}
+                    </p>
+                    <p className="mt-1 text-sm font-semibold">
+                      {cuandoEs(expediente.proximo.fecha)}, {formatearFecha(expediente.proximo.fecha)}
+                    </p>
+                  </div>
+                )}
                 <p className="text-sm text-muted-foreground">Lo último</p>
                 <p className="mt-1 line-clamp-4 text-lg leading-snug font-medium wrap-anywhere">
                   {expediente.ultima?.texto ?? "Nada apuntado todavía."}

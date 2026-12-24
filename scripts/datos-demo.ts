@@ -4,6 +4,7 @@
  *      npm run datos-demo -- .env.x  (lee otro archivo)
  */
 import { createClient } from "@supabase/supabase-js";
+import { hoy, sumarDias } from "../src/lib/fechas.ts";
 import { crearPdf } from "./pdf-demo.ts";
 
 process.loadEnvFile(process.argv[2] ?? ".env.local");
@@ -220,6 +221,26 @@ const documentos = [
   };
 });
 
+// Cuentan desde el día en que se ejecuta, para que siempre haya algo urgente. El juicio es fijo:
+// su fecha sale también en el decreto de admisión.
+const plazos = [
+  { expediente: 3, tipo: "tarea", titulo: "Presentar el monitorio contra Transportes Imaginarios", dias: -1 },
+  { expediente: 1, tipo: "tarea", titulo: "Pedir a Elena su evaluación de 2025", dias: 0 },
+  { expediente: 1, tipo: "plazo", titulo: "Presentar la prueba documental del juicio", dias: 1 },
+  { expediente: 2, tipo: "vista", titulo: "Reunión con Marta para preparar las medidas provisionales", dias: 5, hora: "17:00" },
+  { expediente: 4, tipo: "tarea", titulo: "Pedir copia del atestado", dias: 8 },
+  { expediente: 1, tipo: "vista", titulo: "Juicio por despido, sala 4", fecha: "2027-02-03", hora: "10:00" },
+  { expediente: 2, tipo: "plazo", titulo: "Aportar el certificado de matrimonio", dias: -3, hecho: true },
+].map(({ expediente, dias = 0, fecha, ...plazo }, posicion) => ({
+  id: `90000000-0000-4000-8000-${String(posicion + 1).padStart(12, "0")}`,
+  despacho_id: despachos[0].id,
+  expediente_id: expedientes[expediente - 1].fila.id,
+  fecha: fecha ?? sumarDias(hoy(), dias),
+  hora: null,
+  hecho: false,
+  ...plazo,
+}));
+
 async function guardarUsuario(email: string): Promise<string> {
   const { data: lista, error: errorLista } = await supabase.auth.admin.listUsers({ perPage: 1000 });
   if (errorLista) throw errorLista;
@@ -269,6 +290,9 @@ const { error: errorDocumentos } = await supabase
   .upsert(documentos.map(({ fila }) => ({ ...fila, subido_por: idsUsuarios[0] })));
 if (errorDocumentos) throw errorDocumentos;
 
+const { error: errorPlazos } = await supabase.from("plazos").upsert(plazos);
+if (errorPlazos) throw errorPlazos;
+
 console.log(
-  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios, ${clientes.length} clientes, ${expedientes.length} expedientes y ${documentos.length} documentos.`,
+  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios, ${clientes.length} clientes, ${expedientes.length} expedientes, ${documentos.length} documentos y ${plazos.length} plazos.`,
 );

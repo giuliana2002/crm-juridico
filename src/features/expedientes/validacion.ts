@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { opcional } from "@/lib/validacion";
+import { claves, fechaObligatoria, opcional } from "@/lib/validacion";
 
 export const MATERIAS = {
   laboral: "Laboral",
@@ -32,14 +32,7 @@ export const ACTUACIONES = {
   nota: "Nota",
 } as const;
 
-function claves<T extends string>(opciones: Record<T, string>) {
-  return Object.keys(opciones) as [T, ...T[]];
-}
-
 const LARGO = "El texto es demasiado largo.";
-const fechaObligatoria = z.iso
-  .date("Pon una fecha correcta.")
-  .refine((fecha) => fecha >= "1950-01-01" && fecha <= "2100-12-31", "Revisa el año.");
 
 export const esquemaExpediente = z.object({
   id: z.uuid(),

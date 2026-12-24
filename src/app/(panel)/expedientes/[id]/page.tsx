@@ -15,7 +15,10 @@ import {
 } from "@/features/expedientes/datos";
 import { FormularioActuacion } from "@/features/expedientes/formulario-actuacion";
 import { ACTUACIONES, ESTADOS, FASES, MATERIAS, type Fase } from "@/features/expedientes/validacion";
-import { formatearFecha, hoy } from "@/lib/fechas";
+import { listarPlazos, type Plazo } from "@/features/plazos/datos";
+import { FormularioPlazo } from "@/features/plazos/formulario-plazo";
+import { Anadir, fechaYHora, PlazosHechos, PlazosPendientes } from "@/features/plazos/lista";
+import { cuandoEs, formatearFecha, hoy } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { cn } from "@/lib/utils";
 
@@ -26,19 +29,23 @@ export async function generateMetadata({ params }: PageProps<"/expedientes/[id]"
   return { title: expediente?.titulo ?? "Expediente" };
 }
 
-const partes = { resumen: "Resumen", documentos: "Documentos", actividad: "Actividad" };
+const partes = { resumen: "Resumen", plazos: "Plazos", documentos: "Documentos", actividad: "Actividad" };
 type Parte = keyof typeof partes;
 
 export default async function ExpedientePage({ params, searchParams }: PageProps<"/expedientes/[id]">) {
   const expediente = await leer((await params).id);
   if (!expediente) notFound();
-  const pedida = (await searchParams).parte;
-  const parte: Parte = pedida === "actividad" || pedida === "documentos" ? pedida : "resumen";
+  const { parte: pedida, editar } = await searchParams;
+  const parte: Parte =
+    typeof pedida === "string" && Object.hasOwn(partes, pedida) ? (pedida as Parte) : "resumen";
   const supabase = await crearClienteServidor();
-  const [actividad, { documentos, total }] = await Promise.all([
+  const [actividad, { documentos, total }, pendientes, hechos] = await Promise.all([
     listarActuaciones(supabase, expediente.id),
     buscarDocumentos(supabase, { expedienteId: expediente.id }),
+    listarPlazos(supabase, { expedienteId: expediente.id }),
+    listarPlazos(supabase, { expedienteId: expediente.id, hechos: true, limite: 50 }),
   ]);
+  const proximo = pendientes.plazos.at(0);
   const { clientes: cliente } = expediente;
 
   return (
@@ -76,6 +83,12 @@ export default async function ExpedientePage({ params, searchParams }: PageProps
                   {expediente.estado === "abierto" ? "" : ". Se abrió"} el{" "}
                   {formatearFecha(expediente.abierto_en)}.
                 </p>
+                {proximo && (
+                  <p className="mt-2 text-lg wrap-anywhere">
+                    <span className="font-semibold text-[#f7dc8c]">{cuandoEs(proximo.fecha)}:</span>{" "}
+                    {proximo.titulo} ({fechaYHora(proximo)})
+                  </p>
+                )}
               </div>
               <div className="flex flex-wrap gap-2.5">
                 {cliente.telefono && (
@@ -100,7 +113,7 @@ export default async function ExpedientePage({ params, searchParams }: PageProps
 
             <Fases id={expediente.id} actual={expediente.fase} />
 
-            <nav aria-label="Partes de la carpeta" className="mx-2 flex gap-1.5 md:mx-4">
+            <nav aria-label="Partes de la carpeta" className="flex gap-1 overflow-x-auto pt-1 sm:mx-2 sm:gap-1.5 md:mx-4">
               {Object.entries(partes).map(([valor, nombre]) => (
                 <Link
                   key={valor}
@@ -108,19 +121,30 @@ export default async function ExpedientePage({ params, searchParams }: PageProps
                   scroll={false}
                   aria-current={valor === parte ? "page" : undefined}
                   className={cn(
-                    "flex h-13 items-center gap-2 rounded-t-2xl px-3 text-base outline-sidebar-ring sm:text-lg focus-visible:outline-3 md:px-6",
+                    "flex h-13 flex-auto items-center justify-center gap-2 rounded-t-2xl px-2 text-sm -outline-offset-3 outline-sidebar-ring focus-visible:outline-3 sm:flex-none sm:px-3 sm:text-lg md:px-6",
                     valor === parte ? "bg-white font-semibold text-foreground" : "bg-white/15 hover:bg-white/25",
                   )}
                 >
                   {nombre}
-                  {valor === "actividad" && <span className="text-sm sm:text-base">{actividad.length}</span>}
-                  {valor === "documentos" && <span className="text-sm sm:text-base">{total}</span>}
+                  {valor !== "resumen" && (
+                    <span className="text-base max-sm:hidden">
+                      {{ plazos: pendientes.total, documentos: total, actividad: actividad.length }[valor]}
+                    </span>
+                  )}
                 </Link>
               ))}
             </nav>
             <div className="min-h-[60vh] rounded-t-[0.875rem] bg-linear-to-b from-white to-[#f3f6fd] px-4 pt-7 pb-36 text-foreground md:px-11 md:pt-11">
               {parte === "resumen" && (
                 <Resumen expediente={expediente} ultima={actividad.at(0)} />
+              )}
+              {parte === "plazos" && (
+                <Plazos
+                  expedienteId={expediente.id}
+                  pendientes={pendientes.plazos}
+                  hechos={hechos.plazos}
+                  editando={pendientes.plazos.find(({ id }) => id === editar)}
+                />
               )}
               {parte === "documentos" && (
                 <Documentos
@@ -212,6 +236,50 @@ function Resumen({ expediente, ultima }: { expediente: FichaExpediente; ultima?:
           ))}
         </dl>
       </div>
+    </div>
+  );
+}
+
+function Plazos({
+  expedienteId,
+  pendientes,
+  hechos,
+  editando,
+}: {
+  expedienteId: string;
+  pendientes: Plazo[];
+  hechos: Plazo[];
+  editando?: Plazo;
+}) {
+  return (
+    <div className="max-w-4xl">
+      {editando ? (
+        <>
+          <h2 className="mb-4 font-titulo text-2xl font-medium">Cambiar el plazo</h2>
+          <FormularioPlazo
+            key={editando.id}
+            id={editando.id}
+            expedienteId={expedienteId}
+            plazo={editando}
+          />
+          <Link
+            href={`/expedientes/${expedienteId}?parte=plazos`}
+            scroll={false}
+            className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
+          >
+            Dejarlo como estaba
+          </Link>
+        </>
+      ) : (
+        <Anadir>
+          <FormularioPlazo id={crypto.randomUUID()} expedienteId={expedienteId} />
+        </Anadir>
+      )}
+      {pendientes.length === 0 && (
+        <p className="mt-9 text-lg text-muted-foreground">No hay plazos pendientes.</p>
+      )}
+      <PlazosPendientes plazos={pendientes} />
+      <PlazosHechos plazos={hechos} />
     </div>
   );
 }

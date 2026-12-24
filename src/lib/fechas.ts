@@ -28,3 +28,31 @@ export function saludo(ahora = new Date()): string {
 export function formatearFecha(iso: string): string {
   return formatoFecha.format(new Date(iso));
 }
+
+/** Días de calendario que faltan en España; negativo si la fecha ya pasó. */
+export function diasHasta(fecha: string, ahora = new Date()): number {
+  return Math.round((Date.parse(fecha) - Date.parse(hoy(ahora))) / 86_400_000);
+}
+
+export function sumarDias(fecha: string, dias: number): string {
+  return new Date(Date.parse(fecha) + dias * 86_400_000).toISOString().slice(0, 10);
+}
+
+export type EstadoPlazo = "vencido" | "hoy" | "proximo" | "futuro";
+
+/** «Próximo» son los siete días siguientes. */
+export function estadoPlazo(fecha: string, ahora = new Date()): EstadoPlazo {
+  const dias = diasHasta(fecha, ahora);
+  if (dias < 0) return "vencido";
+  if (dias === 0) return "hoy";
+  return dias <= 7 ? "proximo" : "futuro";
+}
+
+/** «Hoy», «Mañana», «En 5 días», «Venció ayer»… */
+export function cuandoEs(fecha: string, ahora = new Date()): string {
+  const dias = diasHasta(fecha, ahora);
+  if (dias === 0) return "Hoy";
+  if (dias === 1) return "Mañana";
+  if (dias === -1) return "Venció ayer";
+  return dias > 0 ? `En ${dias} días` : `Venció hace ${-dias} días`;
+}
