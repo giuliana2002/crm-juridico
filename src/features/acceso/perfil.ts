@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import type { Database } from "@/lib/supabase/tipos";
+import { presenciaActual, type Presencia } from "@/features/perfiles/presencia";
 
 export type Papel = Database["public"]["Enums"]["papel"];
 export type Perfil = {
@@ -11,6 +12,8 @@ export type Perfil = {
   papel: Papel;
   despachoId: string;
   despacho: string;
+  fotoEn: string | null;
+  presencia: Presencia;
 };
 
 /** Perfil de quien ha entrado, o `null` si no hay sesión o no tiene acceso. */
@@ -21,7 +24,7 @@ export const buscarPerfil = cache(async (): Promise<Perfil | null> => {
 
   const { data, error } = await supabase
     .from("perfiles")
-    .select("id, nombre, papel, despacho_id, despachos (nombre)")
+    .select("id, nombre, papel, foto_en, presencia, vuelta_en, despacho_id, despachos (nombre)")
     .eq("id", sesion.claims.sub)
     .maybeSingle();
   if (error) throw new Error("No se ha podido leer el perfil.", { cause: error });
@@ -33,6 +36,8 @@ export const buscarPerfil = cache(async (): Promise<Perfil | null> => {
     papel: data.papel,
     despachoId: data.despacho_id,
     despacho: data.despachos.nombre,
+    fotoEn: data.foto_en,
+    presencia: presenciaActual(data.presencia, data.vuelta_en),
   };
 });
 

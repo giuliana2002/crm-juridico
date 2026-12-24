@@ -27,9 +27,15 @@ const despachos = [
 ];
 
 const usuarios = [
-  { email: "demo@example.com", nombre: "Lucía Robledo", despacho_id: despachos[0].id, papel: "administracion" },
+  { email: "demo@example.com", nombre: "Lucía Robledo", despacho_id: despachos[0].id, papel: "administracion",
+    telefono: "600 000 100", colegiacion: "Colegio de Madrid, 000014", especialidad: "Laboral y despidos",
+    presentacion: "Te explico cada paso sin palabras raras.",
+  },
   { email: "otro@example.com", nombre: "Andrés Marazul", despacho_id: despachos[1].id, papel: "administracion" },
-  { email: "abogado@example.com", nombre: "Daniel Ortiz Lara", despacho_id: despachos[0].id, papel: "abogado" },
+  { email: "abogado@example.com", nombre: "Daniel Ortiz Lara", despacho_id: despachos[0].id, papel: "abogado",
+    telefono: "600 000 101", colegiacion: "Colegio de Madrid, 000022", especialidad: "Familia y alquileres",
+    presentacion: "Primero escucho, luego te digo qué se puede hacer.",
+  },
   // La cuenta de Elena Prieto, la primera clienta de la lista.
   {
     email: "cliente@example.com", nombre: "Elena Prieto Sanz", despacho_id: despachos[0].id,
@@ -533,7 +539,10 @@ const idsUsuarios: string[] = [];
 for (const { email, ...perfil } of usuarios) {
   const id = await guardarUsuario(email);
   idsUsuarios.push(id);
-  const { error } = await supabase.from("perfiles").upsert({ id, activo: true, cliente_id: null, ...perfil });
+  const { error } = await supabase.from("perfiles").upsert({
+    id, activo: true, cliente_id: null, foto_en: null, presencia: "en_linea", vuelta_en: null,
+    suplente_id: null, ...perfil,
+  });
   if (error) throw error;
 }
 

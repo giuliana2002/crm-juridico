@@ -1,23 +1,17 @@
-import { LogOut, UserRoundCheck } from "lucide-react";
+import { CircleUserRound, LogOut, UserRoundCheck } from "lucide-react";
 import Link from "next/link";
+import { Foto } from "@/components/foto";
 import { salir } from "@/features/acceso/acciones";
 import type { Perfil } from "@/features/acceso/perfil";
+import { PRESENCIAS } from "@/features/perfiles/presencia";
 import { cn } from "@/lib/utils";
-
-function iniciales(nombre: string) {
-  const palabras = nombre.trim().split(/\s+/);
-  return palabras
-    .slice(0, 2)
-    .map((palabra) => palabra[0].toUpperCase())
-    .join("");
-}
 
 export function Cuenta({
   perfil,
   pendientes,
   oscura = false,
 }: {
-  perfil: Pick<Perfil, "nombre" | "despacho">;
+  perfil: Pick<Perfil, "id" | "nombre" | "despacho" | "fotoEn" | "presencia">;
   /** Solicitudes sin responder. Solo lo recibe la administración, que es quien las ve. */
   pendientes?: number;
   oscura?: boolean;
@@ -29,11 +23,17 @@ export function Cuenta({
         popoverTarget="cuenta"
         aria-label={`Cuenta de ${perfil.nombre}`}
         className={cn(
-          "size-11 rounded-full text-sm font-semibold outline-offset-3 focus-visible:outline-3",
-          oscura ? "bg-white text-foreground outline-sidebar-ring" : "bg-foreground text-white",
+          "rounded-full outline-offset-3 focus-visible:outline-3",
+          oscura && "outline-sidebar-ring",
         )}
       >
-        {iniciales(perfil.nombre)}
+        <Foto
+          id={perfil.id}
+          nombre={perfil.nombre}
+          fotoEn={perfil.fotoEn}
+          presencia={perfil.presencia}
+          className="size-11 text-sm"
+        />
       </button>
       <div
         id="cuenta"
@@ -42,10 +42,20 @@ export function Cuenta({
       >
         <p className="font-semibold wrap-anywhere">{perfil.nombre}</p>
         <p className="text-muted-foreground wrap-anywhere">{perfil.despacho}</p>
+        <Link
+          href="/perfil"
+          className="-mx-2 mt-3 flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-secondary focus-visible:outline-3"
+        >
+          <CircleUserRound aria-hidden className="size-5" />
+          Mi perfil
+          <span className="ml-auto text-sm text-muted-foreground">
+            {PRESENCIAS[perfil.presencia]}
+          </span>
+        </Link>
         {pendientes !== undefined && (
           <Link
             href="/accesos"
-            className="-mx-2 mt-3 flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-secondary focus-visible:outline-3"
+            className="-mx-2 flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-secondary focus-visible:outline-3"
           >
             <UserRoundCheck aria-hidden className="size-5" />
             Quién puede entrar

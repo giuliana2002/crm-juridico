@@ -4,14 +4,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Cabecera } from "@/components/cabecera";
+import { Foto } from "@/components/foto";
 import { Pantalla } from "@/components/pantalla";
 import { Button } from "@/components/ui/button";
+import { HORARIOS, type Horario } from "@/features/accesos/validacion";
 import { obtenerCliente } from "@/features/clientes/datos";
 import { buscarDocumentos } from "@/features/documentos/datos";
 import { Documentos } from "@/features/documentos/hojas";
 import { CarpetaPequena } from "@/features/expedientes/carpetas";
 import { listarExpedientes } from "@/features/expedientes/datos";
 import { Volver } from "@/features/navegacion/volver";
+import { cuentaDeCliente } from "@/features/perfiles/datos";
 import { formatearFecha } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
@@ -29,15 +32,19 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
   if (!cliente) notFound();
 
   const supabase = await crearClienteServidor();
-  const [{ expedientes }, { documentos, total }] = await Promise.all([
+  const [{ expedientes }, { documentos, total }, cuenta] = await Promise.all([
     listarExpedientes(supabase, { clienteId: cliente.id }),
     buscarDocumentos(supabase, { clienteId: cliente.id }),
+    cuentaDeCliente(cliente.id),
   ]);
 
   const datos = [
     ["Correo", cliente.email],
     [cliente.tipo === "juridica" ? "CIF" : "NIF", cliente.nif],
     ["Dirección", cliente.direccion],
+    ...(cliente.horario ? [["Prefiere que le llamen", HORARIOS[cliente.horario as Horario]]] : []),
+    ...(cliente.nacido_en ? [["Nació el", formatearFecha(cliente.nacido_en)]] : []),
+    ...(cliente.contacto ? [["También se puede llamar a", cliente.contacto]] : []),
     ["Llegó por", cliente.origen],
     [
       "Protección de datos",
@@ -73,6 +80,9 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
               rastro={false}
             />
           </div>
+          {cuenta?.foto_en && (
+            <Foto id={cuenta.id} nombre={cuenta.nombre} fotoEn={cuenta.foto_en} className="mt-6" />
+          )}
           <h1 className="mt-3 font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
             {cliente.nombre}
           </h1>
