@@ -470,6 +470,14 @@ const documentos = [
     expediente: 4, nombre: "Citación de Óscar.pdf", creado_en: "2026-10-02T23:40:00Z",
     texto: ["Óscar Núñez Peña queda citado para declarar cuando el juzgado lo señale."],
   },
+  {
+    expediente: 6, nombre: "Citación de Ana Belén.pdf", creado_en: "2026-12-22T09:20:00Z",
+    texto: [
+      "Juzgado de lo Social número 98 de Madrid. Autos 871/2026.",
+      "Se cita a Ana Belén Ruiz Soto y a Almacenes Fantasía SA al acto del juicio, el 18 de febrero de 2027 a las 12:00 horas, en la sala 2.",
+      "Las partes acudirán con las pruebas de que intenten valerse.",
+    ],
+  },
 ].map(({ expediente, cliente, nombre, creado_en, texto }, posicion) => {
   const id = `f0000000-0000-4000-8000-${String(posicion + 1).padStart(12, "0")}`;
   const pdf = crearPdf(nombre.replace(/\.pdf$/, ""), texto);

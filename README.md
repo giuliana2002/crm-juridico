@@ -13,6 +13,7 @@ Todos los datos son ficticios: personas, empresas, juzgados y documentos.
 - **Clientes:** crear, editar y buscar por nombre, teléfono, NIF o correo. La ficha reúne sus asuntos, sus documentos y qué conviene saber antes de llamarle.
 - **Expedientes:** cada uno es una carpeta ligada a un cliente, con su fase, los datos del juzgado, lo que toca hacer y todo lo que ha pasado.
 - **Documentos:** se suben arrastrándolos a un cliente o a un expediente, hasta 50 MB cada uno. Se buscan por archivo, cliente o asunto, y los PDF y las imágenes se ven sin descargarlos.
+- **Lectura de documentos con IA, simulada:** resume un documento, dice quién aparece y qué fechas trae, con la frase de donde salen, y propone qué apuntar. Nada se guarda hasta que el abogado lo confirma. [Qué hay de simulado](#lectura-de-documentos-simulada).
 - **Plazos y tareas:** ordenados por urgencia, con los vencidos primero. Inicio enseña lo más urgente y los próximos diez días.
 - **Quién puede entrar:** la administración acepta o rechaza solicitudes, invita con códigos de un solo uso y quita accesos. Quien necesita un abogado deja su nombre, su teléfono y cuándo llamarle. Cada cliente ve solo por dónde van sus asuntos.
 - **Perfiles:** cada abogado pone su foto, sus datos y si está en línea, no disponible o de vacaciones, con quién atiende mientras. Cada cliente completa su foto, su DNI y sus datos, que solo ve su despacho.
@@ -27,7 +28,7 @@ Next.js y TypeScript, publicados en Vercel. Supabase pone la base de datos, el i
 
 ```
 src/app/         páginas y direcciones
-src/features/    una carpeta por parte: acceso, clientes, expedientes, documentos, plazos y búsqueda
+src/features/    una carpeta por parte: acceso, clientes, expedientes, documentos, lectura, plazos y búsqueda
 src/components/  piezas comunes: formularios, menú y paginación
 src/lib/         fechas, validación, búsqueda y conexión con Supabase
 supabase/        tablas y permisos, en migraciones
@@ -56,9 +57,15 @@ Todo el proyecto se ha hecho con **Claude Code**, de Anthropic:
 
 Las decisiones de alcance, plazos y diseño las ha tomado Giuliana. La aplicación publicada no envía datos a ninguna IA.
 
+### Lectura de documentos, simulada
+
+No hay ninguna IA conectada, porque haría falta una clave de pago. Las lecturas de los 26 documentos de ejemplo están preparadas y la pantalla lo avisa. La aplicación reconoce cada uno por su contenido, aunque se vuelva a subir con otro nombre. De cualquier otro documento dice que no lo ha leído, sin inventarse nada.
+
+Lo demás funciona de verdad: revisar cada propuesta, apuntarla en Plazos y guardar el resumen en la actividad. Para conectar una IA habría que cambiar `leerDocumento`, en `src/features/lectura/lectura.ts`.
+
 ## Mejoras pendientes
 
-- Lectura de documentos con IA: resumen, partes y fechas, siempre con confirmación del abogado antes de crear un plazo.
+- Conectar la lectura de documentos a una IA de verdad.
 - Avisos por correo. Por ahora, lo que elige el cliente se ve en su ficha y el despacho le avisa a mano.
 - Quitar un documento subido por error. Hoy no se puede.
 - Reanudar subidas grandes si se corta la conexión. Hoy se reintentan desde el principio.

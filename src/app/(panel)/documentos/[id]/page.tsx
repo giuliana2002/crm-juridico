@@ -1,4 +1,4 @@
-import { Download, ExternalLink } from "lucide-react";
+import { Download, ExternalLink, FileSearch } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,18 +7,25 @@ import { Pagina } from "@/components/pagina";
 import { Button } from "@/components/ui/button";
 import { formatearTamano, nombreTipo, vistaPrevia } from "@/features/documentos/archivo";
 import { obtenerDocumento } from "@/features/documentos/datos";
+import { PanelLectura } from "@/features/lectura/panel";
 import { formatearFecha } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
 const leer = cache(async (id: string) => obtenerDocumento(await crearClienteServidor(), id));
 
-export async function generateMetadata({ params }: PageProps<"/documentos/[id]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/documentos/[id]">): Promise<Metadata> {
   return { title: (await leer((await params).id))?.nombre ?? "Documento" };
 }
 
-export default async function DocumentoPage({ params }: PageProps<"/documentos/[id]">) {
+export default async function DocumentoPage({
+  params,
+  searchParams,
+}: PageProps<"/documentos/[id]">) {
   const documento = await leer((await params).id);
   if (!documento) notFound();
+  const { leer: leyendo, apuntar } = await searchParams;
   const archivo = `/documentos/${documento.id}/archivo`;
   const vista = vistaPrevia(documento.nombre);
 
@@ -60,6 +67,14 @@ export default async function DocumentoPage({ params }: PageProps<"/documentos/[
             Descargar
           </a>
         </Button>
+        {!leyendo && (
+          <Button asChild variant="outline" size="xl" className="bg-white">
+            <Link href={`/documentos/${documento.id}?leer=si`} scroll={false} replace>
+              <FileSearch aria-hidden className="size-5" />
+              Leer con IA (simulado)
+            </Link>
+          </Button>
+        )}
         {vista && (
           <a
             href={archivo}
@@ -72,6 +87,12 @@ export default async function DocumentoPage({ params }: PageProps<"/documentos/[
           </a>
         )}
       </div>
+      {leyendo && (
+        <PanelLectura
+          documento={documento}
+          apuntar={typeof apuntar === "string" ? apuntar : undefined}
+        />
+      )}
       {vista === "pdf" && (
         // Los móviles no enseñan un PDF dentro de otra página; allí se abre aparte.
         <ViewTransition name={`documento-${documento.id}`} share="hoja-abierta" default="none">
