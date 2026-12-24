@@ -59,14 +59,14 @@ isOneToOne: false
                   ]
                 },"despachos": {
                   Row: {
-                    "creado_en": string,"id": string,"nombre": string
+                    "creado_en": string,"id": string,"nombre": string,"recibe_solicitudes": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "creado_en"?: string,"id"?: string,"nombre": string
+                    "creado_en"?: string,"id"?: string,"nombre": string,"recibe_solicitudes"?: boolean
                   }
                   Update: {
-                    "creado_en"?: string,"id"?: string,"nombre"?: string
+                    "creado_en"?: string,"id"?: string,"nombre"?: string,"recibe_solicitudes"?: boolean
                   }
                   Relationships: [
                     
@@ -135,19 +135,57 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"perfiles": {
+                },"invitaciones": {
                   Row: {
-                    "creado_en": string,"despacho_id": string,"id": string,"nombre": string
+                    "anulada_en": string | null,"caduca_en": string,"cliente_id": string | null,"creado_en": string,"despacho_id": string,"id": string,"nombre": string,"papel": Database["public"]['Enums']["papel"],"resumen": string,"solicitud_id": string | null,"usada_en": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "creado_en"?: string,"despacho_id": string,"id": string,"nombre": string
+                    "anulada_en"?: string | null,"caduca_en"?: string,"cliente_id"?: string | null,"creado_en"?: string,"despacho_id": string,"id"?: string,"nombre": string,"papel": Database["public"]['Enums']["papel"],"resumen": string,"solicitud_id"?: string | null,"usada_en"?: string | null
                   }
                   Update: {
-                    "creado_en"?: string,"despacho_id"?: string,"id"?: string,"nombre"?: string
+                    "anulada_en"?: string | null,"caduca_en"?: string,"cliente_id"?: string | null,"creado_en"?: string,"despacho_id"?: string,"id"?: string,"nombre"?: string,"papel"?: Database["public"]['Enums']["papel"],"resumen"?: string,"solicitud_id"?: string | null,"usada_en"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "invitaciones_cliente_id_despacho_id_fkey"
+      columns: ["cliente_id","despacho_id"]
+isOneToOne: false
+      referencedRelation: "clientes"
+      referencedColumns: ["id","despacho_id"]
+    },{
+      foreignKeyName: "invitaciones_despacho_id_fkey"
+      columns: ["despacho_id"]
+isOneToOne: false
+      referencedRelation: "despachos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invitaciones_solicitud_id_fkey"
+      columns: ["solicitud_id"]
+isOneToOne: false
+      referencedRelation: "solicitudes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"perfiles": {
+                  Row: {
+                    "activo": boolean,"cliente_id": string | null,"creado_en": string,"despacho_id": string,"id": string,"nombre": string,"papel": Database["public"]['Enums']["papel"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"cliente_id"?: string | null,"creado_en"?: string,"despacho_id": string,"id": string,"nombre": string,"papel"?: Database["public"]['Enums']["papel"]
+                  }
+                  Update: {
+                    "activo"?: boolean,"cliente_id"?: string | null,"creado_en"?: string,"despacho_id"?: string,"id"?: string,"nombre"?: string,"papel"?: Database["public"]['Enums']["papel"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "perfiles_cliente_id_despacho_id_fkey"
+      columns: ["cliente_id","despacho_id"]
+isOneToOne: false
+      referencedRelation: "clientes"
+      referencedColumns: ["id","despacho_id"]
+    },{
       foreignKeyName: "perfiles_despacho_id_fkey"
       columns: ["despacho_id"]
 isOneToOne: false
@@ -187,6 +225,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"solicitudes": {
+                  Row: {
+                    "colegiacion": string | null,"correo": string | null,"creado_en": string,"despacho_id": string,"estado": Database["public"]['Enums']["estado_solicitud"],"horario": string | null,"id": string,"motivo": string | null,"nombre": string,"papel": Database["public"]['Enums']["papel"],"respondida_en": string | null,"respondida_por": string | null,"telefono": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "colegiacion"?: string | null,"correo"?: string | null,"creado_en"?: string,"despacho_id": string,"estado"?: Database["public"]['Enums']["estado_solicitud"],"horario"?: string | null,"id"?: string,"motivo"?: string | null,"nombre": string,"papel": Database["public"]['Enums']["papel"],"respondida_en"?: string | null,"respondida_por"?: string | null,"telefono"?: string | null
+                  }
+                  Update: {
+                    "colegiacion"?: string | null,"correo"?: string | null,"creado_en"?: string,"despacho_id"?: string,"estado"?: Database["public"]['Enums']["estado_solicitud"],"horario"?: string | null,"id"?: string,"motivo"?: string | null,"nombre"?: string,"papel"?: Database["public"]['Enums']["papel"],"respondida_en"?: string | null,"respondida_por"?: string | null,"telefono"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "solicitudes_despacho_id_fkey"
+      columns: ["despacho_id"]
+isOneToOne: false
+      referencedRelation: "despachos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "solicitudes_respondida_por_fkey"
+      columns: ["respondida_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -209,12 +273,46 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "latido":
+            "aceptar_solicitud":
+{ Args: { "solicitud": string }; Returns: string
+                           },
+"anular_invitacion":
+{ Args: { "invitacion": string }; Returns: undefined
+                           },
+"cambiar_acceso":
+{ Args: { "permitir": boolean,"persona": string }; Returns: undefined
+                           },
+"canjear_codigo":
+{ Args: { "codigo": string,"persona": string }; Returns: boolean
+                           },
+"invitar":
+{ Args: { "ficha"?: string,"para": Database["public"]['Enums']["papel"],"persona": string }; Returns: string
+                           },
+"latido":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"mirar_codigo":
+{ Args: { "codigo": string }; Returns: {
+              "despacho": string,"nombre": string,"papel": Database["public"]['Enums']["papel"]
+            }[]
+                           },
+"mis_asuntos":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "estado": Database["public"]['Enums']["estado_expediente"],"fase": Database["public"]['Enums']["fase_expediente"],"id": string,"materia": Database["public"]['Enums']["materia"],"referencia": string,"titulo": string
+            }[]
+                           },
+"pedir_acceso":
+{ Args: { "colegiacion"?: string,"correo"?: string,"horario"?: string,"motivo"?: string,"nombre": string,"para": Database["public"]['Enums']["papel"],"telefono"?: string }; Returns: undefined
+                           },
+"rechazar_solicitud":
+{ Args: { "deshacer"?: boolean,"solicitud": string }; Returns: undefined
+                           },
+"renovar_invitacion":
+{ Args: { "invitacion": string }; Returns: string
                            }
           }
           Enums: {
-            "estado_cliente": "activo"|"potencial"|"inactivo","estado_documento": "pendiente"|"listo","estado_expediente": "abierto"|"cerrado"|"archivado","fase_expediente": "estudio"|"reclamacion"|"demanda"|"juicio"|"sentencia","materia": "laboral"|"familia"|"civil"|"penal"|"administrativo"|"otra","tipo_actuacion": "llamada"|"correo"|"reunion"|"escrito"|"nota"|"fase","tipo_cliente": "fisica"|"juridica","tipo_plazo": "plazo"|"vista"|"tarea"
+            "estado_cliente": "activo"|"potencial"|"inactivo","estado_documento": "pendiente"|"listo","estado_expediente": "abierto"|"cerrado"|"archivado","estado_solicitud": "pendiente"|"aceptada"|"rechazada","fase_expediente": "estudio"|"reclamacion"|"demanda"|"juicio"|"sentencia","materia": "laboral"|"familia"|"civil"|"penal"|"administrativo"|"otra","papel": "administracion"|"abogado"|"cliente","tipo_actuacion": "llamada"|"correo"|"reunion"|"escrito"|"nota"|"fase","tipo_cliente": "fisica"|"juridica","tipo_plazo": "plazo"|"vista"|"tarea"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -330,7 +428,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "estado_cliente": ["activo", "potencial", "inactivo"],"estado_documento": ["pendiente", "listo"],"estado_expediente": ["abierto", "cerrado", "archivado"],"fase_expediente": ["estudio", "reclamacion", "demanda", "juicio", "sentencia"],"materia": ["laboral", "familia", "civil", "penal", "administrativo", "otra"],"tipo_actuacion": ["llamada", "correo", "reunion", "escrito", "nota", "fase"],"tipo_cliente": ["fisica", "juridica"],"tipo_plazo": ["plazo", "vista", "tarea"]
+            "estado_cliente": ["activo", "potencial", "inactivo"],"estado_documento": ["pendiente", "listo"],"estado_expediente": ["abierto", "cerrado", "archivado"],"estado_solicitud": ["pendiente", "aceptada", "rechazada"],"fase_expediente": ["estudio", "reclamacion", "demanda", "juicio", "sentencia"],"materia": ["laboral", "familia", "civil", "penal", "administrativo", "otra"],"papel": ["administracion", "abogado", "cliente"],"tipo_actuacion": ["llamada", "correo", "reunion", "escrito", "nota", "fase"],"tipo_cliente": ["fisica", "juridica"],"tipo_plazo": ["plazo", "vista", "tarea"]
           }
         }
 } as const

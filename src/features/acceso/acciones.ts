@@ -3,6 +3,7 @@
 import type { Route } from "next";
 import { redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
+import { unirseConCodigoGuardado } from "./canje";
 import { destinoSeguro } from "./destino";
 
 export type EstadoAcceso = { error: string; correo: string } | null;
@@ -21,6 +22,9 @@ export async function entrar(_anterior: EstadoAcceso, datos: FormData): Promise<
   if (error?.code === "invalid_credentials") {
     return { error: "Correo o contraseña incorrectos.", correo };
   }
+  if (error?.code === "email_not_confirmed") {
+    return { error: "Confirma antes tu correo con el enlace que te enviamos.", correo };
+  }
   if (error?.status === 429) {
     return { error: "Demasiados intentos. Espera unos minutos y vuelve a probar.", correo };
   }
@@ -34,9 +38,12 @@ export async function entrar(_anterior: EstadoAcceso, datos: FormData): Promise<
     .select("id")
     .eq("id", data.user.id)
     .maybeSingle();
-  if (!perfil) {
+  if (!perfil && !(await unirseConCodigoGuardado(supabase, data.user))) {
     await supabase.auth.signOut({ scope: "local" });
-    return { error: "Tu usuario todavía no está en ningún despacho.", correo };
+    return {
+      error: "Tu cuenta no tiene acceso al despacho. Pide un código a quien lo administra.",
+      correo,
+    };
   }
 
   redirect(destinoSeguro(datos.get("siguiente")) as Route);

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { obtenerPerfil } from "@/features/acceso/perfil";
+import { contarPendientes } from "@/features/accesos/datos";
 import { BotonBuscar } from "@/features/busqueda/ventana";
 import { cn } from "@/lib/utils";
 import { Cuenta } from "./cuenta";
@@ -17,6 +18,7 @@ export async function Cabecera({
   corta?: boolean;
 }) {
   const perfil = await obtenerPerfil();
+  const pendientes = perfil.papel === "administracion" ? await contarPendientes() : undefined;
 
   return (
     <header
@@ -36,7 +38,7 @@ export async function Cabecera({
       </Link>
       <div className="flex items-center gap-3">
         {buscador && <BotonBuscar claro={!oscura} corto={corta} />}
-        <Cuenta perfil={perfil} oscura={oscura} />
+        <Cuenta perfil={perfil} pendientes={pendientes} oscura={oscura} />
       </div>
     </header>
   );
