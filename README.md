@@ -85,5 +85,5 @@ npm run dev
 | `npm run lint` | Estilo del código |
 | `npm run typecheck` | Tipos |
 | `npm test` | Reglas |
-| `npm run test:permisos` | Que un despacho no ve los datos de otro |
+| `npm run test:permisos` | Que un despacho no ve los datos de otro, y que funciona con más de mil clientes |
 | `npm run test:e2e` | Recorridos en el navegador, en ordenador y móvil. La primera vez: `npx playwright install chromium` |

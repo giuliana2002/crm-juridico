@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { buscarPerfil } from "@/features/acceso/perfil";
 import type { EstadoPerfil } from "@/features/perfiles/acciones";
+import { SESION_CERRADA } from "@/lib/supabase/fallo";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { erroresPorCampo } from "@/lib/validacion";
 import { esquemaDespacho, esquemaEspacio, esquemaManera } from "./validacion";
@@ -24,7 +25,7 @@ export async function guardarEspacio(_: EstadoPerfil, formulario: FormData): Pro
   const perfil = await buscarPerfil();
   const leidos = esquemaEspacio.safeParse(Object.fromEntries(formulario));
   if (!leidos.success) return { errores: erroresPorCampo(leidos.error) };
-  if (!perfil) return { errores: { general: NO_GUARDADO } };
+  if (!perfil) return { errores: { general: SESION_CERRADA } };
   const supabase = await crearClienteServidor();
   return resultado((await supabase.from("perfiles").update(leidos.data).eq("id", perfil.id)).error);
 }
@@ -33,7 +34,7 @@ export async function guardarManera(_: EstadoPerfil, formulario: FormData): Prom
   const perfil = await buscarPerfil();
   const leidos = esquemaManera.safeParse(Object.fromEntries(formulario));
   if (!leidos.success) return { errores: erroresPorCampo(leidos.error) };
-  if (!perfil) return { errores: { general: NO_GUARDADO } };
+  if (!perfil) return { errores: { general: SESION_CERRADA } };
   const supabase = await crearClienteServidor();
   return resultado((await supabase.from("perfiles").update(leidos.data).eq("id", perfil.id)).error);
 }
@@ -45,7 +46,8 @@ export async function guardarDespacho(
   const perfil = await buscarPerfil();
   const leidos = esquemaDespacho.safeParse(Object.fromEntries(formulario));
   if (!leidos.success) return { errores: erroresPorCampo(leidos.error) };
-  if (perfil?.papel !== "administracion") return { errores: { general: SOLO_ADMINISTRACION } };
+  if (!perfil) return { errores: { general: SESION_CERRADA } };
+  if (perfil.papel !== "administracion") return { errores: { general: SOLO_ADMINISTRACION } };
   const supabase = await crearClienteServidor();
   return resultado(
     (await supabase.from("despachos").update(leidos.data).eq("id", perfil.despachoId)).error,

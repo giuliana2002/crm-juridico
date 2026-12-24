@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { explicarFallo } from "@/lib/supabase/fallo";
 import type { Database } from "@/lib/supabase/tipos";
 import { erroresPorCampo } from "@/lib/validacion";
 import { esquemaPlazo, type DatosPlazo, type ErroresPlazo } from "./validacion";
@@ -20,7 +21,7 @@ export async function guardarPlazo(
     if (error?.code === "23503") {
       return { ok: false, errores: { expediente_id: "Elige el expediente." } };
     }
-    if (error && error.code !== "23505") return noGuardado(error.code);
+    if (error && error.code !== "23505") return noGuardado(supabase, error.code);
     return { ok: true, expedienteId: expediente_id };
   }
   const { data, error } = await supabase
@@ -29,16 +30,16 @@ export async function guardarPlazo(
     .eq("id", id)
     .select("expediente_id")
     .maybeSingle();
-  if (error) return noGuardado(error.code);
+  if (error) return noGuardado(supabase, error.code);
   if (!data) return { ok: false, errores: { general: "Este plazo ya no existe." } };
   return { ok: true, expedienteId: data.expediente_id };
 }
 
-function noGuardado(codigo: string) {
+async function noGuardado(supabase: Supabase, codigo: string) {
   console.error("Error al guardar un plazo", codigo);
   return {
     ok: false as const,
-    errores: { general: "No se ha podido guardar. Vuelve a probar." },
+    errores: { general: await explicarFallo(supabase) },
   };
 }
 

@@ -1,6 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { explicarFallo } from "@/lib/supabase/fallo";
 import type { Database } from "@/lib/supabase/tipos";
+import { leerTodas } from "@/lib/supabase/todas";
 import type { Orden } from "@/features/personalizar/opciones";
 import { erroresPorCampo } from "@/lib/validacion";
 import {
@@ -16,7 +18,6 @@ import {
 type Supabase = SupabaseClient<Database>;
 type Resultado<Errores> = { ok: true; id: string } | { ok: false; errores: Errores };
 
-const NO_GUARDADO = "No se ha podido guardar. Vuelve a probar.";
 export const EXPEDIENTES_POR_PAGINA = 50;
 
 /** Como en los clientes, el `id` lo pone el formulario para que enviarlo dos veces no duplique. */
@@ -39,7 +40,7 @@ export async function guardarExpediente(
   if (error?.code === "23503") return { ok: false, errores: { cliente_id: "Elige un cliente." } };
   if (error) {
     console.error("Error al guardar un expediente", error.code);
-    return { ok: false, errores: { general: NO_GUARDADO } };
+    return { ok: false, errores: { general: await explicarFallo(supabase) } };
   }
   if (data.length === 0) return { ok: false, errores: { general: "Este expediente ya no existe." } };
   return { ok: true, id };
@@ -56,7 +57,7 @@ export async function registrarActuacion(
   // 23505: el mismo formulario ya se había enviado.
   if (error && error.code !== "23505") {
     console.error("Error al apuntar una actuación", error.code);
-    return { ok: false, errores: { general: NO_GUARDADO } };
+    return { ok: false, errores: { general: await explicarFallo(supabase) } };
   }
   return { ok: true, id: revision.data.id };
 }
@@ -129,12 +130,15 @@ export async function listarExpedientes(
 
 /** Expedientes abiertos, para elegir uno en un formulario. */
 export async function listarOpciones(supabase: Supabase) {
-  const { data, error } = await supabase
-    .from("expedientes")
-    .select("id, titulo, referencia")
-    .eq("estado", "abierto")
-    .order("titulo")
-    .limit(1000);
+  const { data, error } = await leerTodas((desde, hasta) =>
+    supabase
+      .from("expedientes")
+      .select("id, titulo, referencia")
+      .eq("estado", "abierto")
+      .order("titulo")
+      .order("id")
+      .range(desde, hasta),
+  );
   if (error) throw new Error("No se han podido leer los expedientes.", { cause: error });
   return data;
 }

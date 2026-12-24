@@ -1,7 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { terminosBusqueda } from "@/lib/busqueda";
+import { explicarFallo } from "@/lib/supabase/fallo";
 import type { Database } from "@/lib/supabase/tipos";
+import { leerTodas } from "@/lib/supabase/todas";
 import { erroresPorCampo } from "@/lib/validacion";
 import { esquemaCliente, type CampoCliente, type DatosCliente } from "./validacion";
 
@@ -40,7 +42,7 @@ export async function guardarCliente(
   }
   if (error) {
     console.error("Error al guardar un cliente", error.code);
-    return { ok: false, errores: { general: "No se ha podido guardar. Vuelve a probar." } };
+    return { ok: false, errores: { general: await explicarFallo(supabase) } };
   }
   if (data.length === 0) return { ok: false, errores: { general: "Este cliente ya no existe." } };
   return { ok: true, id };
@@ -76,7 +78,9 @@ export async function buscarClientes(supabase: Supabase, texto = "", pagina = 0)
 
 /** Nombre de cada cliente por su `id`, para elegir uno al abrir un expediente. */
 export async function nombresClientes(supabase: Supabase): Promise<Record<string, string>> {
-  const { data, error } = await supabase.from("clientes").select("id, nombre").order("nombre");
+  const { data, error } = await leerTodas((desde, hasta) =>
+    supabase.from("clientes").select("id, nombre").order("nombre").order("id").range(desde, hasta),
+  );
   if (error) throw new Error("No se han podido leer los clientes.", { cause: error });
   return Object.fromEntries(data.map(({ id, nombre }) => [id, nombre]));
 }

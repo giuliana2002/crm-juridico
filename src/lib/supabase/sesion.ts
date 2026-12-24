@@ -25,6 +25,9 @@ export async function actualizarSesion(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const { pathname, search } = request.nextUrl;
   if (data?.claims || PUBLICAS.includes(pathname)) return respuesta;
+  // Al guardar un formulario, una redirección rompería la página y se perdería lo escrito.
+  // Se deja pasar: la base de datos no guarda nada sin sesión y el formulario lo explica.
+  if (request.method === "POST" && request.headers.has("next-action")) return respuesta;
 
   const login = new URL("/login", request.url);
   if (pathname !== "/") login.searchParams.set("siguiente", pathname + search);
