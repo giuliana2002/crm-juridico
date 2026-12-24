@@ -1,5 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { formatearFecha } from "@/lib/fechas";
 import { formatearTamano, nombreTipo } from "./archivo";
 import type { Documento } from "./datos";
@@ -24,15 +25,17 @@ export function Hojas({
             href={`/documentos/${documento.id}`}
             className="group block rounded-sm outline-offset-4 focus-visible:outline-3"
           >
-            <span
-              aria-hidden
-              className="flex aspect-[3/3.4] flex-col gap-2 rounded-[0.25rem_1.375rem_0.25rem_0.25rem] bg-white p-4 shadow-[0_0_0_1px_rgb(16_38_84/0.07),0_2px_4px_rgb(16_38_84/0.08),0_22px_34px_-16px_rgb(16_38_84/0.35)] transition-transform group-hover:-translate-y-1"
-            >
-              <span className="mb-2 text-sm font-semibold">{nombreTipo(documento.nombre)}</span>
-              {["w-11/12", "w-full", "w-4/5", "w-3/5", "w-11/12", "w-2/5"].map((ancho, linea) => (
-                <span key={linea} className={`h-1 rounded-full bg-[#c5cedb] ${ancho}`} />
-              ))}
-            </span>
+            <ViewTransition name={`documento-${documento.id}`} share="hoja-abierta" default="none">
+              <span
+                aria-hidden
+                className="flex aspect-[3/3.4] flex-col gap-2 rounded-[0.25rem_1.375rem_0.25rem_0.25rem] bg-white p-4 shadow-[0_0_0_1px_rgb(16_38_84/0.07),0_2px_4px_rgb(16_38_84/0.08),0_22px_34px_-16px_rgb(16_38_84/0.35)] transition-transform group-hover:-translate-y-1"
+              >
+                <span className="mb-2 text-sm font-semibold">{nombreTipo(documento.nombre)}</span>
+                {["w-11/12", "w-full", "w-4/5", "w-3/5", "w-11/12", "w-2/5"].map((ancho, linea) => (
+                  <span key={linea} className={`h-1 rounded-full bg-[#c5cedb] ${ancho}`} />
+                ))}
+              </span>
+            </ViewTransition>
             <span className="mt-3 line-clamp-3 leading-snug font-medium wrap-anywhere">
               {documento.nombre}
             </span>

@@ -1,15 +1,17 @@
-import { ChevronLeft, Mail, Phone, Plus } from "lucide-react";
+import { Mail, Phone, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { Cabecera } from "@/components/cabecera";
+import { Pantalla } from "@/components/pantalla";
 import { Button } from "@/components/ui/button";
 import { obtenerCliente } from "@/features/clientes/datos";
 import { buscarDocumentos } from "@/features/documentos/datos";
 import { Documentos } from "@/features/documentos/hojas";
 import { CarpetaPequena } from "@/features/expedientes/carpetas";
-import { BotonBuscar } from "@/features/busqueda/ventana";
 import { listarExpedientes } from "@/features/expedientes/datos";
+import { Volver } from "@/features/navegacion/volver";
 import { formatearFecha } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
@@ -52,94 +54,99 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
   ];
 
   return (
-    <main id="contenido" tabIndex={-1} className="flex min-h-dvh flex-col outline-none lg:flex-row">
-      <section
-        aria-label="Datos del cliente"
-        className="noche px-5 pt-6 pb-12 text-white md:px-11 lg:w-[31%] lg:min-w-88 lg:pb-36"
+    <Pantalla>
+      <main
+        id="contenido"
+        tabIndex={-1}
+        className="flex min-h-dvh flex-col outline-none lg:flex-row"
       >
-        <div className="flex items-center justify-between gap-3">
-        <Link
-          href="/clientes"
-          className="-ml-1.5 inline-flex min-h-11 items-center gap-2 rounded-lg pr-3 text-lg outline-sidebar-ring focus-visible:outline-3"
+        <section
+          aria-label="Datos del cliente"
+          className="noche px-5 pt-6 pb-12 text-white md:px-11 lg:w-[31%] lg:min-w-88 lg:pb-36"
         >
-          <ChevronLeft aria-hidden className="size-6" />
-          Volver a clientes
-        </Link>
-          <BotonBuscar />
-        </div>
-        <h1 className="mt-8 font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
-          {cliente.nombre}
-        </h1>
-        <p className="mt-3 mb-7 text-lg text-[#d8dfeb]">
-          {estados[cliente.estado]} desde el {formatearFecha(cliente.creado_en)}
-        </p>
-        {cliente.telefono ? (
-          <Button asChild variant="oro" size="xl" className="w-full focus-visible:ring-white">
-            <a href={`tel:${cliente.telefono.replace(/[^\d+]/g, "")}`}>
-              <Phone aria-hidden className="size-5" />
-              Llamar al {cliente.telefono}
-            </a>
-          </Button>
-        ) : (
-          cliente.email && (
+          <Cabecera oscura corta />
+          <div className="mt-6 md:mt-8">
+            <Volver
+              nombre={cliente.nombre}
+              padre={{ href: "/clientes", nombre: "Clientes" }}
+              oscura
+              rastro={false}
+            />
+          </div>
+          <h1 className="mt-3 font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
+            {cliente.nombre}
+          </h1>
+          <p className="mt-3 mb-7 text-lg text-[#d8dfeb]">
+            {estados[cliente.estado]} desde el {formatearFecha(cliente.creado_en)}
+          </p>
+          {cliente.telefono ? (
             <Button asChild variant="oro" size="xl" className="w-full focus-visible:ring-white">
-              <a href={`mailto:${cliente.email}`}>
-                <Mail aria-hidden className="size-5" />
-                Escribirle un correo
+              <a href={`tel:${cliente.telefono.replace(/[^\d+]/g, "")}`}>
+                <Phone aria-hidden className="size-5" />
+                Llamar al {cliente.telefono}
               </a>
             </Button>
-          )
-        )}
-        <dl className="mt-7">
-          {datos.map(([nombre, valor]) => (
-            <div key={nombre} className="border-t border-white/20 py-3.5">
-              <dt className="text-[#c3cddc]">{nombre}</dt>
-              <dd className="mt-0.5 text-lg wrap-anywhere">{valor ?? "Sin apuntar"}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link
-          href={`/clientes/${cliente.id}/editar`}
-          className="mt-4 inline-flex h-12 items-center rounded-xl border border-white/50 px-5 text-lg outline-offset-3 outline-sidebar-ring hover:bg-white/10 focus-visible:outline-3"
-        >
-          Editar sus datos
-        </Link>
-      </section>
-      <div className="min-w-0 flex-1 px-5 pt-9 pb-36 md:px-16">
-        <section className="aviso max-w-3xl rounded-[1.625rem] p-6 md:p-8">
-          <h2 className="font-titulo text-2xl font-medium">Antes de llamar</h2>
-          <p className="mt-3 max-w-prose text-xl leading-relaxed whitespace-pre-line wrap-anywhere">
-            {cliente.notas ?? "Apunta aquí a qué hora prefiere hablar o qué le preocupa."}
-          </p>
-        </section>
-        <section className="mt-10 max-w-3xl">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-titulo text-2xl font-medium">Sus asuntos</h2>
-            <Link
-              href={`/expedientes/nuevo?cliente=${cliente.id}`}
-              className="tinta flex h-12 items-center gap-2 rounded-[0.875rem] px-5 font-medium outline-offset-3 focus-visible:outline-3"
-            >
-              <Plus aria-hidden className="size-5" />
-              Nuevo expediente
-            </Link>
-          </div>
-          {expedientes.length > 0 ? (
-            <ul className="mt-5 grid gap-5 md:grid-cols-2">
-              {expedientes.map((expediente) => (
-                <li key={expediente.id}>
-                  <CarpetaPequena expediente={expediente} />
-                </li>
-              ))}
-            </ul>
           ) : (
-            <p className="mt-3 text-lg text-muted-foreground">Todavía no tiene expedientes.</p>
+            cliente.email && (
+              <Button asChild variant="oro" size="xl" className="w-full focus-visible:ring-white">
+                <a href={`mailto:${cliente.email}`}>
+                  <Mail aria-hidden className="size-5" />
+                  Escribirle un correo
+                </a>
+              </Button>
+            )
           )}
+          <dl className="mt-7">
+            {datos.map(([nombre, valor]) => (
+              <div key={nombre} className="border-t border-white/20 py-3.5">
+                <dt className="text-[#c3cddc]">{nombre}</dt>
+                <dd className="mt-0.5 text-lg wrap-anywhere">{valor ?? "Sin apuntar"}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link
+            href={`/clientes/${cliente.id}/editar`}
+            className="mt-4 inline-flex h-12 items-center rounded-xl border border-white/50 px-5 text-lg outline-offset-3 outline-sidebar-ring hover:bg-white/10 focus-visible:outline-3"
+          >
+            Editar sus datos
+          </Link>
         </section>
-        <section className="mt-12 max-w-3xl">
-          <h2 className="mb-5 font-titulo text-2xl font-medium">Sus documentos</h2>
-          <Documentos documentos={documentos} total={total} clienteId={cliente.id} />
-        </section>
-      </div>
-    </main>
+        <div className="min-w-0 flex-1 px-5 pt-9 pb-36 md:px-16">
+          <section className="aviso max-w-3xl rounded-[1.625rem] p-6 md:p-8">
+            <h2 className="font-titulo text-2xl font-medium">Antes de llamar</h2>
+            <p className="mt-3 max-w-prose text-xl leading-relaxed whitespace-pre-line wrap-anywhere">
+              {cliente.notas ?? "Apunta aquí a qué hora prefiere hablar o qué le preocupa."}
+            </p>
+          </section>
+          <section className="mt-10 max-w-3xl">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-titulo text-2xl font-medium">Sus asuntos</h2>
+              <Link
+                href={`/expedientes/nuevo?cliente=${cliente.id}`}
+                className="tinta flex h-12 items-center gap-2 rounded-[0.875rem] px-5 font-medium outline-offset-3 focus-visible:outline-3"
+              >
+                <Plus aria-hidden className="size-5" />
+                Nuevo expediente
+              </Link>
+            </div>
+            {expedientes.length > 0 ? (
+              <ul className="mt-5 grid gap-5 md:grid-cols-2">
+                {expedientes.map((expediente) => (
+                  <li key={expediente.id}>
+                    <CarpetaPequena expediente={expediente} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-lg text-muted-foreground">Todavía no tiene expedientes.</p>
+            )}
+          </section>
+          <section className="mt-12 max-w-3xl">
+            <h2 className="mb-5 font-titulo text-2xl font-medium">Sus documentos</h2>
+            <Documentos documentos={documentos} total={total} clienteId={cliente.id} />
+          </section>
+        </div>
+      </main>
+    </Pantalla>
   );
 }

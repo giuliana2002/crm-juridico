@@ -52,7 +52,7 @@ test("se abre una carpeta desde el cliente, avanza de fase, se apunta una llamad
     );
     await expect(page.getByLabel("¿Qué acaba de pasar?")).toHaveValue("");
 
-    await page.getByRole("link", { name: "Resumen" }).click();
+    await page.getByRole("link", { name: "Resumen", exact: true }).click();
     await expect(page.getByText("Pregunta cuándo hay respuesta")).toBeVisible();
 
     await page.getByRole("link", { name: "Editar", exact: true }).click();
@@ -62,9 +62,9 @@ test("se abre una carpeta desde el cliente, avanza de fase, se apunta una llamad
 
     await page.goto("/expedientes");
     await expect(page.getByText("Despido de Elena Prieto")).toBeVisible();
-    await expect(page.getByText(titulo)).toHaveCount(0);
+    await expect(page.locator("summary", { hasText: titulo })).toHaveCount(0);
     await page.getByRole("link", { name: "Cerrados" }).click();
-    await expect(page.getByText(titulo)).toBeVisible();
+    await expect(page.locator("summary", { hasText: titulo })).toBeVisible();
   } finally {
     await borrar(titulo);
   }

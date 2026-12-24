@@ -12,7 +12,11 @@ export default async function EditarClientePage({ params }: PageProps<"/clientes
   if (!cliente) notFound();
 
   return (
-    <Pagina titulo={`Editar a ${cliente.nombre}`}>
+    <Pagina
+      titulo={`Editar a ${cliente.nombre}`}
+      formulario
+      padre={{ href: `/clientes/${cliente.id}`, nombre: cliente.nombre }}
+    >
       <FormularioCliente id={cliente.id} cliente={cliente} />
     </Pagina>
   );

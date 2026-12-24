@@ -1,43 +1,42 @@
-import { obtenerPerfil } from "@/features/acceso/perfil";
-import { BotonBuscar } from "@/features/busqueda/ventana";
+import { Volver } from "@/features/navegacion/volver";
 import { cn } from "@/lib/utils";
-import { Cuenta } from "./cuenta";
-import { Marca } from "./marca";
+import { Cabecera } from "./cabecera";
+import { Pantalla } from "./pantalla";
 
-/** Página con el logotipo y la cuenta arriba. */
-export async function Pagina({
+/** Página con la cabecera, el botón de volver y el título. */
+export function Pagina({
   titulo,
+  padre = { href: "/", nombre: "Inicio" },
+  formulario = false,
   accion,
   oscura = false,
   children,
 }: {
   titulo: string;
+  /** Adónde lleva «Volver» si se entra directamente. */
+  padre?: { href: string; nombre: string };
+  formulario?: boolean;
   accion?: React.ReactNode;
   oscura?: boolean;
   children: React.ReactNode;
 }) {
-  const perfil = await obtenerPerfil();
-
   return (
-    <div className={cn(oscura && "noche min-h-dvh text-white")}>
-    <div className="mx-auto max-w-6xl px-5 pt-7 pb-36 md:px-12">
-      <header className="flex items-center justify-between gap-4">
-        <Marca />
-        <div className="flex items-center gap-3">
-          <BotonBuscar claro={!oscura} />
-          <Cuenta perfil={perfil} oscura={oscura} />
+    <Pantalla>
+      <div className={cn(oscura && "noche min-h-dvh text-white")}>
+        <div className="mx-auto max-w-6xl px-5 pt-7 pb-36 md:px-12">
+          <Cabecera oscura={oscura} />
+          <main id="contenido" tabIndex={-1} className="mt-6 outline-none md:mt-8">
+            <Volver nombre={titulo} formulario={formulario} padre={padre} oscura={oscura} />
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+              <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
+                {titulo}
+              </h1>
+              {accion}
+            </div>
+            <div className="mt-8">{children}</div>
+          </main>
         </div>
-      </header>
-      <main id="contenido" tabIndex={-1} className="mt-10 outline-none md:mt-14">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
-            {titulo}
-          </h1>
-          {accion}
-        </div>
-        <div className="mt-8">{children}</div>
-      </main>
-    </div>
-    </div>
+      </div>
+    </Pantalla>
   );
 }

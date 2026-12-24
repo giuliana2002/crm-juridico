@@ -3,6 +3,7 @@
 import { Eye, EyeOff } from "lucide-react";
 import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { OlvidarCamino } from "@/features/navegacion/volver";
 import { entrar } from "./acciones";
 
 const CAMPO =
@@ -15,6 +16,7 @@ export function FormularioAcceso({ siguiente }: { siguiente?: string }) {
 
   return (
     <form action={accion} className="grid gap-5">
+      <OlvidarCamino />
       {siguiente && <input type="hidden" name="siguiente" value={siguiente} />}
       <div className="grid gap-2">
         <label htmlFor="correo">Correo electrónico</label>

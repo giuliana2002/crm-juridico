@@ -34,7 +34,7 @@ export function Cuenta({
       <div
         id="cuenta"
         popover="auto"
-        className="hoja fixed inset-auto top-20 right-5 w-72 max-w-[calc(100vw-2.5rem)] rounded-2xl p-5 text-foreground"
+        className="hoja aparece fixed inset-auto top-20 right-5 w-72 supports-[position-area:bottom]:inset-auto supports-[position-area:bottom]:my-2 supports-[position-area:bottom]:[position-area:bottom_span-left] max-w-[calc(100vw-2.5rem)] rounded-2xl p-5 text-foreground"
       >
         <p className="font-semibold wrap-anywhere">{perfil.nombre}</p>
         <p className="text-muted-foreground wrap-anywhere">{perfil.despacho}</p>

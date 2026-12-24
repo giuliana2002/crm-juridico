@@ -45,7 +45,7 @@ export function DiezDias({ dias, plazos }: { dias: string[]; plazos: Plazo[] }) 
               aria-pressed={dia === activo}
               aria-label={`${nombre(dia)}, ${cuantos === 0 ? "nada pendiente" : `${cuantos} ${cuantos === 1 ? "pendiente" : "pendientes"}`}`}
               className={cn(
-                "flex h-27 flex-col items-center gap-1 overflow-hidden rounded-[0.875rem] pt-2.5 shadow-md outline-offset-3 focus-visible:outline-3",
+                "flex h-27 flex-col items-center gap-1 overflow-hidden rounded-[0.875rem] pt-2.5 shadow-md transition-colors outline-offset-3 focus-visible:outline-3",
                 dia === activo ? "bg-foreground text-white" : "bg-white hover:bg-secondary",
               )}
             >
@@ -57,7 +57,7 @@ export function DiezDias({ dias, plazos }: { dias: string[]; plazos: Plazo[] }) 
               </span>
               <span
                 aria-hidden
-                className="mt-auto w-full bg-[#d9a92f]"
+                className="mt-auto w-full bg-[#d9a92f] transition-[height] duration-300"
                 style={{ height: `${Math.min(cuantos, 3) * 0.75}rem` }}
               />
             </button>
@@ -65,22 +65,24 @@ export function DiezDias({ dias, plazos }: { dias: string[]; plazos: Plazo[] }) 
         })}
       </div>
       <div aria-live="polite" className="mt-4 min-h-14 text-lg">
-        <p className="font-semibold">{nombre(activo)}</p>
-        {suyos.length === 0 && <p className="text-muted-foreground">Nada pendiente.</p>}
-        <ul>
-          {suyos.map(({ id, titulo, hora, expedientes: expediente }) => (
-            <li key={id} className="mt-1 wrap-anywhere">
-              {hora && `${hora.slice(0, 5)}, `}
-              {titulo}.{" "}
-              <Link
-                href={`/expedientes/${expediente.id}?parte=plazos`}
-                className="underline underline-offset-4"
-              >
-                {expediente.titulo}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div key={activo} className="animate-in duration-200 fade-in slide-in-from-bottom-1">
+          <p className="font-semibold">{nombre(activo)}</p>
+          {suyos.length === 0 && <p className="text-muted-foreground">Nada pendiente.</p>}
+          <ul>
+            {suyos.map(({ id, titulo, hora, expedientes: expediente }) => (
+              <li key={id} className="mt-1 wrap-anywhere">
+                {hora && `${hora.slice(0, 5)}, `}
+                {titulo}.{" "}
+                <Link
+                  href={`/expedientes/${expediente.id}?parte=plazos`}
+                  className="underline underline-offset-4"
+                >
+                  {expediente.titulo}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

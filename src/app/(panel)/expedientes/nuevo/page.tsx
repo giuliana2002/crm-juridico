@@ -14,7 +14,11 @@ export default async function NuevoExpedientePage({
   const clientes = await nombresClientes(await crearClienteServidor());
 
   return (
-    <Pagina titulo="Nuevo expediente">
+    <Pagina
+      titulo="Nuevo expediente"
+      formulario
+      padre={{ href: "/expedientes", nombre: "Expedientes" }}
+    >
       <FormularioExpediente
         id={crypto.randomUUID()}
         hoy={hoy()}

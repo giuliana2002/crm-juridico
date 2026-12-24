@@ -1,9 +1,11 @@
-import { Check, Pencil, Undo2 } from "lucide-react";
+import { Pencil } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { cuandoEs, estadoPlazo, formatearFecha, type EstadoPlazo } from "@/lib/fechas";
 import { cn } from "@/lib/utils";
 import { marcar } from "./acciones";
+import { BotonHecho } from "./boton-hecho";
 import type { Plazo } from "./datos";
 import { TIPOS } from "./validacion";
 
@@ -54,7 +56,7 @@ export function PlazosPendientes({
 /** Botón que despliega el formulario para añadir. */
 export function Anadir({ children }: { children: React.ReactNode }) {
   return (
-    <details>
+    <details className="despliega">
       <summary className="tinta flex h-13 w-fit cursor-pointer list-none items-center rounded-2xl px-5 text-lg font-medium outline-offset-3 focus-visible:outline-3 [&::-webkit-details-marker]:hidden">
         Añadir plazo o tarea
       </summary>
@@ -72,7 +74,7 @@ export function PlazosHechos({
 }) {
   if (plazos.length === 0) return null;
   return (
-    <details className="mt-10">
+    <details className="despliega mt-10">
       <summary className="w-fit cursor-pointer rounded-lg py-2 text-lg font-medium outline-offset-3 focus-visible:outline-3">
         Últimos hechos
       </summary>
@@ -98,65 +100,65 @@ function Fila({
   const vencido = !hecho && estadoPlazo(fecha, ahora) === "vencido";
 
   return (
-    <li className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#d5dce6] py-4">
-      <div className="min-w-0 flex-[1_1_18rem]">
-        <p className={cn("text-xl leading-snug font-medium wrap-anywhere", hecho && "line-through")}>
-          {titulo}
-        </p>
-        <p className="mt-1 text-muted-foreground">
-          {hecho && hecho_en ? (
-            `Hecho el ${formatearFecha(hecho_en)}`
-          ) : (
-            <>
-              <span className={cn("font-semibold text-foreground", vencido && "text-destructive")}>
-                {cuandoEs(fecha, ahora)}
-              </span>
-              , {fechaYHora(plazo)}. {TIPOS[tipo]}
-            </>
-          )}
-          .
-        </p>
-        {conExpediente && (
-          <p className="mt-1 wrap-anywhere">
-            <Link
-              href={`/expedientes/${expediente.id}?parte=plazos`}
-              className="underline underline-offset-4"
-            >
-              {expediente.titulo}
-            </Link>
-            , {expediente.clientes.nombre}
-          </p>
-        )}
-      </div>
-      <div className="flex items-center gap-2">
-        {!hecho && (
-          <Link
-            href={`/expedientes/${expediente.id}?parte=plazos&editar=${id}` as Route}
-            aria-label={`Editar: ${titulo}`}
-            className="grid size-11 place-items-center rounded-xl hover:bg-secondary focus-visible:outline-3"
+    <ViewTransition enter="pestana" exit="tarea-hecha" update="recolocar" default="none">
+      <li className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#d5dce6] py-4">
+        <div className="min-w-0 flex-[1_1_18rem]">
+          <p
+            className={cn(
+              "text-xl leading-snug font-medium wrap-anywhere",
+              hecho && "line-through",
+            )}
           >
-            <Pencil aria-hidden className="size-5" />
-          </Link>
-        )}
-        <BotonMarcar id={id} titulo={titulo} hecho={hecho} />
-      </div>
-    </li>
+            {titulo}
+          </p>
+          <p className="mt-1 text-muted-foreground">
+            {hecho && hecho_en ? (
+              `Hecho el ${formatearFecha(hecho_en)}`
+            ) : (
+              <>
+                <span
+                  className={cn("font-semibold text-foreground", vencido && "text-destructive")}
+                >
+                  {cuandoEs(fecha, ahora)}
+                </span>
+                , {fechaYHora(plazo)}. {TIPOS[tipo]}
+              </>
+            )}
+            .
+          </p>
+          {conExpediente && (
+            <p className="mt-1 wrap-anywhere">
+              <Link
+                href={`/expedientes/${expediente.id}?parte=plazos`}
+                className="underline underline-offset-4"
+              >
+                {expediente.titulo}
+              </Link>
+              , {expediente.clientes.nombre}
+            </p>
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          {!hecho && (
+            <Link
+              href={`/expedientes/${expediente.id}?parte=plazos&editar=${id}` as Route}
+              aria-label={`Editar: ${titulo}`}
+              className="grid size-11 place-items-center rounded-xl hover:bg-secondary focus-visible:outline-3"
+            >
+              <Pencil aria-hidden className="size-5" />
+            </Link>
+          )}
+          <BotonMarcar id={id} titulo={titulo} hecho={hecho} />
+        </div>
+      </li>
+    </ViewTransition>
   );
 }
 
 export function BotonMarcar({ id, titulo, hecho }: Pick<Plazo, "id" | "titulo" | "hecho">) {
-  const Icono = hecho ? Undo2 : Check;
-  const texto = hecho ? "Deshacer" : "Marcar como hecho";
   return (
     <form action={marcar.bind(null, id, !hecho)}>
-      <button
-        type="submit"
-        aria-label={`${texto}: ${titulo}`}
-        className="flex h-12 items-center gap-2.5 rounded-[0.875rem] border border-input bg-white px-4 font-medium outline-offset-3 hover:bg-secondary focus-visible:outline-3"
-      >
-        <Icono aria-hidden className="size-5" />
-        {texto}
-      </button>
+      <BotonHecho titulo={titulo} hecho={hecho} />
     </form>
   );
 }
