@@ -108,10 +108,10 @@ tests/e2e/                  recorridos en el navegador
 
 **Consume:** `obtenerCliente`, `obtenerExpediente`. **Produce:** `prepararSubida(datos)`, `confirmarSubida(id)`, `obtenerEnlace(id): Promise<string>` y `buscarDocumentos(texto)` en `src/features/documentos/`.
 
-- [ ] Migración de `documentos` con permisos, almacén privado y sus políticas por despacho.
-- [ ] Pruebas: el usuario del despacho A no abre un archivo del B; un documento no puede ir a un expediente de otro cliente.
-- [ ] Pruebas en navegador: subir, encontrar, ver y descargar `Demanda nº 1 #final.pdf` conservando el nombre; un archivo de más de 50 MB muestra «El archivo supera los 50 MB»; una subida cortada no aparece en el listado.
-- [ ] Implementar subida directa con progreso y arrastre, visor de PDF e imágenes, y descarga del resto. Los enlaces caducan a los 5 minutos.
+- [x] Migración de `documentos` con permisos, almacén privado y sus políticas por despacho.
+- [x] Pruebas: el usuario del despacho A no abre un archivo del B; un documento no puede ir a un expediente de otro cliente.
+- [x] Pruebas en navegador: subir, encontrar, ver y descargar `Demanda nº 1 #final.pdf` conservando el nombre; un archivo de más de 50 MB muestra «El archivo supera los 50 MB»; una subida cortada no aparece en el listado.
+- [x] Implementar subida directa con progreso y arrastre, visor de PDF e imágenes, y descarga del resto. Los enlaces caducan a los 5 minutos.
 
 ## Tarea 6. `feat/busqueda-inicio`
 

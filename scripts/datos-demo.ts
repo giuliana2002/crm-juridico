@@ -4,6 +4,7 @@
  *      npm run datos-demo -- .env.x  (lee otro archivo)
  */
 import { createClient } from "@supabase/supabase-js";
+import { crearPdf } from "./pdf-demo.ts";
 
 process.loadEnvFile(process.argv[2] ?? ".env.local");
 
@@ -153,6 +154,72 @@ const expedientes = [
   })),
 }));
 
+const documentos = [
+  {
+    expediente: 1, nombre: "Carta de despido.pdf", creado_en: "2026-09-24T17:30:00Z",
+    texto: [
+      "Distribuciones Inventadas SL. Getafe, 24 de septiembre de 2026.",
+      "Estimada Elena: le comunicamos que la empresa ha decidido extinguir su contrato por bajo rendimiento, con efectos desde el día de hoy.",
+      "Tiene a su disposición la liquidación de haberes en las oficinas de la empresa.",
+    ],
+  },
+  {
+    expediente: 1, nombre: "Nóminas 2026.pdf", creado_en: "2026-09-24T17:35:00Z",
+    texto: [
+      "Trabajadora: Elena Prieto Sanz. Categoría: administrativa. Antigüedad: 2 de mayo de 2017.",
+      "Salario bruto mensual, con pagas extra incluidas: 1.850,00 euros. Enero a agosto de 2026.",
+    ],
+  },
+  {
+    expediente: 1, nombre: "Demanda por despido.pdf", creado_en: "2026-10-15T09:10:00Z",
+    texto: [
+      "Al Juzgado de lo Social de Madrid.",
+      "Elena Prieto Sanz, asistida por la letrada Lucía Robledo, presenta demanda por despido contra Distribuciones Inventadas SL.",
+      "Solicita que el despido se declare improcedente, con readmisión o indemnización de 18.900 euros.",
+    ],
+  },
+  {
+    expediente: 1, nombre: "Decreto de admisión.pdf", creado_en: "2026-10-29T12:00:00Z",
+    texto: [
+      "Juzgado de lo Social número 99 de Madrid. Autos 912/2026.",
+      "Se admite a trámite la demanda. Se señala el acto del juicio para el 3 de febrero de 2027 a las 10:00 horas, en la sala 4.",
+    ],
+  },
+  {
+    expediente: 2, nombre: "Demanda de divorcio.pdf", creado_en: "2026-11-19T10:20:00Z",
+    texto: [
+      "Marta Iglesias Roca presenta demanda de divorcio y solicita la custodia compartida de sus dos hijos y el uso de la vivienda familiar.",
+    ],
+  },
+  {
+    expediente: 3, nombre: "Burofax a Transportes Imaginarios.pdf", creado_en: "2026-11-03T11:45:00Z",
+    texto: [
+      "Talleres Quimera SL reclama el pago de tres facturas de reparación, por un total de 7.420 euros, en un plazo de diez días.",
+    ],
+  },
+  {
+    cliente: 5, nombre: "Correo de Iñaki sobre la fianza.pdf", creado_en: "2026-12-21T16:05:00Z",
+    texto: ["Buenos días. Dejé el piso hace dos meses y el casero no me devuelve la fianza. ¿Podrían ayudarme?"],
+  },
+].map(({ expediente, cliente, nombre, creado_en, texto }, posicion) => {
+  const id = `f0000000-0000-4000-8000-${String(posicion + 1).padStart(12, "0")}`;
+  const pdf = crearPdf(nombre.replace(/\.pdf$/, ""), texto);
+  const fila = expediente ? expedientes[expediente - 1].fila : null;
+  return {
+    pdf,
+    fila: {
+      id,
+      despacho_id: despachos[0].id,
+      cliente_id: fila?.cliente_id ?? clientes[(cliente ?? 1) - 1].id,
+      expediente_id: fila?.id ?? null,
+      nombre,
+      creado_en,
+      tamano: pdf.length,
+      estado: "listo",
+    },
+  };
+});
+
 async function guardarUsuario(email: string): Promise<string> {
   const { data: lista, error: errorLista } = await supabase.auth.admin.listUsers({ perPage: 1000 });
   if (errorLista) throw errorLista;
@@ -191,6 +258,17 @@ const { error: errorActuaciones } = await supabase.from("actuaciones").upsert(
 );
 if (errorActuaciones) throw errorActuaciones;
 
+for (const { fila, pdf } of documentos) {
+  const { error } = await supabase.storage
+    .from("documentos")
+    .upload(`${fila.despacho_id}/${fila.id}`, pdf, { contentType: "application/pdf", upsert: true });
+  if (error) throw error;
+}
+const { error: errorDocumentos } = await supabase
+  .from("documentos")
+  .upsert(documentos.map(({ fila }) => ({ ...fila, subido_por: idsUsuarios[0] })));
+if (errorDocumentos) throw errorDocumentos;
+
 console.log(
-  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios, ${clientes.length} clientes y ${expedientes.length} expedientes.`,
+  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios, ${clientes.length} clientes, ${expedientes.length} expedientes y ${documentos.length} documentos.`,
 );

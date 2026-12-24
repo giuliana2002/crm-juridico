@@ -6,7 +6,18 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useTransition } from "react";
 
-export function BuscadorClientes({ texto }: { texto: string }) {
+/** Busca mientras se escribe y deja el texto en la dirección, en `?q=`. */
+export function Buscador({
+  ruta,
+  etiqueta,
+  ejemplo,
+  texto,
+}: {
+  ruta: "/clientes" | "/documentos";
+  etiqueta: string;
+  ejemplo: string;
+  texto: string;
+}) {
   const router = useRouter();
   const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [buscando, iniciar] = useTransition();
@@ -17,15 +28,15 @@ export function BuscadorClientes({ texto }: { texto: string }) {
     clearTimeout(espera.current);
     espera.current = setTimeout(() => {
       const q = valor.trim();
-      const destino = q ? `/clientes?${new URLSearchParams({ q })}` : "/clientes";
+      const destino = q ? `${ruta}?${new URLSearchParams({ q })}` : ruta;
       iniciar(() => router.replace(destino as Route, { scroll: false }));
     }, 250);
   }
 
   return (
-    <Form action="/clientes" role="search" onSubmit={() => clearTimeout(espera.current)}>
+    <Form action={ruta} role="search" onSubmit={() => clearTimeout(espera.current)}>
       <label htmlFor="q" className="text-muted-foreground">
-        ¿Quién ha llamado?
+        {etiqueta}
       </label>
       <div className="mt-1 flex items-center gap-3.5 border-b-[2.5px] border-foreground">
         <Search aria-hidden className={`size-6 shrink-0 ${buscando ? "animate-pulse" : ""}`} />
@@ -35,7 +46,7 @@ export function BuscadorClientes({ texto }: { texto: string }) {
           type="search"
           defaultValue={texto}
           onChange={(evento) => buscar(evento.target.value)}
-          placeholder="Nombre, NIF, teléfono o correo"
+          placeholder={ejemplo}
           autoComplete="off"
           className="h-15 min-w-0 flex-1 bg-transparent font-titulo text-xl outline-offset-6 placeholder:text-[#5c6b84] focus-visible:outline-3 md:text-2xl"
         />

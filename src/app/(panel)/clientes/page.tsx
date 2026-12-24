@@ -1,30 +1,21 @@
 import { Plus } from "lucide-react";
-import type { Metadata, Route } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { Buscador } from "@/components/buscador";
+import { leerPagina, Paginacion, primero } from "@/components/paginacion";
 import { Pagina } from "@/components/pagina";
 import { Button } from "@/components/ui/button";
-import { BuscadorClientes } from "@/features/clientes/buscador";
 import { buscarClientes, CLIENTES_POR_PAGINA, type ResumenCliente } from "@/features/clientes/datos";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Clientes" };
 
-function primero(valor: string | string[] | undefined) {
-  return (Array.isArray(valor) ? valor[0] : valor) ?? "";
-}
-
 export default async function ClientesPage({ searchParams }: PageProps<"/clientes">) {
   const parametros = await searchParams;
   const texto = primero(parametros.q).slice(0, 200);
-  const pagina = Math.min(Math.max(Number.parseInt(primero(parametros.pagina), 10) || 1, 1), 10_000);
+  const pagina = leerPagina(parametros.pagina);
   const { clientes, total } = await buscarClientes(await crearClienteServidor(), texto, pagina - 1);
   const paginas = Math.ceil(total / CLIENTES_POR_PAGINA);
-
-  function enlace(numero: number) {
-    const consulta = new URLSearchParams(texto ? { q: texto } : {});
-    if (numero > 1) consulta.set("pagina", String(numero));
-    return `/clientes?${consulta}` as Route;
-  }
 
   return (
     <Pagina
@@ -38,7 +29,12 @@ export default async function ClientesPage({ searchParams }: PageProps<"/cliente
         </Button>
       }
     >
-      <BuscadorClientes texto={texto} />
+      <Buscador
+        ruta="/clientes"
+        etiqueta="¿Quién ha llamado?"
+        ejemplo="Nombre, NIF, teléfono o correo"
+        texto={texto}
+      />
       <p role="status" className="mt-6 text-muted-foreground">
         {total === 1 ? "1 cliente" : `${total} clientes`}
       </p>
@@ -55,23 +51,7 @@ export default async function ClientesPage({ searchParams }: PageProps<"/cliente
             : "Todavía no hay clientes. Crea el primero con «Nuevo cliente»."}
         </p>
       )}
-      {paginas > 1 && (
-        <nav aria-label="Páginas" className="mt-6 flex items-center gap-5">
-          {pagina > 1 && (
-            <Link href={enlace(pagina - 1)} className="py-2 underline underline-offset-4">
-              Anterior
-            </Link>
-          )}
-          <span className="text-muted-foreground">
-            Página {pagina} de {paginas}
-          </span>
-          {pagina < paginas && (
-            <Link href={enlace(pagina + 1)} className="py-2 underline underline-offset-4">
-              Siguiente
-            </Link>
-          )}
-        </nav>
-      )}
+      <Paginacion ruta="/clientes" parametros={texto ? { q: texto } : {}} pagina={pagina} paginas={paginas} />
     </Pagina>
   );
 }

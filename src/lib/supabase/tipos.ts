@@ -71,6 +71,44 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"documentos": {
+                  Row: {
+                    "busqueda": string,"cliente_id": string,"creado_en": string,"despacho_id": string,"estado": Database["public"]['Enums']["estado_documento"],"expediente_id": string | null,"id": string,"nombre": string,"ruta": string,"subido_por": string | null,"tamano": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "busqueda"?: never,"cliente_id": string,"creado_en"?: string,"despacho_id"?: string,"estado"?: Database["public"]['Enums']["estado_documento"],"expediente_id"?: string | null,"id"?: string,"nombre": string,"ruta"?: never,"subido_por"?: string | null,"tamano": number
+                  }
+                  Update: {
+                    "busqueda"?: never,"cliente_id"?: string,"creado_en"?: string,"despacho_id"?: string,"estado"?: Database["public"]['Enums']["estado_documento"],"expediente_id"?: string | null,"id"?: string,"nombre"?: string,"ruta"?: never,"subido_por"?: string | null,"tamano"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "documentos_cliente_id_despacho_id_fkey"
+      columns: ["cliente_id","despacho_id"]
+isOneToOne: false
+      referencedRelation: "clientes"
+      referencedColumns: ["id","despacho_id"]
+    },{
+      foreignKeyName: "documentos_despacho_id_fkey"
+      columns: ["despacho_id"]
+isOneToOne: false
+      referencedRelation: "despachos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "documentos_expediente_id_cliente_id_despacho_id_fkey"
+      columns: ["expediente_id","cliente_id","despacho_id"]
+isOneToOne: false
+      referencedRelation: "expedientes"
+      referencedColumns: ["id","cliente_id","despacho_id"]
+    },{
+      foreignKeyName: "documentos_subido_por_fkey"
+      columns: ["subido_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"expedientes": {
                   Row: {
                     "abierto_en": string,"actualizado_en": string,"autos": string | null,"busqueda": string,"cliente_id": string,"contrario": string | null,"creado_en": string,"descripcion": string | null,"despacho_id": string,"estado": Database["public"]['Enums']["estado_expediente"],"fase": Database["public"]['Enums']["fase_expediente"],"honorarios": string | null,"id": string,"juzgado": string | null,"materia": Database["public"]['Enums']["materia"],"nig": string | null,"pretension": string | null,"procedimiento": string | null,"referencia": string,"titulo": string
@@ -120,13 +158,21 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "documentos_listos": {
+                  Row: {
+                    "busqueda": string | null,"cliente": string,"cliente_id": string,"creado_en": string,"expediente": string | null,"expediente_id": string | null,"id": string,"nombre": string,"ruta": string,"tamano": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             [_ in never]: never
           }
           Enums: {
-            "estado_cliente": "activo"|"potencial"|"inactivo","estado_expediente": "abierto"|"cerrado"|"archivado","fase_expediente": "estudio"|"reclamacion"|"demanda"|"juicio"|"sentencia","materia": "laboral"|"familia"|"civil"|"penal"|"administrativo"|"otra","tipo_actuacion": "llamada"|"correo"|"reunion"|"escrito"|"nota"|"fase","tipo_cliente": "fisica"|"juridica"
+            "estado_cliente": "activo"|"potencial"|"inactivo","estado_documento": "pendiente"|"listo","estado_expediente": "abierto"|"cerrado"|"archivado","fase_expediente": "estudio"|"reclamacion"|"demanda"|"juicio"|"sentencia","materia": "laboral"|"familia"|"civil"|"penal"|"administrativo"|"otra","tipo_actuacion": "llamada"|"correo"|"reunion"|"escrito"|"nota"|"fase","tipo_cliente": "fisica"|"juridica"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -242,7 +288,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "estado_cliente": ["activo", "potencial", "inactivo"],"estado_expediente": ["abierto", "cerrado", "archivado"],"fase_expediente": ["estudio", "reclamacion", "demanda", "juicio", "sentencia"],"materia": ["laboral", "familia", "civil", "penal", "administrativo", "otra"],"tipo_actuacion": ["llamada", "correo", "reunion", "escrito", "nota", "fase"],"tipo_cliente": ["fisica", "juridica"]
+            "estado_cliente": ["activo", "potencial", "inactivo"],"estado_documento": ["pendiente", "listo"],"estado_expediente": ["abierto", "cerrado", "archivado"],"fase_expediente": ["estudio", "reclamacion", "demanda", "juicio", "sentencia"],"materia": ["laboral", "familia", "civil", "penal", "administrativo", "otra"],"tipo_actuacion": ["llamada", "correo", "reunion", "escrito", "nota", "fase"],"tipo_cliente": ["fisica", "juridica"]
           }
         }
 } as const
