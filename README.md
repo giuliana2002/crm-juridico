@@ -54,7 +54,7 @@ En un proyecto de Supabase publicado hay que activar a mano, en Authentication, 
 
 ## Cómo se ha elaborado
 
-El proyecto se hizo entre el 22 y el 26 de diciembre de 2026. Giuliana decidió qué construir y cómo debía verse, y fue corrigiendo el resultado. El código lo escribió Claude Code, la herramienta de programación con IA de Anthropic, siguiendo esas decisiones.
+El proyecto se hizo entre el 22 y el 26 de diciembre de 2026. Giuliana decidió qué construir, dirigió el estilo, revisó la aplicación a mano y fue corrigiendo el resultado. Se programó con Claude Code, la herramienta de programación con IA de Anthropic.
 
 ### 1. Planificar
 
@@ -85,19 +85,31 @@ Cada parte se hizo en su rama y llegó a `main` con una pull request.
 | 19 a 23 | Cambios de aspecto tras revisarla: tono, Inicio, tipografía y avisos |
 | 24 | Arreglo de los puntos débiles de la revisión de seguridad |
 
-### 3. Decisiones de Giuliana
+### 3. Qué hizo Giuliana
+
+**Qué construir**
 
 - Hacer solo la web y dejar el escritorio, para centrarse en lo importante y llegar al 30 de diciembre.
-- Usar los colores y el logotipo de Despachator.
-- Poder volver atrás desde cualquier pantalla, con transiciones suaves.
 - Que el bufete controle quién entra, con códigos de invitación o solicitudes que tiene que aceptar.
 - Que el cliente pida ayuda solo con su nombre, su teléfono, una explicación breve y cuándo llamarle.
 - Dar perfil y personalización al bufete, al abogado y al cliente.
 - Simular la lectura con IA en vez de pagar una clave, y avisar de ello.
-- Un Inicio más formal, parecido al de Odoo, con lo urgente en una tarjeta pequeña.
-- El tono oscuro, el cuadro de acceso pequeño y la tipografía IBM Plex Sans, elegida entre tres.
+
+**El estilo**
+
+- Los colores y el logotipo de Despachator.
+- El tono oscuro de toda la aplicación, sacado de una captura que eligió.
+- Un acceso más pequeño y refinado, con una animación sutil.
+- Un Inicio más formal, parecido al de Odoo, sin menú abajo y con lo urgente en una tarjeta pequeña.
+- La tipografía IBM Plex Sans, elegida entre tres.
+- Transiciones suaves entre pantallas.
+
+**La revisión y las pruebas**
+
+- Usar la aplicación a mano y señalar lo que no funcionaba bien, como las pantallas sin forma de volver atrás.
+- Pedir pruebas de toda la aplicación, parte por parte.
 - No cambiar nunca una prueba para que pase: si falla, se arregla la aplicación.
-- Atacar la web antes de entregarla y arreglar primero lo más grave.
+- Atacar la web antes de entregarla y elegir qué se arreglaba primero.
 
 ### 4. Para qué se usó Claude
 
