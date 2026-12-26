@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { buscarPerfil } from "@/features/acceso/perfil";
+import { explicarFallo } from "@/lib/supabase/fallo";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { erroresPorCampo } from "@/lib/validacion";
 import { esquemaFicha, esquemaPerfil } from "./validacion";
@@ -19,7 +20,9 @@ export async function guardarPerfil(
   formulario: FormData,
 ): Promise<EstadoPerfil> {
   const perfil = await buscarPerfil();
-  if (!perfil || perfil.papel === "cliente") return { errores: { general: NO_GUARDADO } };
+  if (!perfil || perfil.papel === "cliente") {
+    return { errores: { general: await explicarFallo(await crearClienteServidor()) } };
+  }
   const leidos = esquemaPerfil.safeParse(Object.fromEntries(formulario));
   if (!leidos.success) return { errores: erroresPorCampo(leidos.error) };
 
@@ -54,7 +57,7 @@ export async function guardarFicha(
   }
   if (error) {
     console.error("Error al guardar la ficha de un cliente", error.code);
-    return { errores: { general: NO_GUARDADO } };
+    return { errores: { general: await explicarFallo(await crearClienteServidor()) } };
   }
   revalidatePath("/", "layout");
   return { guardado: true };

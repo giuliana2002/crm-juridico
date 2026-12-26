@@ -45,7 +45,10 @@ export function FormularioInvitar({ fichas }: { fichas: { id: string; nombre: st
               name="papel"
               value={valor}
               checked={papel === valor}
-              onChange={() => setPapel(valor as keyof typeof QUIEN)}
+              onChange={() => {
+                setPapel(valor as keyof typeof QUIEN);
+                setError(undefined);
+              }}
               className="sr-only"
             />
             {texto}
@@ -59,7 +62,10 @@ export function FormularioInvitar({ fichas }: { fichas: { id: string; nombre: st
           opciones={Object.fromEntries(fichas.map(({ id, nombre }) => [id, nombre]))}
           vacia="Todavía no tiene, abrir una"
           value={ficha}
-          onChange={(evento) => setFicha(evento.target.value)}
+          onChange={(evento) => {
+            setFicha(evento.target.value);
+            setError(undefined);
+          }}
         />
       )}
       {!conFicha && (

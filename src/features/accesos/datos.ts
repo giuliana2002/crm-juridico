@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
+import { leerTodas } from "@/lib/supabase/todas";
 
 /** Solicitudes sin responder. La base de datos solo se las enseña a la administración. */
 export const contarPendientes = cache(async (): Promise<number> => {
@@ -35,7 +36,14 @@ export async function leerAccesos() {
       .select("id, nombre, papel, activo, cliente_id")
       .order("papel")
       .order("nombre"),
-    supabase.from("clientes").select("id, nombre").order("nombre"),
+    leerTodas((desde, hasta) =>
+      supabase
+        .from("clientes")
+        .select("id, nombre")
+        .order("nombre")
+        .order("id")
+        .range(desde, hasta),
+    ),
   ]);
   const error =
     pendientes.error ?? rechazadas.error ?? invitaciones.error ?? personas.error ?? clientes.error;

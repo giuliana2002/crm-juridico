@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { normalizarBusqueda } from "@/lib/busqueda";
+import { explicarFallo } from "@/lib/supabase/fallo";
 import type { Database } from "@/lib/supabase/tipos";
 import { errorArchivo, limpiarNombre } from "./archivo";
 
@@ -54,7 +55,7 @@ export async function prepararSubida(supabase: Supabase, datos: DatosSubida): Pr
     .single();
   if (errorAlta) {
     console.error("Error al anunciar un documento", errorAlta.code);
-    return { ok: false, error: NO_SUBIDO };
+    return { ok: false, error: await explicarFallo(supabase, NO_SUBIDO) };
   }
 
   const { data, error: errorEnlace } = await supabase.storage
