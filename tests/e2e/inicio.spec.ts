@@ -20,6 +20,19 @@ test("cada icono de Inicio abre su sección", async ({ page }) => {
   }
 });
 
+test("los avisos de Inicio llevan a su sitio", async ({ page }) => {
+  const avisos = page.getByRole("complementary", { name: "Para revisar" });
+  await page.goto("/");
+  await expect(avisos.getByRole("region", { name: "Lo más urgente" })).toBeVisible();
+  const aviso = avisos.getByRole("link", { name: /Presentar la prueba documental del juicio/ });
+  await expect(aviso).toContainText("Mañana");
+  await aviso.click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Despido de Elena Prieto" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/parte=plazos/);
+});
+
 test.describe("sin ser administración", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 

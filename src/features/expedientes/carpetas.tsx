@@ -17,7 +17,14 @@ export const COLOR: Record<Materia, string> = {
 };
 
 /** Carpetas apiladas como sobre una mesa. Al abrir una se cierra la anterior. */
-export function Mesa({ expedientes }: { expedientes: ResumenExpediente[] }) {
+export function Mesa({
+  expedientes,
+  cerradas = false,
+}: {
+  expedientes: ResumenExpediente[];
+  /** Sin abrir la primera, donde hay poco sitio. */
+  cerradas?: boolean;
+}) {
   return (
     <ul className="@container">
       {expedientes.map((expediente, posicion) => (
@@ -36,7 +43,7 @@ export function Mesa({ expedientes }: { expedientes: ResumenExpediente[] }) {
             </div>
             <details
               name="carpetas"
-              open={posicion === 0}
+              open={!cerradas && posicion === 0}
               className="despliega carpeta-cuerpo group rounded-[1.25rem] px-4 pb-5 md:px-6"
             >
               <summary className="flex min-h-19 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 outline-sidebar-ring focus-visible:outline-3 [&::-webkit-details-marker]:hidden">
