@@ -54,7 +54,7 @@ En un proyecto de Supabase publicado hay que activar a mano, en Authentication, 
 
 ## Cómo se ha elaborado
 
-El proyecto se hizo entre el 22 y el 26 de diciembre de 2026. Giuliana decidió qué construir, dirigió el estilo, revisó la aplicación a mano y fue corrigiendo el resultado. Se programó con Claude Code, la herramienta de programación con IA de Anthropic.
+El proyecto se hizo entre el 22 y el 26 de diciembre de 2026. Giuliana decidió qué construir, dirigió el estilo, revisó la aplicación a mano y fue corrigiendo el resultado. Se programó con Claude Code, la herramienta de programación con IA de Anthropic, que agilizó el desarrollo. No lo hizo todo: el rumbo, el estilo, la revisión y las reglas de trabajo son de Giuliana.
 
 ### 1. Planificar
 
