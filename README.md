@@ -54,7 +54,7 @@ En un proyecto de Supabase publicado hay que activar a mano, en Authentication, 
 
 ## Cómo se ha elaborado
 
-Este proyecto es mío y lo he desarrollado trabajando con Claude Code, la herramienta de programación con IA de Anthropic, que he usado para programar, diseñar y probar más rápido. Yo decidí qué construir y en qué orden, dirigí el estilo, fui revisando la aplicación y puse las reglas de trabajo.
+Este proyecto es mío y lo he desarrollado trabajando con Claude Code, la herramienta de programación con IA de Anthropic, que he usado para programar, diseñar y probar más rápido. Yo decidí qué construir y en qué orden, dirigí el estilo, revisé la aplicación en cada paso y puse las reglas de trabajo.
 
 Lo hice entre el 22 y el 26 de diciembre de 2026.
 
