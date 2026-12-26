@@ -39,7 +39,7 @@ export function FormularioEspacio({
           <Opciones
             nombre="orden"
             titulo="Orden de las carpetas"
-            ayuda="Cómo se apilan en Inicio y en Expedientes."
+            ayuda="Cómo se apilan en Expedientes."
             opciones={ORDENES}
             actual={orden}
           />

@@ -155,10 +155,15 @@ function Fila({
   );
 }
 
-export function BotonMarcar({ id, titulo, hecho }: Pick<Plazo, "id" | "titulo" | "hecho">) {
+export function BotonMarcar({
+  id,
+  titulo,
+  hecho,
+  pequeno,
+}: Pick<Plazo, "id" | "titulo" | "hecho"> & { pequeno?: boolean }) {
   return (
     <form action={marcar.bind(null, id, !hecho)}>
-      <BotonHecho titulo={titulo} hecho={hecho} />
+      <BotonHecho titulo={titulo} hecho={hecho} pequeno={pequeno} />
     </form>
   );
 }
