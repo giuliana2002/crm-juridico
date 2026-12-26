@@ -1,15 +1,28 @@
 import { expect, test } from "@playwright/test";
 
-const secciones = ["Clientes", "Expedientes", "Documentos", "Plazos", "Inicio"];
+const secciones = ["Clientes", "Expedientes", "Documentos", "Plazos"];
 
-test("se llega a cada sección desde el menú", async ({ page }) => {
+test("se llega a cada sección desde Inicio y desde el menú", async ({ page }) => {
   await page.goto("/");
+  const inicio = page.getByRole("heading", { level: 1, name: /Lucía\./ });
+  const iconos = page.getByRole("navigation", { name: "Secciones" });
   const menu = page.getByRole("navigation", { name: "Principal" });
 
   for (const nombre of secciones) {
-    await menu.getByRole("link", { name: nombre }).click();
-    await expect(page.getByRole("heading", { level: 1, name: nombre === "Inicio" ? /Lucía\./ : nombre })).toBeVisible();
+    // En Inicio no hay menú: la cuadrícula ocupa su lugar.
+    await expect(inicio).toBeVisible();
+    await expect(menu).toHaveCount(0);
+    await iconos.getByRole("link", { name: nombre }).click();
+    await expect(page.getByRole("heading", { level: 1, name: nombre })).toBeVisible();
+    await expect(menu.locator('[aria-current="page"]')).toHaveText(nombre);
+    await menu.getByRole("link", { name: "Inicio" }).click();
+  }
+  await expect(inicio).toBeVisible();
 
+  await page.goto("/plazos");
+  for (const nombre of secciones) {
+    await menu.getByRole("link", { name: nombre }).click();
+    await expect(page.getByRole("heading", { level: 1, name: nombre })).toBeVisible();
     await expect(menu.locator('[aria-current="page"]')).toHaveText(nombre);
   }
 });
@@ -32,12 +45,12 @@ test("una dirección que no existe ofrece volver a Inicio", async ({ page }) => 
 
 test("volver lleva siempre por donde se vino", async ({ page }) => {
   const volver = page.getByRole("link", { name: /^Volver a/ });
-  const menu = page.getByRole("navigation", { name: "Principal" });
+  const iconos = page.getByRole("navigation", { name: "Secciones" });
   const partes = page.getByRole("navigation", { name: "Partes de la carpeta" });
 
   await page.goto("/");
   await expect(volver).toHaveCount(0);
-  await menu.getByRole("link", { name: "Clientes" }).click();
+  await iconos.getByRole("link", { name: "Clientes" }).click();
   await expect(volver).toHaveText("Volver a Inicio");
 
   await page.getByLabel("¿Quién ha llamado?").fill("quimera");

@@ -14,6 +14,8 @@ function estaActiva(ruta: string, href: string) {
 
 export function Navegacion() {
   const ruta = usePathname();
+  // En Inicio, la cuadrícula de secciones hace de menú.
+  if (ruta === "/") return null;
 
   return (
     <nav
