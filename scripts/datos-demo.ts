@@ -501,19 +501,19 @@ const documentos = [
 // su fecha sale también en el decreto de admisión.
 const plazos = [
   { expediente: 3, tipo: "tarea", titulo: "Presentar el monitorio contra Transportes Imaginarios", dias: -1 },
-  { expediente: 1, tipo: "tarea", titulo: "Pedir a Elena su evaluación de 2025", dias: 0 },
+  { expediente: 1, tipo: "papel", titulo: "Pedir a Elena su evaluación de 2025", dias: 0 },
   { expediente: 1, tipo: "plazo", titulo: "Presentar la prueba documental del juicio", dias: 1 },
   { expediente: 2, tipo: "vista", titulo: "Reunión con Marta para preparar las medidas provisionales", dias: 5, hora: "17:00" },
-  { expediente: 4, tipo: "tarea", titulo: "Pedir copia del atestado", dias: 8 },
+  { expediente: 4, tipo: "papel", titulo: "Pedir copia del atestado", dias: 8 },
   { expediente: 1, tipo: "vista", titulo: "Juicio por despido, sala 4", fecha: "2027-02-03", hora: "10:00" },
   { expediente: 2, tipo: "plazo", titulo: "Aportar el certificado de matrimonio", dias: -3, hecho: true },
   { expediente: 8, tipo: "plazo", titulo: "Contestar a la oferta del casero", dias: 2 },
-  { expediente: 6, tipo: "tarea", titulo: "Pedir a Ana Belén el certificado del colegio", dias: 3 },
+  { expediente: 6, tipo: "papel", titulo: "Pedir a Ana Belén el certificado del colegio", dias: 3 },
   { expediente: 12, tipo: "tarea", titulo: "Comprobar si el vecino ha pagado", dias: 6 },
   { expediente: 14, tipo: "vista", titulo: "Conciliación con el antiguo mecánico", dias: 12, hora: "09:30" },
   { expediente: 7, tipo: "vista", titulo: "Conciliación de Hassan", dias: 16, hora: "12:00" },
   { expediente: 10, tipo: "plazo", titulo: "Contestar a la propuesta de renta", dias: 22 },
-  { expediente: 13, tipo: "tarea", titulo: "Reunir los recibos de Marta", dias: 28 },
+  { expediente: 13, tipo: "papel", titulo: "Reunir los recibos de Marta", dias: 28 },
   { expediente: 9, tipo: "tarea", titulo: "Preguntar por el recurso de Pilar", dias: 36 },
   { expediente: 11, tipo: "vista", titulo: "Juicio por las filtraciones del garaje", fecha: "2027-03-09", hora: "11:30" },
 ].map(({ expediente, dias = 0, fecha, ...plazo }, posicion) => ({

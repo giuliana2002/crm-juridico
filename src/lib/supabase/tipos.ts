@@ -334,7 +334,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "canal_aviso": "correo"|"llamada"|"ambos","estado_cliente": "activo"|"potencial"|"inactivo","estado_documento": "pendiente"|"listo","estado_expediente": "abierto"|"cerrado"|"archivado","estado_solicitud": "pendiente"|"aceptada"|"rechazada","fase_expediente": "estudio"|"reclamacion"|"demanda"|"juicio"|"sentencia","fondo": "noche"|"bosque"|"vino"|"grafito","materia": "laboral"|"familia"|"civil"|"penal"|"administrativo"|"otra","orden_carpetas": "movimiento"|"plazo"|"materia","papel": "administracion"|"abogado"|"cliente","presencia": "en_linea"|"no_disponible"|"vacaciones","tamano_letra": "normal"|"grande"|"enorme","tipo_actuacion": "llamada"|"correo"|"reunion"|"escrito"|"nota"|"fase","tipo_cliente": "fisica"|"juridica","tipo_plazo": "plazo"|"vista"|"tarea"
+            "canal_aviso": "correo"|"llamada"|"ambos","estado_cliente": "activo"|"potencial"|"inactivo","estado_documento": "pendiente"|"listo","estado_expediente": "abierto"|"cerrado"|"archivado","estado_solicitud": "pendiente"|"aceptada"|"rechazada","fase_expediente": "estudio"|"reclamacion"|"demanda"|"juicio"|"sentencia","fondo": "noche"|"bosque"|"vino"|"grafito","materia": "laboral"|"familia"|"civil"|"penal"|"administrativo"|"otra","orden_carpetas": "movimiento"|"plazo"|"materia","papel": "administracion"|"abogado"|"cliente","presencia": "en_linea"|"no_disponible"|"vacaciones","tamano_letra": "normal"|"grande"|"enorme","tipo_actuacion": "llamada"|"correo"|"reunion"|"escrito"|"nota"|"fase","tipo_cliente": "fisica"|"juridica","tipo_plazo": "plazo"|"vista"|"tarea"|"papel"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -450,7 +450,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "canal_aviso": ["correo", "llamada", "ambos"],"estado_cliente": ["activo", "potencial", "inactivo"],"estado_documento": ["pendiente", "listo"],"estado_expediente": ["abierto", "cerrado", "archivado"],"estado_solicitud": ["pendiente", "aceptada", "rechazada"],"fase_expediente": ["estudio", "reclamacion", "demanda", "juicio", "sentencia"],"fondo": ["noche", "bosque", "vino", "grafito"],"materia": ["laboral", "familia", "civil", "penal", "administrativo", "otra"],"orden_carpetas": ["movimiento", "plazo", "materia"],"papel": ["administracion", "abogado", "cliente"],"presencia": ["en_linea", "no_disponible", "vacaciones"],"tamano_letra": ["normal", "grande", "enorme"],"tipo_actuacion": ["llamada", "correo", "reunion", "escrito", "nota", "fase"],"tipo_cliente": ["fisica", "juridica"],"tipo_plazo": ["plazo", "vista", "tarea"]
+            "canal_aviso": ["correo", "llamada", "ambos"],"estado_cliente": ["activo", "potencial", "inactivo"],"estado_documento": ["pendiente", "listo"],"estado_expediente": ["abierto", "cerrado", "archivado"],"estado_solicitud": ["pendiente", "aceptada", "rechazada"],"fase_expediente": ["estudio", "reclamacion", "demanda", "juicio", "sentencia"],"fondo": ["noche", "bosque", "vino", "grafito"],"materia": ["laboral", "familia", "civil", "penal", "administrativo", "otra"],"orden_carpetas": ["movimiento", "plazo", "materia"],"papel": ["administracion", "abogado", "cliente"],"presencia": ["en_linea", "no_disponible", "vacaciones"],"tamano_letra": ["normal", "grande", "enorme"],"tipo_actuacion": ["llamada", "correo", "reunion", "escrito", "nota", "fase"],"tipo_cliente": ["fisica", "juridica"],"tipo_plazo": ["plazo", "vista", "tarea", "papel"]
           }
         }
 } as const

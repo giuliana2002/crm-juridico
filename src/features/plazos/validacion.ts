@@ -1,7 +1,12 @@
 import { z } from "zod";
 import { claves, fechaObligatoria } from "@/lib/validacion";
 
-export const TIPOS = { plazo: "Plazo", vista: "Juicio o cita", tarea: "Tarea" } as const;
+export const TIPOS = {
+  plazo: "Plazo",
+  vista: "Juicio o cita",
+  tarea: "Tarea",
+  papel: "Papel que falta",
+} as const;
 
 export const esquemaPlazo = z.object({
   id: z.uuid(),

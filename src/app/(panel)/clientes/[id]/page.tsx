@@ -9,6 +9,8 @@ import { Pantalla } from "@/components/pantalla";
 import { Button } from "@/components/ui/button";
 import { HORARIOS, type Horario } from "@/features/accesos/validacion";
 import { obtenerCliente } from "@/features/clientes/datos";
+import { resumenLlamada } from "@/features/clientes/llamada";
+import { ResumenLlamada } from "@/features/clientes/resumen-llamada";
 import { buscarDocumentos } from "@/features/documentos/datos";
 import { Documentos } from "@/features/documentos/hojas";
 import { CarpetaPequena } from "@/features/expedientes/carpetas";
@@ -38,6 +40,7 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
     buscarDocumentos(supabase, { clienteId: cliente.id }),
     cuentaDeCliente(cliente.id),
   ]);
+  const asuntos = await resumenLlamada(supabase, expedientes);
 
   const datos = [
     ["Correo", cliente.email],
@@ -125,8 +128,15 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
           </Link>
         </section>
         <div className="min-w-0 flex-1 px-5 pt-9 pb-36 md:px-16">
-          <section className="aviso max-w-3xl rounded-[1.625rem] p-6 md:p-8">
-            <h2 className="font-titulo text-2xl font-medium">Antes de llamar</h2>
+          <section
+            aria-labelledby="llamada"
+            className="aviso max-w-3xl rounded-[1.625rem] p-6 md:p-8"
+          >
+            <h2 id="llamada" className="font-titulo text-2xl font-medium">
+              Resumen para la llamada
+            </h2>
+            <ResumenLlamada asuntos={asuntos} />
+            <h2 className="mt-8 font-titulo text-2xl font-medium">Antes de llamar</h2>
             <p className="mt-3 max-w-prose text-xl leading-relaxed whitespace-pre-line wrap-anywhere">
               {cliente.notas ?? "Apunta aquí a qué hora prefiere hablar o qué le preocupa."}
             </p>
