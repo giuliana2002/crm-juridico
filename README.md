@@ -15,6 +15,7 @@ Todos los datos son ficticios: personas, empresas, juzgados y documentos.
 - **Documentos:** se suben arrastrándolos a un cliente o a un expediente, hasta 50 MB cada uno. Se buscan por archivo, cliente o asunto, y los PDF y las imágenes se ven sin descargarlos.
 - **Plazos y tareas:** ordenados por urgencia, con los vencidos primero. Inicio enseña lo más urgente y los próximos diez días.
 - **Quién puede entrar:** la administración acepta o rechaza solicitudes, invita con códigos de un solo uso y quita accesos. Quien necesita un abogado deja su nombre, su teléfono y cuándo llamarle. Cada cliente ve solo por dónde van sus asuntos.
+- **Perfiles:** cada abogado pone su foto, sus datos y si está en línea, no disponible o de vacaciones, con quién atiende mientras. Cada cliente completa su foto, su DNI y sus datos, que solo ve su despacho.
 - **Buscador general** desde cualquier pantalla, sin que importen tildes ni espacios.
 
 Funciona en ordenador y en móvil.

@@ -242,13 +242,14 @@ describe("quién entra al despacho", () => {
     expect((await lucia.rpc("aceptar_solicitud", { solicitud })).error?.code).toBe("P0002");
     const { data: ficha } = await lucia
       .from("clientes")
-      .select("telefono, estado, notas")
+      .select("telefono, estado, notas, horario")
       .eq("nombre", marca)
       .single();
     expect(ficha).toEqual({
       telefono: "600 000 299",
       estado: "potencial",
-      notas: "Prueba\nPrefiere que le llamen por la tarde.",
+      notas: "Prueba",
+      horario: "tarde",
     });
   });
 });

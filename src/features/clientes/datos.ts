@@ -51,7 +51,7 @@ export async function obtenerCliente(supabase: Supabase, id: string) {
   const { data, error } = await supabase
     .from("clientes")
     .select(
-      `${RESUMEN}, direccion, notas, origen, consentimiento_en, conflicto_revisado_en, creado_en`,
+      `${RESUMEN}, direccion, notas, origen, consentimiento_en, conflicto_revisado_en, creado_en, nacido_en, contacto, horario`,
     )
     .eq("id", id)
     .maybeSingle();
