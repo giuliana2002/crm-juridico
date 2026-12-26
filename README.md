@@ -46,6 +46,13 @@ Cada parte se hizo en su rama y tiene su pull request. El porqué de cada decisi
 - Los archivos están en un almacén privado y se abren con enlaces que caducan a los cinco minutos.
 - La actividad de un expediente no se puede editar ni borrar. Los clientes no se borran: pasan a inactivos.
 - Las claves están en variables de entorno, fuera del repositorio.
+- **Contraseñas:** para cambiarla hay que escribir la actual. Tras ocho fallos, esa persona espera un cuarto de hora; las demás siguen entrando.
+- **Segundo paso:** la administración puede pedir, además, un código del móvil desde «Mi perfil». Sin él, la base de datos no enseña nada. Quien pierda el móvil necesita que se quite su factor en Supabase, en Authentication, Users.
+- **Cuentas de prueba:** están marcadas como compartidas y nadie puede cambiarles la contraseña ni ponerles el segundo paso.
+- **Solicitudes de la web:** cinco por hora y persona. Quien envíe muchas se frena solo a sí mismo.
+- **En el navegador:** la página solo ejecuta sus propios programas y la sesión no se puede leer desde ellos.
+
+En un proyecto de Supabase publicado hay que activar a mano, en Authentication, Providers, Email, la opción que exige la contraseña actual para cambiarla.
 
 ## Herramientas de IA
 

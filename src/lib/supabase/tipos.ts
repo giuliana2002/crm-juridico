@@ -3,7 +3,25 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "public": {
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
           Tables: {
             "actuaciones": {
                   Row: {
@@ -169,14 +187,14 @@ isOneToOne: false
                   ]
                 },"perfiles": {
                   Row: {
-                    "activo": boolean,"avisar_por": Database["public"]['Enums']["canal_aviso"] | null,"aviso_dias": number,"cliente_id": string | null,"colegiacion": string | null,"creado_en": string,"despacho_id": string,"especialidad": string | null,"fondo": Database["public"]['Enums']["fondo"] | null,"foto_en": string | null,"id": string,"letra": Database["public"]['Enums']["tamano_letra"],"nombre": string,"orden": Database["public"]['Enums']["orden_carpetas"],"papel": Database["public"]['Enums']["papel"],"presencia": Database["public"]['Enums']["presencia"],"presentacion": string | null,"suplente_id": string | null,"telefono": string | null,"trato": string | null,"vuelta_en": string | null
+                    "activo": boolean,"avisar_por": Database["public"]['Enums']["canal_aviso"] | null,"aviso_dias": number,"cliente_id": string | null,"colegiacion": string | null,"compartida": boolean,"creado_en": string,"despacho_id": string,"especialidad": string | null,"fondo": Database["public"]['Enums']["fondo"] | null,"foto_en": string | null,"id": string,"letra": Database["public"]['Enums']["tamano_letra"],"nombre": string,"orden": Database["public"]['Enums']["orden_carpetas"],"papel": Database["public"]['Enums']["papel"],"presencia": Database["public"]['Enums']["presencia"],"presentacion": string | null,"suplente_id": string | null,"telefono": string | null,"trato": string | null,"vuelta_en": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "activo"?: boolean,"avisar_por"?: Database["public"]['Enums']["canal_aviso"] | null,"aviso_dias"?: number,"cliente_id"?: string | null,"colegiacion"?: string | null,"creado_en"?: string,"despacho_id": string,"especialidad"?: string | null,"fondo"?: Database["public"]['Enums']["fondo"] | null,"foto_en"?: string | null,"id": string,"letra"?: Database["public"]['Enums']["tamano_letra"],"nombre": string,"orden"?: Database["public"]['Enums']["orden_carpetas"],"papel"?: Database["public"]['Enums']["papel"],"presencia"?: Database["public"]['Enums']["presencia"],"presentacion"?: string | null,"suplente_id"?: string | null,"telefono"?: string | null,"trato"?: string | null,"vuelta_en"?: string | null
+                    "activo"?: boolean,"avisar_por"?: Database["public"]['Enums']["canal_aviso"] | null,"aviso_dias"?: number,"cliente_id"?: string | null,"colegiacion"?: string | null,"compartida"?: boolean,"creado_en"?: string,"despacho_id": string,"especialidad"?: string | null,"fondo"?: Database["public"]['Enums']["fondo"] | null,"foto_en"?: string | null,"id": string,"letra"?: Database["public"]['Enums']["tamano_letra"],"nombre": string,"orden"?: Database["public"]['Enums']["orden_carpetas"],"papel"?: Database["public"]['Enums']["papel"],"presencia"?: Database["public"]['Enums']["presencia"],"presentacion"?: string | null,"suplente_id"?: string | null,"telefono"?: string | null,"trato"?: string | null,"vuelta_en"?: string | null
                   }
                   Update: {
-                    "activo"?: boolean,"avisar_por"?: Database["public"]['Enums']["canal_aviso"] | null,"aviso_dias"?: number,"cliente_id"?: string | null,"colegiacion"?: string | null,"creado_en"?: string,"despacho_id"?: string,"especialidad"?: string | null,"fondo"?: Database["public"]['Enums']["fondo"] | null,"foto_en"?: string | null,"id"?: string,"letra"?: Database["public"]['Enums']["tamano_letra"],"nombre"?: string,"orden"?: Database["public"]['Enums']["orden_carpetas"],"papel"?: Database["public"]['Enums']["papel"],"presencia"?: Database["public"]['Enums']["presencia"],"presentacion"?: string | null,"suplente_id"?: string | null,"telefono"?: string | null,"trato"?: string | null,"vuelta_en"?: string | null
+                    "activo"?: boolean,"avisar_por"?: Database["public"]['Enums']["canal_aviso"] | null,"aviso_dias"?: number,"cliente_id"?: string | null,"colegiacion"?: string | null,"compartida"?: boolean,"creado_en"?: string,"despacho_id"?: string,"especialidad"?: string | null,"fondo"?: Database["public"]['Enums']["fondo"] | null,"foto_en"?: string | null,"id"?: string,"letra"?: Database["public"]['Enums']["tamano_letra"],"nombre"?: string,"orden"?: Database["public"]['Enums']["orden_carpetas"],"papel"?: Database["public"]['Enums']["papel"],"presencia"?: Database["public"]['Enums']["presencia"],"presentacion"?: string | null,"suplente_id"?: string | null,"telefono"?: string | null,"trato"?: string | null,"vuelta_en"?: string | null
                   }
                   Relationships: [
                     {
@@ -294,6 +312,9 @@ isOneToOne: false
 "guardar_mi_ficha":
 { Args: { "contacto": string,"direccion": string,"email": string,"horario": string,"nacido_en": string,"nif": string,"nombre": string,"telefono": string }; Returns: undefined
                            },
+"he_entrado":
+{ Args: { "ip": string }; Returns: undefined
+                           },
 "invitar":
 { Args: { "ficha"?: string,"para": Database["public"]['Enums']["papel"],"persona": string }; Returns: string
                            },
@@ -325,6 +346,9 @@ isOneToOne: false
                            },
 "proximo_plazo":
 { Args: { "expediente": Omit<Database["public"]['Tables']["expedientes"]['Row'], Database["public"]['Tables']["expedientes"]['ComputedFields']> }; Returns: string
+                           },
+"puede_entrar":
+{ Args: { "correo": string,"ip": string }; Returns: boolean
                            },
 "rechazar_solicitud":
 { Args: { "deshacer"?: boolean,"solicitud": string }; Returns: undefined
@@ -448,7 +472,11 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "public": {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
           Enums: {
             "canal_aviso": ["correo", "llamada", "ambos"],"estado_cliente": ["activo", "potencial", "inactivo"],"estado_documento": ["pendiente", "listo"],"estado_expediente": ["abierto", "cerrado", "archivado"],"estado_solicitud": ["pendiente", "aceptada", "rechazada"],"fase_expediente": ["estudio", "reclamacion", "demanda", "juicio", "sentencia"],"fondo": ["noche", "bosque", "vino", "grafito"],"materia": ["laboral", "familia", "civil", "penal", "administrativo", "otra"],"orden_carpetas": ["movimiento", "plazo", "materia"],"papel": ["administracion", "abogado", "cliente"],"presencia": ["en_linea", "no_disponible", "vacaciones"],"tamano_letra": ["normal", "grande", "enorme"],"tipo_actuacion": ["llamada", "correo", "reunion", "escrito", "nota", "fase"],"tipo_cliente": ["fisica", "juridica"],"tipo_plazo": ["plazo", "vista", "tarea", "papel"]
           }

@@ -2,48 +2,13 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  esquemaCuenta,
-  esquemaSolicitudAbogado,
-  esquemaSolicitudCliente,
-} from "@/features/accesos/validacion";
+import { esquemaCuenta } from "@/features/accesos/validacion";
 import type { Fondo } from "@/features/personalizar/opciones";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { erroresPorCampo } from "@/lib/validacion";
 import { unirseConCodigoGuardado } from "./canje";
 
 type Errores = Partial<Record<string, string>>;
-
-export type EstadoSolicitud = { errores?: Errores; enviada?: boolean } | null;
-
-export async function pedirAcceso(
-  quien: "cliente" | "abogado",
-  _anterior: EstadoSolicitud,
-  formulario: FormData,
-): Promise<EstadoSolicitud> {
-  const datos = Object.fromEntries(formulario);
-  const leidos =
-    quien === "cliente"
-      ? esquemaSolicitudCliente.safeParse(datos)
-      : esquemaSolicitudAbogado.safeParse(datos);
-  if (!leidos.success) return { errores: erroresPorCampo(leidos.error) };
-
-  const { permiso, ...solicitud } = leidos.data;
-  if (!permiso) return null;
-  const { error } = await (
-    await crearClienteServidor()
-  ).rpc("pedir_acceso", {
-    para: quien,
-    ...solicitud,
-  });
-  if (error) {
-    console.error("Error al guardar una solicitud", error.code);
-    return {
-      errores: { general: "Ahora mismo no podemos recibirla. Vuelve a probar en un rato." },
-    };
-  }
-  return { enviada: true };
-}
 
 export type Invitado = {
   codigo: string;

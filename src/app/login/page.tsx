@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { FormularioAcceso } from "@/features/acceso/formulario-acceso";
 import { MarcoAcceso } from "@/features/acceso/marco";
 import { buscarPerfil } from "@/features/acceso/perfil";
+import { faltaSegundoPaso } from "@/features/acceso/segundo-paso";
+import { crearClienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Entrar" };
 
@@ -17,6 +19,7 @@ const ENLACE =
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   if (await buscarPerfil()) redirect("/");
+  if (await faltaSegundoPaso(await crearClienteServidor())) redirect("/segundo-paso");
   const { siguiente, correo } = await searchParams;
   const aviso = typeof correo === "string" && Object.hasOwn(AVISOS, correo) ? AVISOS[correo] : null;
 
