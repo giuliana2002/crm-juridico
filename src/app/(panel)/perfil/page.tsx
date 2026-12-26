@@ -17,7 +17,7 @@ export default async function PerfilPage() {
   return (
     <Pagina titulo="Mi perfil" oscura>
       <Ajustes papel={papel} />
-      <p className="mb-8 max-w-[60ch] text-lg text-[#d8dfeb]">
+      <p className="mb-8 max-w-[60ch] text-lg text-suave">
         Tus clientes ven esta ficha. Así saben quién les atiende y si estás.
       </p>
       <FormularioPerfil perfil={actual} companeros={companeros}>

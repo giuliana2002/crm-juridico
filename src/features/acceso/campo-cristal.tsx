@@ -28,7 +28,7 @@ export function CampoCristal({
         className={CAMPO_CRISTAL}
       />
       {(error || ayuda) && (
-        <p id={`nota-${id}`} className={error ? ERROR_CRISTAL : "text-[#d8dfeb]"}>
+        <p id={`nota-${id}`} className={error ? ERROR_CRISTAL : "text-suave"}>
           {error ?? ayuda}
         </p>
       )}

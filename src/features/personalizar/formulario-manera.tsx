@@ -74,7 +74,7 @@ export function FormularioManera({
             <p className="font-titulo text-3xl font-medium wrap-anywhere">
               Hola, {valores.trato.trim() || nombre}
             </p>
-            <p className="mt-3 text-lg text-[#d8dfeb]">Aquí verás cómo va tu asunto.</p>
+            <p className="mt-3 text-lg text-suave">Aquí verás cómo va tu asunto.</p>
           </div>
         );
       }}

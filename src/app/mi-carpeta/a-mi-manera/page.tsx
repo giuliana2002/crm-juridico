@@ -12,7 +12,7 @@ export default async function AMiManeraPage() {
       <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight md:text-5xl">
         A mi manera
       </h1>
-      <p className="mt-3 mb-8 text-lg text-[#d8dfeb]">Pon la página como te resulte más cómoda.</p>
+      <p className="mt-3 mb-8 text-lg text-suave">Pon la página como te resulte más cómoda.</p>
       <FormularioManera
         nombre={nombre.split(" ")[0]}
         trato={trato}

@@ -7,7 +7,7 @@ import { OlvidarCamino } from "@/features/navegacion/volver";
 import { entrar } from "./acciones";
 
 const CAMPO =
-  "h-14 w-full rounded-[0.875rem] border border-white/45 bg-white/8 px-4.5 text-lg text-white outline-offset-3 outline-sidebar-ring focus-visible:outline-3";
+  "h-12 w-full rounded-[0.875rem] border border-white/45 bg-white/8 px-4 text-lg text-white outline-offset-3 outline-sidebar-ring focus-visible:outline-3";
 
 export function FormularioAcceso({ siguiente }: { siguiente?: string }) {
   const [estado, accion, enviando] = useActionState(entrar, null);
@@ -15,7 +15,7 @@ export function FormularioAcceso({ siguiente }: { siguiente?: string }) {
   const Ojo = visible ? EyeOff : Eye;
 
   return (
-    <form action={accion} className="grid gap-5">
+    <form action={accion} className="grid gap-4">
       <OlvidarCamino />
       {siguiente && <input type="hidden" name="siguiente" value={siguiente} />}
       <div className="grid gap-2">
@@ -45,7 +45,7 @@ export function FormularioAcceso({ siguiente }: { siguiente?: string }) {
             type="button"
             onClick={() => setVisible(!visible)}
             aria-label={visible ? "Ocultar la clave" : "Mostrar la clave"}
-            className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-lg outline-sidebar-ring hover:bg-white/10 focus-visible:outline-3"
+            className="absolute top-0.5 right-0.5 grid size-11 place-items-center rounded-lg outline-sidebar-ring hover:bg-white/10 focus-visible:outline-3"
           >
             <Ojo aria-hidden className="size-5.5" />
           </button>
@@ -54,7 +54,7 @@ export function FormularioAcceso({ siguiente }: { siguiente?: string }) {
       <p role="alert" className="font-semibold text-[#ffc9c2] empty:hidden">
         {estado?.error}
       </p>
-      <Button type="submit" variant="oro" size="xl" disabled={enviando} className="mt-2 focus-visible:ring-white">
+      <Button type="submit" variant="oro" size="xl" disabled={enviando} className="mt-1 focus-visible:ring-white">
         {enviando ? "Entrando…" : "Entrar"}
       </Button>
     </form>

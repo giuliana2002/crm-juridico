@@ -69,7 +69,7 @@ export function VentanaBusqueda() {
       onClick={(evento) => {
         if (evento.target === evento.currentTarget) cerrar();
       }}
-      className="aparece hoja mx-auto mt-[8vh] max-h-[84vh] w-[min(42rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[1.625rem] text-foreground backdrop:bg-[#020816]/60 backdrop:backdrop-blur-sm"
+      className="aparece hoja mx-auto mt-[8vh] max-h-[84vh] w-[min(42rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[1.625rem] text-foreground backdrop:bg-velo/60 backdrop:backdrop-blur-sm"
     >
       <div className="relative p-5 md:p-7">
         <button

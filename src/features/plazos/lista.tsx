@@ -101,7 +101,7 @@ function Fila({
 
   return (
     <ViewTransition enter="pestana" exit="tarea-hecha" update="recolocar" default="none">
-      <li className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#d5dce6] py-4">
+      <li className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-linea py-4">
         <div className="min-w-0 flex-[1_1_18rem]">
           <p
             className={cn(

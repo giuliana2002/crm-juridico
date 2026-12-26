@@ -30,14 +30,14 @@ export function FichaAbogado({
         <Foto id={id} nombre={nombre} fotoEn={foto_en} presencia={presencia} />
         <div className="min-w-0">
           <p className="font-titulo text-2xl leading-tight font-medium wrap-anywhere">{nombre}</p>
-          {especialidad && <p className="mt-1 text-[#d8dfeb] wrap-anywhere">{especialidad}</p>}
+          {especialidad && <p className="mt-1 text-suave wrap-anywhere">{especialidad}</p>}
         </div>
       </div>
       <p className="mt-5 text-lg">
         <strong>{PRESENCIAS[presencia]}.</strong>{" "}
         {explicarPresencia(presencia, vuelta_en, suplente)}
       </p>
-      {presentacion && <p className="mt-3 text-lg text-[#d8dfeb] wrap-anywhere">{presentacion}</p>}
+      {presentacion && <p className="mt-3 text-lg text-suave wrap-anywhere">{presentacion}</p>}
       {telefono && (
         <a
           href={`tel:${telefono.replace(/[^\d+]/g, "")}`}

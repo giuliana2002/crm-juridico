@@ -98,7 +98,7 @@ export function Subida({ clienteId, expedienteId }: { clienteId: string; expedie
           onClick={() => entrada.current?.click()}
           className={cn(
             "flex w-full items-center justify-center gap-3 rounded-[0.25rem_1.375rem_0.25rem_0.25rem] border-2 border-dashed border-input px-5 py-6 text-lg outline-offset-3 focus-visible:outline-3",
-            encima ? "bg-[#dfe8fb]" : "bg-white/60 hover:bg-white",
+            encima ? "bg-marcado" : "bg-white/60 hover:bg-white",
           )}
         >
           <Upload aria-hidden className="size-6 shrink-0" />

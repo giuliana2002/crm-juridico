@@ -12,7 +12,7 @@ export default async function EspacioPage() {
   return (
     <Pagina titulo="Mi espacio" oscura>
       <Ajustes papel={papel} />
-      <p className="mb-8 text-lg text-[#d8dfeb]">Solo cambia lo que ves tú.</p>
+      <p className="mb-8 text-lg text-suave">Solo cambia lo que ves tú.</p>
       <FormularioEspacio fondo={fondo ?? "noche"} orden={orden} avisoDias={avisoDias} />
     </Pagina>
   );

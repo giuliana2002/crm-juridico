@@ -31,10 +31,10 @@ export function FondoAcceso() {
           preload
           placeholder="blur"
           sizes="106vw"
-          className="object-cover transition-transform duration-500 ease-out"
+          className="object-cover sepia-35 transition-transform duration-500 ease-out"
         />
       </div>
-      <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-[#030912] from-20% to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-velo from-20% to-transparent" />
     </div>
   );
 }

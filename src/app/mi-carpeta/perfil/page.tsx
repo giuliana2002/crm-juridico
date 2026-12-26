@@ -15,7 +15,7 @@ export default async function MiPerfilPage() {
       <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight md:text-5xl">
         Mi perfil
       </h1>
-      <p className="mt-3 text-lg text-[#d8dfeb]">
+      <p className="mt-3 text-lg text-suave">
         Complétalo cuando puedas. Solo lo ve tu despacho.
       </p>
       <div className="hoja mt-8 max-w-3xl rounded-[1.75rem] p-5 text-foreground md:p-8">

@@ -14,7 +14,7 @@ export default async function DespachoPage() {
   return (
     <Pagina titulo="El despacho" oscura>
       <Ajustes papel={papel} />
-      <p className="mb-8 text-lg text-[#d8dfeb]">
+      <p className="mb-8 text-lg text-suave">
         Así ven tus clientes el despacho, en su carpeta y al usar su código.
       </p>
       <FormularioDespacho

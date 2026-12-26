@@ -79,7 +79,7 @@ export async function PanelLectura({
           {lectura.partes.length === 0 && <p className="mt-2">No nombra a nadie.</p>}
           <dl className="mt-2">
             {lectura.partes.map(({ nombre, papel }) => (
-              <div key={nombre} className="border-t border-[#d5dce6] py-2.5">
+              <div key={nombre} className="border-t border-linea py-2.5">
                 <dt className="text-muted-foreground">{papel}</dt>
                 <dd className="text-lg wrap-anywhere">{nombre}</dd>
               </div>
@@ -91,7 +91,7 @@ export async function PanelLectura({
           {lectura.fechas.length === 0 && <p className="mt-2">No trae ninguna fecha concreta.</p>}
           <ul className="mt-2">
             {lectura.fechas.map(({ fecha, que, cita }) => (
-              <li key={fecha} className="border-t border-[#d5dce6] py-2.5">
+              <li key={fecha} className="border-t border-linea py-2.5">
                 <p className="text-lg">
                   <span className="font-semibold">{formatearFecha(fecha)}</span>. {que}
                 </p>
@@ -115,7 +115,7 @@ export async function PanelLectura({
               const { tipo, titulo, fecha, hora } = propuesta;
               const hecha = apuntada(propuesta);
               return (
-                <li key={titulo} className="border-t border-[#d5dce6] py-4">
+                <li key={titulo} className="border-t border-linea py-4">
                   <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
                     <div className="min-w-0 flex-[1_1_18rem]">
                       <p className="text-lg font-medium">{titulo}</p>
