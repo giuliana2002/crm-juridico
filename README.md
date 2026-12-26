@@ -54,11 +54,13 @@ En un proyecto de Supabase publicado hay que activar a mano, en Authentication, 
 
 ## Cómo se ha elaborado
 
-El proyecto se hizo entre el 22 y el 26 de diciembre de 2026. Giuliana decidió qué construir, dirigió el estilo, revisó la aplicación a mano y fue corrigiendo el resultado. Se programó con Claude Code, la herramienta de programación con IA de Anthropic, que agilizó el desarrollo. No lo hizo todo: el rumbo, el estilo, la revisión y las reglas de trabajo son de Giuliana.
+Este proyecto es mío y lo he desarrollado trabajando con Claude Code, la herramienta de programación con IA de Anthropic, que he usado para programar, diseñar y probar más rápido. Yo decidí qué construir y en qué orden, dirigí el estilo, fui revisando la aplicación y puse las reglas de trabajo.
+
+Lo hice entre el 22 y el 26 de diciembre de 2026.
 
 ### 1. Planificar
 
-Antes de programar se escribió un [plan](docs/plan.md) con el problema, el alcance y las ramas, y otro [de implementación](docs/implementacion.md) con los pasos y las pruebas de cada parte. Son los planes del principio: algunas cosas cambiaron después, como el portal del cliente, que al final sí entró.
+Antes de programar preparé con Claude un [plan](docs/plan.md) con el problema, el alcance y las ramas, y otro [de implementación](docs/implementacion.md) con los pasos y las pruebas de cada parte. Son los planes del principio: algunas cosas cambiaron después, como el portal del cliente, que al final sí entró.
 
 | Pieza | Elección | Por qué |
 | --- | --- | --- |
@@ -85,7 +87,7 @@ Cada parte se hizo en su rama y llegó a `main` con una pull request.
 | 19 a 23 | Cambios de aspecto tras revisarla: tono, Inicio, tipografía y avisos |
 | 24 | Arreglo de los puntos débiles de la revisión de seguridad |
 
-### 3. Qué hizo Giuliana
+### 3. Mis decisiones
 
 **Qué construir**
 
@@ -98,7 +100,7 @@ Cada parte se hizo en su rama y llegó a `main` con una pull request.
 **El estilo**
 
 - Los colores y el logotipo de Despachator.
-- El tono oscuro de toda la aplicación, sacado de una captura que eligió.
+- El tono oscuro de toda la aplicación, sacado de una captura que elegí.
 - Un acceso más pequeño y refinado, con una animación sutil.
 - Un Inicio más formal, parecido al de Odoo, sin menú abajo y con lo urgente en una tarjeta pequeña.
 - La tipografía IBM Plex Sans, elegida entre tres.
@@ -111,7 +113,7 @@ Cada parte se hizo en su rama y llegó a `main` con una pull request.
 - No cambiar nunca una prueba para que pase: si falla, se arregla la aplicación.
 - Atacar la web antes de entregarla y elegir qué se arreglaba primero.
 
-### 4. Para qué se usó Claude
+### 4. Para qué he usado Claude
 
 - **Planificar:** comparar tecnologías, repartir el trabajo en ramas y proponer qué dejar fuera.
 - **Diseñar:** estudiar otros programas para despachos y preparar una maqueta, corregida varias veces antes de programar.
