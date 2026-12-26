@@ -13,7 +13,7 @@ const AVISOS: Record<string, string> = {
 };
 
 const ENLACE =
-  "grid min-h-12 place-items-center rounded-2xl border border-white/45 px-2 text-center text-sm font-medium outline-offset-3 outline-sidebar-ring transition-colors hover:bg-white/10 focus-visible:outline-3";
+  "grid min-h-12 place-items-center rounded-2xl border border-white/45 px-1 text-center text-sm font-medium tracking-tight outline-offset-3 outline-sidebar-ring transition-colors hover:bg-white/10 focus-visible:outline-3";
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   if (await buscarPerfil()) redirect("/");
