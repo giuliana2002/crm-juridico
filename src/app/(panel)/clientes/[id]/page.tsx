@@ -1,0 +1,108 @@
+import { ChevronLeft, Mail, Phone } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cache } from "react";
+import { Button } from "@/components/ui/button";
+import { obtenerCliente } from "@/features/clientes/datos";
+import { formatearFecha } from "@/lib/fechas";
+import { crearClienteServidor } from "@/lib/supabase/servidor";
+
+const leer = cache(async (id: string) => obtenerCliente(await crearClienteServidor(), id));
+
+export async function generateMetadata({ params }: PageProps<"/clientes/[id]">): Promise<Metadata> {
+  const cliente = await leer((await params).id);
+  return { title: cliente?.nombre ?? "Cliente" };
+}
+
+const estados = { activo: "Cliente", potencial: "Cliente potencial", inactivo: "Cliente inactivo" };
+
+export default async function ClientePage({ params }: PageProps<"/clientes/[id]">) {
+  const cliente = await leer((await params).id);
+  if (!cliente) notFound();
+
+  const datos = [
+    ["Correo", cliente.email],
+    [cliente.tipo === "juridica" ? "CIF" : "NIF", cliente.nif],
+    ["Dirección", cliente.direccion],
+    ["Llegó por", cliente.origen],
+    [
+      "Protección de datos",
+      cliente.consentimiento_en
+        ? `Firmada el ${formatearFecha(cliente.consentimiento_en)}`
+        : "Falta la firma",
+    ],
+    [
+      "Conflicto de intereses",
+      cliente.conflicto_revisado_en
+        ? `Revisado el ${formatearFecha(cliente.conflicto_revisado_en)}`
+        : "Sin revisar",
+    ],
+  ];
+
+  return (
+    <main id="contenido" tabIndex={-1} className="flex min-h-dvh flex-col outline-none lg:flex-row">
+      <section
+        aria-label="Datos del cliente"
+        className="noche px-5 pt-6 pb-12 text-white md:px-11 lg:w-[31%] lg:min-w-88 lg:pb-36"
+      >
+        <Link
+          href="/clientes"
+          className="-ml-1.5 inline-flex min-h-11 items-center gap-2 rounded-lg pr-3 text-lg outline-sidebar-ring focus-visible:outline-3"
+        >
+          <ChevronLeft aria-hidden className="size-6" />
+          Volver a clientes
+        </Link>
+        <h1 className="mt-8 font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
+          {cliente.nombre}
+        </h1>
+        <p className="mt-3 mb-7 text-lg text-[#d8dfeb]">
+          {estados[cliente.estado]} desde el {formatearFecha(cliente.creado_en)}
+        </p>
+        {cliente.telefono ? (
+          <Button asChild variant="oro" size="xl" className="w-full focus-visible:ring-white">
+            <a href={`tel:${cliente.telefono.replace(/[^\d+]/g, "")}`}>
+              <Phone aria-hidden className="size-5" />
+              Llamar al {cliente.telefono}
+            </a>
+          </Button>
+        ) : (
+          cliente.email && (
+            <Button asChild variant="oro" size="xl" className="w-full focus-visible:ring-white">
+              <a href={`mailto:${cliente.email}`}>
+                <Mail aria-hidden className="size-5" />
+                Escribirle un correo
+              </a>
+            </Button>
+          )
+        )}
+        <dl className="mt-7">
+          {datos.map(([nombre, valor]) => (
+            <div key={nombre} className="border-t border-white/20 py-3.5">
+              <dt className="text-[#c3cddc]">{nombre}</dt>
+              <dd className="mt-0.5 text-lg wrap-anywhere">{valor ?? "Sin apuntar"}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link
+          href={`/clientes/${cliente.id}/editar`}
+          className="mt-4 inline-flex h-12 items-center rounded-xl border border-white/50 px-5 text-lg outline-offset-3 outline-sidebar-ring hover:bg-white/10 focus-visible:outline-3"
+        >
+          Editar sus datos
+        </Link>
+      </section>
+      <div className="min-w-0 flex-1 px-5 pt-9 pb-36 md:px-16">
+        <section className="aviso max-w-3xl rounded-[1.625rem] p-6 md:p-8">
+          <h2 className="font-titulo text-2xl font-medium">Antes de llamar</h2>
+          <p className="mt-3 max-w-prose text-xl leading-relaxed whitespace-pre-line wrap-anywhere">
+            {cliente.notas ?? "Apunta aquí a qué hora prefiere hablar o qué le preocupa."}
+          </p>
+        </section>
+        <section className="mt-10">
+          <h2 className="font-titulo text-2xl font-medium">Sus asuntos</h2>
+          <p className="mt-3 text-lg text-muted-foreground">Todavía no tiene expedientes.</p>
+        </section>
+      </div>
+    </main>
+  );
+}

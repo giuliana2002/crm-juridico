@@ -29,6 +29,57 @@ const usuarios = [
   { email: "otro@example.com", nombre: "Andrés Marazul", despacho_id: despachos[1].id },
 ];
 
+// Personas inventadas. Los correos acaban en `.test`, un dominio que no puede existir.
+const clientes = [
+  {
+    nombre: "Elena Prieto Sanz", nif: "00000014Z", telefono: "600 000 141",
+    email: "elena.prieto@ejemplo.test", direccion: "Calle Inventada 88, Madrid",
+    origen: "Recomendación de Marta Iglesias",
+    consentimiento_en: "2026-09-24", conflicto_revisado_en: "2026-09-24",
+    notas: "Mejor por la tarde, a partir de las cinco. Está nerviosa por el juicio: explícale los pasos sin tecnicismos.",
+  },
+  {
+    nombre: "Marta Iglesias Roca", nif: "00000015S", telefono: "600 000 152",
+    email: "marta.iglesias@ejemplo.test", direccion: "Avenida Imaginaria 5, Getafe",
+    origen: "Página web", consentimiento_en: "2026-06-11", conflicto_revisado_en: "2026-06-11",
+    notas: "Prefiere el correo. Los acuerdos sobre los niños, siempre por escrito.",
+  },
+  {
+    nombre: "Óscar Núñez Peña", nif: "00000016Q", telefono: "600 000 163",
+    email: "oscar.nunez@ejemplo.test", direccion: "Plaza Ficticia 3, Alcorcón",
+    origen: "Guardia", consentimiento_en: "2026-10-02", conflicto_revisado_en: "2026-10-02",
+    notas: "Trabaja de noche: no llamar antes de las doce.",
+  },
+  {
+    tipo: "juridica", nombre: "Talleres Quimera SL", nif: "B00000000", telefono: "910 000 174",
+    email: "administracion@quimera.test", direccion: "Polígono Inexistente, nave 7, Leganés",
+    origen: "Clienta anterior", consentimiento_en: "2026-03-18", conflicto_revisado_en: "2026-03-18",
+    notas: "Hablar con Rosa, de administración. Las facturas, a su correo.",
+  },
+  {
+    nombre: "Iñaki Goñi Lasa", nif: "00000017V", telefono: "600 000 185",
+    email: "inaki.goni@ejemplo.test", origen: "Página web", estado: "potencial",
+    notas: "Pregunta por la fianza de un alquiler. Pendiente de enviarnos el contrato.",
+  },
+  {
+    nombre: "Carmen Vidal Otero", nif: "00000018H", telefono: "600 000 196",
+    email: "carmen.vidal@ejemplo.test", direccion: "Calle Supuesta 21, Madrid",
+    origen: "Recomendación de Óscar Núñez", estado: "inactivo",
+    consentimiento_en: "2025-01-15", conflicto_revisado_en: "2025-01-15",
+  },
+].map((cliente, posicion) => ({
+  id: `c0000000-0000-4000-8000-${String(posicion + 1).padStart(12, "0")}`,
+  despacho_id: despachos[0].id,
+  tipo: "fisica",
+  estado: "activo",
+  direccion: null,
+  notas: null,
+  consentimiento_en: null,
+  conflicto_revisado_en: null,
+  creado_en: cliente.consentimiento_en ?? "2026-12-21",
+  ...cliente,
+}));
+
 async function guardarUsuario(email: string): Promise<string> {
   const { data: lista, error: errorLista } = await supabase.auth.admin.listUsers({ perPage: 1000 });
   if (errorLista) throw errorLista;
@@ -50,4 +101,9 @@ for (const { email, nombre, despacho_id } of usuarios) {
   if (error) throw error;
 }
 
-console.log(`Listos ${despachos.length} despachos y ${usuarios.length} usuarios.`);
+const { error: errorClientes } = await supabase.from("clientes").upsert(clientes);
+if (errorClientes) throw errorClientes;
+
+console.log(
+  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios y ${clientes.length} clientes.`,
+);
