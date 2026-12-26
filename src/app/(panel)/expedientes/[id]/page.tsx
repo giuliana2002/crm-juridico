@@ -3,6 +3,8 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { buscarDocumentos } from "@/features/documentos/datos";
+import { Documentos } from "@/features/documentos/hojas";
 import { cambiarFase } from "@/features/expedientes/acciones";
 import { COLOR } from "@/features/expedientes/carpetas";
 import {
@@ -23,13 +25,19 @@ export async function generateMetadata({ params }: PageProps<"/expedientes/[id]"
   return { title: expediente?.titulo ?? "Expediente" };
 }
 
-const partes = { resumen: "Resumen", actividad: "Actividad" };
+const partes = { resumen: "Resumen", documentos: "Documentos", actividad: "Actividad" };
+type Parte = keyof typeof partes;
 
 export default async function ExpedientePage({ params, searchParams }: PageProps<"/expedientes/[id]">) {
   const expediente = await leer((await params).id);
   if (!expediente) notFound();
-  const parte = (await searchParams).parte === "actividad" ? "actividad" : "resumen";
-  const actividad = await listarActuaciones(await crearClienteServidor(), expediente.id);
+  const pedida = (await searchParams).parte;
+  const parte: Parte = pedida === "actividad" || pedida === "documentos" ? pedida : "resumen";
+  const supabase = await crearClienteServidor();
+  const [actividad, { documentos, total }] = await Promise.all([
+    listarActuaciones(supabase, expediente.id),
+    buscarDocumentos(supabase, { expedienteId: expediente.id }),
+  ]);
   const { clientes: cliente } = expediente;
 
   return (
@@ -96,19 +104,29 @@ export default async function ExpedientePage({ params, searchParams }: PageProps
                   scroll={false}
                   aria-current={valor === parte ? "page" : undefined}
                   className={cn(
-                    "flex h-13 items-center gap-2 rounded-t-2xl px-4 text-lg outline-sidebar-ring focus-visible:outline-3 md:px-6",
+                    "flex h-13 items-center gap-2 rounded-t-2xl px-3 text-base outline-sidebar-ring sm:text-lg focus-visible:outline-3 md:px-6",
                     valor === parte ? "bg-white font-semibold text-foreground" : "bg-white/15 hover:bg-white/25",
                   )}
                 >
                   {nombre}
-                  {valor === "actividad" && <span className="text-base">{actividad.length}</span>}
+                  {valor === "actividad" && <span className="text-sm sm:text-base">{actividad.length}</span>}
+                  {valor === "documentos" && <span className="text-sm sm:text-base">{total}</span>}
                 </Link>
               ))}
             </nav>
             <div className="min-h-[60vh] rounded-t-[0.875rem] bg-linear-to-b from-white to-[#f3f6fd] px-4 pt-7 pb-36 text-foreground md:px-11 md:pt-11">
-              {parte === "resumen" ? (
+              {parte === "resumen" && (
                 <Resumen expediente={expediente} ultima={actividad.at(0)} />
-              ) : (
+              )}
+              {parte === "documentos" && (
+                <Documentos
+                  documentos={documentos}
+                  total={total}
+                  clienteId={cliente.id}
+                  expedienteId={expediente.id}
+                />
+              )}
+              {parte === "actividad" && (
                 <Actividad expedienteId={expediente.id} actividad={actividad} />
               )}
             </div>

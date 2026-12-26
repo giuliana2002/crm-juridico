@@ -26,7 +26,7 @@ export async function Pagina({
       </header>
       <main id="contenido" tabIndex={-1} className="mt-10 outline-none md:mt-14">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight md:text-5xl">
+          <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
             {titulo}
           </h1>
           {accion}

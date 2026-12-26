@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
+import { leerPagina, Paginacion } from "@/components/paginacion";
 import { Pagina } from "@/components/pagina";
 import { Button } from "@/components/ui/button";
 import { Mesa } from "@/features/expedientes/carpetas";
@@ -23,7 +24,7 @@ export default async function ExpedientesPage({ searchParams }: PageProps<"/expe
     parametros.estado === "cerrado" || parametros.estado === "archivado"
       ? parametros.estado
       : "abierto";
-  const pagina = Math.min(Math.max(Number.parseInt(String(parametros.pagina), 10) || 1, 1), 10_000);
+  const pagina = leerPagina(parametros.pagina);
   const { expedientes, total } = await listarExpedientes(await crearClienteServidor(), {
     estado,
     pagina: pagina - 1,
@@ -67,29 +68,7 @@ export default async function ExpedientesPage({ searchParams }: PageProps<"/expe
             : `No hay expedientes ${filtros[estado].toLowerCase()}.`}
         </p>
       )}
-      {paginas > 1 && (
-        <nav aria-label="Páginas" className="mt-6 flex items-center gap-5">
-          {pagina > 1 && (
-            <Link
-              href={`/expedientes?estado=${estado}&pagina=${pagina - 1}` as Route}
-              className="py-2 underline underline-offset-4"
-            >
-              Anterior
-            </Link>
-          )}
-          <span>
-            Página {pagina} de {paginas}
-          </span>
-          {pagina < paginas && (
-            <Link
-              href={`/expedientes?estado=${estado}&pagina=${pagina + 1}` as Route}
-              className="py-2 underline underline-offset-4"
-            >
-              Siguiente
-            </Link>
-          )}
-        </nav>
-      )}
+      <Paginacion ruta="/expedientes" parametros={{ estado }} pagina={pagina} paginas={paginas} />
     </Pagina>
   );
 }

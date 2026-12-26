@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Button } from "@/components/ui/button";
 import { obtenerCliente } from "@/features/clientes/datos";
+import { buscarDocumentos } from "@/features/documentos/datos";
+import { Documentos } from "@/features/documentos/hojas";
 import { CarpetaPequena } from "@/features/expedientes/carpetas";
 import { listarExpedientes } from "@/features/expedientes/datos";
 import { formatearFecha } from "@/lib/fechas";
@@ -23,9 +25,11 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
   const cliente = await leer((await params).id);
   if (!cliente) notFound();
 
-  const { expedientes } = await listarExpedientes(await crearClienteServidor(), {
-    clienteId: cliente.id,
-  });
+  const supabase = await crearClienteServidor();
+  const [{ expedientes }, { documentos, total }] = await Promise.all([
+    listarExpedientes(supabase, { clienteId: cliente.id }),
+    buscarDocumentos(supabase, { clienteId: cliente.id }),
+  ]);
 
   const datos = [
     ["Correo", cliente.email],
@@ -126,6 +130,10 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
           ) : (
             <p className="mt-3 text-lg text-muted-foreground">Todavía no tiene expedientes.</p>
           )}
+        </section>
+        <section className="mt-12 max-w-3xl">
+          <h2 className="mb-5 font-titulo text-2xl font-medium">Sus documentos</h2>
+          <Documentos documentos={documentos} total={total} clienteId={cliente.id} />
         </section>
       </div>
     </main>
