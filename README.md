@@ -14,6 +14,7 @@ Todos los datos son ficticios: personas, empresas, juzgados y documentos.
 - **Expedientes:** cada uno es una carpeta ligada a un cliente, con su fase, los datos del juzgado, lo que toca hacer y todo lo que ha pasado.
 - **Documentos:** se suben arrastrándolos a un cliente o a un expediente, hasta 50 MB cada uno. Se buscan por archivo, cliente o asunto, y los PDF y las imágenes se ven sin descargarlos.
 - **Plazos y tareas:** ordenados por urgencia, con los vencidos primero. Inicio enseña lo más urgente y los próximos diez días.
+- **Quién puede entrar:** la administración acepta o rechaza solicitudes, invita con códigos de un solo uso y quita accesos. Quien necesita un abogado deja su nombre, su teléfono y cuándo llamarle. Cada cliente ve solo por dónde van sus asuntos.
 - **Buscador general** desde cualquier pantalla, sin que importen tildes ni espacios.
 
 Funciona en ordenador y en móvil.
@@ -55,7 +56,6 @@ Las decisiones de alcance, plazos y diseño las ha tomado Giuliana. La aplicaci�
 
 ## Mejoras pendientes
 
-- Registro de abogados y clientes con código de invitación o solicitud, y lista de espera.
 - Lectura de documentos con IA: resumen, partes y fechas, siempre con confirmación del abogado antes de crear un plazo.
 - Avisos de plazos por correo.
 - Quitar un documento subido por error. Hoy no se puede.
@@ -74,7 +74,7 @@ npm run bd:iniciar
 npm run dev
 ```
 
-`bd:iniciar` prepara una base de datos en tu ordenador con datos ficticios y escribe sus claves en `.env.local`, que no se sube. La aplicación se abre en http://localhost:3000. Entra con `demo@example.com` y la contraseña que aparece como `DEMO_PASSWORD` en `.env.local`.
+`bd:iniciar` prepara una base de datos en tu ordenador con datos ficticios y escribe sus claves en `.env.local`, que no se sube. La aplicación se abre en http://localhost:3000. Entra con `demo@example.com` y la contraseña que aparece como `DEMO_PASSWORD` en `.env.local`. Con la misma contraseña, `abogado@example.com` entra como abogado y `cliente@example.com` como cliente.
 
 `npm run datos-demo` restaura los datos ficticios y `npm run bd:parar` apaga la base de datos.
 

@@ -21,15 +21,45 @@ const supabase = createClient(leer("NEXT_PUBLIC_SUPABASE_URL"), leer("SUPABASE_S
 });
 
 const despachos = [
-  { id: "a0000000-0000-4000-8000-000000000001", nombre: "Robledo y Asociados" },
+  { id: "a0000000-0000-4000-8000-000000000001", nombre: "Robledo y Asociados", recibe_solicitudes: true },
   // Solo sirve para comprobar que los despachos no se ven entre sí.
-  { id: "b0000000-0000-4000-8000-000000000001", nombre: "Bufete Marazul" },
+  { id: "b0000000-0000-4000-8000-000000000001", nombre: "Bufete Marazul", recibe_solicitudes: false },
 ];
 
 const usuarios = [
-  { email: "demo@example.com", nombre: "Lucía Robledo", despacho_id: despachos[0].id },
-  { email: "otro@example.com", nombre: "Andrés Marazul", despacho_id: despachos[1].id },
+  { email: "demo@example.com", nombre: "Lucía Robledo", despacho_id: despachos[0].id, papel: "administracion" },
+  { email: "otro@example.com", nombre: "Andrés Marazul", despacho_id: despachos[1].id, papel: "administracion" },
+  { email: "abogado@example.com", nombre: "Daniel Ortiz Lara", despacho_id: despachos[0].id, papel: "abogado" },
+  // La cuenta de Elena Prieto, la primera clienta de la lista.
+  {
+    email: "cliente@example.com", nombre: "Elena Prieto Sanz", despacho_id: despachos[0].id,
+    papel: "cliente", cliente_id: "c0000000-0000-4000-8000-000000000001",
+  },
 ];
+
+// Personas que esperan respuesta en «Quién puede entrar».
+const solicitudes = [
+  {
+    papel: "cliente", nombre: "Nuria Vidal Ramos", telefono: "600 000 201", horario: "tarde",
+    motivo: "Me han despedido y no entiendo la carta.", correo: null, colegiacion: null, dias: 0,
+  },
+  {
+    papel: "cliente", nombre: "Tomás Gil Vera", telefono: "600 000 202", horario: "manana",
+    motivo: "Quiero revisar el contrato de alquiler antes de firmarlo.", correo: null, colegiacion: null, dias: -1,
+  },
+  {
+    papel: "abogado", nombre: "Marcos Rey Soler", telefono: null, horario: null, motivo: null,
+    correo: "marcos.rey@ejemplo.test", colegiacion: "000027", dias: -2,
+  },
+].map(({ dias, ...solicitud }, posicion) => ({
+  id: `50000000-0000-4000-8000-${String(posicion + 1).padStart(12, "0")}`,
+  despacho_id: despachos[0].id,
+  estado: "pendiente",
+  respondida_en: null,
+  respondida_por: null,
+  creado_en: new Date(Date.now() + dias * 86_400_000).toISOString(),
+  ...solicitud,
+}));
 
 // Personas inventadas. Los correos acaban en `.test`, un dominio que no puede existir.
 const clientes = [
@@ -496,16 +526,16 @@ async function guardarUsuario(email: string): Promise<string> {
 const { error: errorDespachos } = await supabase.from("despachos").upsert(despachos);
 if (errorDespachos) throw errorDespachos;
 
-const idsUsuarios: string[] = [];
-for (const { email, nombre, despacho_id } of usuarios) {
-  const id = await guardarUsuario(email);
-  idsUsuarios.push(id);
-  const { error } = await supabase.from("perfiles").upsert({ id, nombre, despacho_id });
-  if (error) throw error;
-}
-
 const { error: errorClientes } = await supabase.from("clientes").upsert(clientes);
 if (errorClientes) throw errorClientes;
+
+const idsUsuarios: string[] = [];
+for (const { email, ...perfil } of usuarios) {
+  const id = await guardarUsuario(email);
+  idsUsuarios.push(id);
+  const { error } = await supabase.from("perfiles").upsert({ id, activo: true, cliente_id: null, ...perfil });
+  if (error) throw error;
+}
 
 const { error: errorExpedientes } = await supabase
   .from("expedientes")
@@ -533,6 +563,9 @@ if (errorDocumentos) throw errorDocumentos;
 const { error: errorPlazos } = await supabase.from("plazos").upsert(plazos);
 if (errorPlazos) throw errorPlazos;
 
+const { error: errorSolicitudes } = await supabase.from("solicitudes").upsert(solicitudes);
+if (errorSolicitudes) throw errorSolicitudes;
+
 console.log(
-  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios, ${clientes.length} clientes, ${expedientes.length} expedientes, ${documentos.length} documentos y ${plazos.length} plazos.`,
+  `Listos ${despachos.length} despachos, ${usuarios.length} usuarios, ${clientes.length} clientes, ${expedientes.length} expedientes, ${documentos.length} documentos, ${plazos.length} plazos y ${solicitudes.length} solicitudes.`,
 );

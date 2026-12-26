@@ -4,6 +4,7 @@ import { ViewTransition } from "react";
 import { Cabecera } from "@/components/cabecera";
 import { Pantalla } from "@/components/pantalla";
 import { obtenerPerfil } from "@/features/acceso/perfil";
+import { contarPendientes } from "@/features/accesos/datos";
 import { CampoBusqueda } from "@/features/busqueda/campo";
 import { Mesa } from "@/features/expedientes/carpetas";
 import { listarExpedientes } from "@/features/expedientes/datos";
@@ -42,6 +43,7 @@ export default async function InicioPage() {
     listarExpedientes(supabase, { estado: "abierto" }),
     listarPlazos(supabase),
   ]);
+  const esperando = perfil.papel === "administracion" ? await contarPendientes() : 0;
   const primero = plazos.at(0);
   const dia = hoy();
 
@@ -76,6 +78,17 @@ export default async function InicioPage() {
                 </div>
               </section>
             </ViewTransition>
+          )}
+          {esperando > 0 && (
+            <Link
+              href="/accesos"
+              className="hoja -mt-4 flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-lg outline-offset-3 focus-visible:outline-3"
+            >
+              {esperando === 1
+                ? "Una persona espera tu respuesta"
+                : `${esperando} personas esperan tu respuesta`}
+              <span className="font-semibold underline underline-offset-4">Ver</span>
+            </Link>
           )}
           <CampoBusqueda etiqueta="¿Quién ha llamado? ¿Qué necesitas?" />
           <DiezDias

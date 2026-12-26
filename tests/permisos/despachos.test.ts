@@ -13,7 +13,9 @@ describe("permisos entre despachos", () => {
     expect(despachos.data).toEqual([{ id: DESPACHO_A }]);
 
     const perfiles = await a.from("perfiles").select("despacho_id");
-    expect(perfiles.data).toEqual([{ despacho_id: DESPACHO_A }]);
+    expect(new Set(perfiles.data?.map(({ despacho_id }) => despacho_id))).toEqual(
+      new Set([DESPACHO_A]),
+    );
   });
 
   it("nadie puede cambiarse de despacho ni modificar otro", async () => {
@@ -32,13 +34,5 @@ describe("permisos entre despachos", () => {
     const { data, error } = await clienteSinSesion().from("despachos").select("id");
     expect(data).toBeNull();
     expect(error?.code).toBe("42501");
-  });
-
-  it("no se puede crear una cuenta desde fuera", async () => {
-    const { error } = await clienteSinSesion().auth.signUp({
-      email: "intruso@example.com",
-      password: "una-clave-larga-123",
-    });
-    expect(error?.code).toBe("signup_disabled");
   });
 });

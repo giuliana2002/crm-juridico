@@ -2,6 +2,9 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseClave, supabaseUrl } from "./entorno";
 
+/** Se abren sin cuenta. */
+const PUBLICAS = ["/login", "/pedir-acceso", "/registro", "/confirmar"];
+
 /** Renueva la sesión y manda a `/login` a quien no la tenga. */
 export async function actualizarSesion(request: NextRequest) {
   let respuesta = NextResponse.next({ request });
@@ -21,7 +24,7 @@ export async function actualizarSesion(request: NextRequest) {
   // Tiene que ir justo después de crear el cliente: comprueba la sesión y la renueva.
   const { data } = await supabase.auth.getClaims();
   const { pathname, search } = request.nextUrl;
-  if (data?.claims || pathname === "/login") return respuesta;
+  if (data?.claims || PUBLICAS.includes(pathname)) return respuesta;
 
   const login = new URL("/login", request.url);
   if (pathname !== "/") login.searchParams.set("siguiente", pathname + search);
