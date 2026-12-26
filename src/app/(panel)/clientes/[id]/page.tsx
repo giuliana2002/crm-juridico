@@ -9,6 +9,8 @@ import { Pantalla } from "@/components/pantalla";
 import { Button } from "@/components/ui/button";
 import { HORARIOS, type Horario } from "@/features/accesos/validacion";
 import { obtenerCliente } from "@/features/clientes/datos";
+import { AvisoConflicto } from "@/features/clientes/aviso-conflicto";
+import { buscarConflictos } from "@/features/clientes/conflictos";
 import { resumenLlamada } from "@/features/clientes/llamada";
 import { ResumenLlamada } from "@/features/clientes/resumen-llamada";
 import { buscarDocumentos } from "@/features/documentos/datos";
@@ -40,7 +42,10 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
     buscarDocumentos(supabase, { clienteId: cliente.id }),
     cuentaDeCliente(cliente.id),
   ]);
-  const asuntos = await resumenLlamada(supabase, expedientes);
+  const [asuntos, conflictos] = await Promise.all([
+    resumenLlamada(supabase, expedientes),
+    buscarConflictos(supabase, { clienteId: cliente.id, cliente: cliente.nombre }),
+  ]);
 
   const datos = [
     ["Correo", cliente.email],
@@ -128,6 +133,13 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
           </Link>
         </section>
         <div className="min-w-0 flex-1 px-5 pt-9 pb-36 md:px-16">
+          <div className="mb-6 max-w-3xl empty:hidden">
+            <AvisoConflicto conflictos={conflictos}>
+              {cliente.conflicto_revisado_en
+                ? `Se revisó el ${formatearFecha(cliente.conflicto_revisado_en)}.`
+                : "Solo se comparan los nombres. Cuando lo compruebes, apunta la fecha en «Editar sus datos»."}
+            </AvisoConflicto>
+          </div>
           <section
             aria-labelledby="llamada"
             className="aviso max-w-3xl rounded-[1.625rem] p-6 md:p-8"

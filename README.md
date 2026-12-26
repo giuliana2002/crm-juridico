@@ -13,6 +13,7 @@ Todos los datos son ficticios: personas, empresas, juzgados y documentos.
 - **Clientes:** crear, editar y buscar por nombre, teléfono, NIF o correo. La ficha reúne sus asuntos y sus documentos, y arriba lleva un **resumen para la llamada**: cómo va cada asunto, qué vence y qué papel falta.
 - **Expedientes:** cada uno es una carpeta ligada a un cliente, con su fase, los datos del juzgado, lo que toca hacer y todo lo que ha pasado.
 - **Documentos:** se suben arrastrándolos a un cliente o a un expediente, hasta 50 MB cada uno. Se buscan por archivo, cliente o asunto, y los PDF y las imágenes se ven sin descargarlos.
+- **Conflicto de intereses:** al dar de alta un cliente o un expediente, avisa si la parte contraria ya es cliente o si quien llega es el contrario en otro asunto. Solo compara nombres; decide el abogado.
 - **Lectura de documentos con IA, simulada:** resume un documento, dice quién aparece y qué fechas trae, con la frase de donde salen, y propone qué apuntar. Nada se guarda hasta que el abogado lo confirma. [Qué hay de simulado](#lectura-de-documentos-simulada).
 - **Plazos y tareas:** ordenados por urgencia, con los vencidos primero. Inicio enseña lo más urgente y los próximos diez días.
 - **Quién puede entrar:** la administración acepta o rechaza solicitudes, invita con códigos de un solo uso y quita accesos. Quien necesita un abogado deja su nombre, su teléfono y cuándo llamarle. Cada cliente ve solo por dónde van sus asuntos.

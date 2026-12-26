@@ -6,6 +6,7 @@ import { useActionState } from "react";
 import { AreaTexto, Campo, Formulario, Seleccion } from "@/components/formulario";
 import { Button } from "@/components/ui/button";
 import { guardar } from "./acciones";
+import { ResultadoConflicto, useConflictos } from "./aviso-conflicto";
 import type { ErroresCliente, FichaCliente } from "./datos";
 
 const estados = { activo: "Activo", potencial: "Potencial", inactivo: "Inactivo" };
@@ -13,6 +14,7 @@ const estados = { activo: "Activo", potencial: "Potencial", inactivo: "Inactivo"
 export function FormularioCliente({ id, cliente }: { id: string; cliente?: FichaCliente }) {
   const [estado, accion, guardando] = useActionState(guardar.bind(null, !cliente), null);
   const errores: ErroresCliente = estado?.errores ?? {};
+  const [conflictos, mirar] = useConflictos();
 
   function campo(nombre: Exclude<keyof ErroresCliente, "general">) {
     return { id: nombre, defaultValue: cliente?.[nombre] ?? "", error: errores[nombre] };
@@ -38,9 +40,21 @@ export function FormularioCliente({ id, cliente }: { id: string; cliente?: Ficha
             </label>
           ))}
         </div>
-        <Campo {...campo("nombre")} etiqueta="Nombre completo" required maxLength={200} />
+        <Campo
+          {...campo("nombre")}
+          etiqueta="Nombre completo"
+          required
+          maxLength={200}
+          onChange={(evento) => mirar({ clienteId: id, cliente: evento.target.value })}
+        />
+        <ResultadoConflicto resultado={conflictos} />
         <div className="grid gap-5 sm:grid-cols-2">
-          <Campo {...campo("nif")} etiqueta="NIF, NIE o CIF" autoCapitalize="characters" maxLength={20} />
+          <Campo
+            {...campo("nif")}
+            etiqueta="NIF, NIE o CIF"
+            autoCapitalize="characters"
+            maxLength={20}
+          />
           <Campo {...campo("telefono")} etiqueta="Teléfono" type="tel" maxLength={40} />
           <Campo {...campo("email")} etiqueta="Correo electrónico" type="email" maxLength={254} />
           <Campo {...campo("direccion")} etiqueta="Dirección" maxLength={300} />
@@ -57,7 +71,11 @@ export function FormularioCliente({ id, cliente }: { id: string; cliente?: Ficha
             defaultValue={cliente?.estado ?? "activo"}
           />
           <Campo {...campo("origen")} etiqueta="Llegó por" maxLength={200} />
-          <Campo {...campo("consentimiento_en")} etiqueta="Firmó la protección de datos el" type="date" />
+          <Campo
+            {...campo("consentimiento_en")}
+            etiqueta="Firmó la protección de datos el"
+            type="date"
+          />
           <Campo
             {...campo("conflicto_revisado_en")}
             etiqueta="Conflicto de intereses revisado el"
