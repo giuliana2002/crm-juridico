@@ -1,25 +1,12 @@
 "use client";
 
-import {
-  CalendarClock,
-  FileText,
-  FolderClosed,
-  House,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import type { Route } from "next";
+import { House } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { SECCIONES, type Seccion } from "./secciones";
 
-const secciones: { href: Route; nombre: string; icono: LucideIcon }[] = [
-  { href: "/", nombre: "Inicio", icono: House },
-  { href: "/clientes", nombre: "Clientes", icono: Users },
-  { href: "/expedientes", nombre: "Expedientes", icono: FolderClosed },
-  { href: "/documentos", nombre: "Documentos", icono: FileText },
-  { href: "/plazos", nombre: "Plazos", icono: CalendarClock },
-];
+const MENU: Seccion[] = [{ href: "/", nombre: "Inicio", icono: House }, ...SECCIONES];
 
 function estaActiva(ruta: string, href: string) {
   return href === "/" ? ruta === "/" : ruta === href || ruta.startsWith(`${href}/`);
@@ -35,7 +22,7 @@ export function Navegacion() {
       className="cristal fixed bottom-4 left-1/2 z-10 w-max max-w-[calc(100vw-1rem)] -translate-x-1/2 rounded-[1.625rem] p-1.5"
     >
       <ul className="deslizante relative flex gap-0.5 [--radio:1.125rem]">
-        {secciones.map(({ href, nombre, icono: Icono }) => {
+        {MENU.map(({ href, nombre, icono: Icono }) => {
           const activa = estaActiva(ruta, href);
           return (
             <li key={href}>

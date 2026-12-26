@@ -33,10 +33,13 @@ export function CampoBusqueda({
   etiqueta,
   alAbrir,
   autoFocus,
+  enCaja = false,
 }: {
   etiqueta: string;
   alAbrir?: () => void;
   autoFocus?: boolean;
+  /** Campo recuadrado, con los resultados por encima de lo que haya debajo. */
+  enCaja?: boolean;
 }) {
   const router = useRouter();
   const id = useId();
@@ -99,11 +102,18 @@ export function CampoBusqueda({
   }
 
   return (
-    <div>
-      <label htmlFor={`${id}-campo`} className="text-muted-foreground">
+    <div className={cn(enCaja && "group relative text-foreground")}>
+      <label htmlFor={`${id}-campo`} className={enCaja ? "sr-only" : "text-muted-foreground"}>
         {etiqueta}
       </label>
-      <div className="mt-1 flex items-center gap-3.5 border-b-[2.5px] border-foreground focus-within:border-realce focus-within:shadow-[0_3px_0_0_var(--realce)]">
+      <div
+        className={cn(
+          "flex items-center gap-3.5",
+          enCaja
+            ? "hoja rounded-2xl px-5 outline-offset-3 outline-sidebar-ring focus-within:outline-3"
+            : "mt-1 border-b-[2.5px] border-foreground focus-within:border-realce focus-within:shadow-[0_3px_0_0_var(--realce)]",
+        )}
+      >
         <Search aria-hidden className="size-6 shrink-0" />
         <input
           id={`${id}-campo`}
@@ -123,51 +133,61 @@ export function CampoBusqueda({
           }}
           onKeyDown={alPulsar}
           placeholder="Cliente, asunto o archivo"
-          className="h-15 min-w-0 flex-1 bg-transparent [&::-webkit-search-cancel-button]:hidden font-titulo text-xl outline-none placeholder:text-muted-foreground md:text-2xl"
+          className={cn(
+            "min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden",
+            enCaja ? "h-14 text-lg" : "h-15 font-titulo text-xl md:text-2xl",
+          )}
         />
       </div>
-      <p role="status" className={cn("mt-4", !fallo && !vacia && "sr-only")}>
-        {fallo
-          ? "No se ha podido buscar. Vuelve a escribirlo."
-          : vacia
-            ? `Nada coincide con «${respuesta?.q}».`
-            : lista.length > 0
-              ? `${lista.length} ${lista.length === 1 ? "resultado" : "resultados"}`
-              : ""}
-      </p>
-      <div id={`${id}-lista`} role="listbox" aria-label="Resultados" className="mt-2">
-        {lista.map((opcion, indice) => (
-          <div key={opcion.href} role="presentation">
-            {opcion.grupo && opcion.grupo !== lista[indice - 1]?.grupo && (
-              <p aria-hidden className="mt-3 mb-1 text-sm text-muted-foreground">
-                {opcion.grupo}
-              </p>
-            )}
-            <Link
-              id={`${id}-${indice}`}
-              ref={(enlace) => {
-                if (indice === activa) enlace?.scrollIntoView({ block: "nearest" });
-              }}
-              href={opcion.href as Route}
-              role="option"
-              aria-selected={indice === activa}
-              tabIndex={-1}
-              onClick={() => alAbrir?.()}
-              onMouseEnter={() => setActiva(indice)}
-              className={cn(
-                "block rounded-xl px-4 py-2.5",
-                indice === activa && "bg-marcado",
+      <div
+        className={cn(
+          enCaja &&
+            (lista.length > 0 || fallo) &&
+            "hoja invisible absolute inset-x-0 top-full z-20 mt-2 max-h-96 overflow-y-auto rounded-2xl px-3 pb-3 group-focus-within:visible",
+        )}
+      >
+        <p role="status" className={cn("mt-4", !fallo && !vacia && "sr-only")}>
+          {fallo
+            ? "No se ha podido buscar. Vuelve a escribirlo."
+            : vacia
+              ? `Nada coincide con «${respuesta?.q}».`
+              : lista.length > 0
+                ? `${lista.length} ${lista.length === 1 ? "resultado" : "resultados"}`
+                : ""}
+        </p>
+        <div id={`${id}-lista`} role="listbox" aria-label="Resultados" className="mt-2">
+          {lista.map((opcion, indice) => (
+            <div key={opcion.href} role="presentation">
+              {opcion.grupo && opcion.grupo !== lista[indice - 1]?.grupo && (
+                <p aria-hidden className="mt-3 mb-1 text-sm text-muted-foreground">
+                  {opcion.grupo}
+                </p>
               )}
-            >
-              <span className="block text-lg leading-snug font-medium wrap-anywhere">
-                {opcion.titulo}
-              </span>
-              {opcion.detalle && (
-                <span className="block text-muted-foreground wrap-anywhere">{opcion.detalle}</span>
-              )}
-            </Link>
-          </div>
-        ))}
+              <Link
+                id={`${id}-${indice}`}
+                ref={(enlace) => {
+                  if (indice === activa) enlace?.scrollIntoView({ block: "nearest" });
+                }}
+                href={opcion.href as Route}
+                role="option"
+                aria-selected={indice === activa}
+                tabIndex={-1}
+                onClick={() => alAbrir?.()}
+                onMouseEnter={() => setActiva(indice)}
+                className={cn("block rounded-xl px-4 py-2.5", indice === activa && "bg-marcado")}
+              >
+                <span className="block text-lg leading-snug font-medium wrap-anywhere">
+                  {opcion.titulo}
+                </span>
+                {opcion.detalle && (
+                  <span className="block text-muted-foreground wrap-anywhere">
+                    {opcion.detalle}
+                  </span>
+                )}
+              </Link>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
