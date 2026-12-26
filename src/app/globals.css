@@ -184,11 +184,202 @@
     0 26px 50px -20px rgb(2 8 22 / 0.7);
 }
 
+/* Los botones ceden un poco al pulsarlos. */
+.oro,
+.tinta {
+  transition:
+    scale 0.16s ease-out,
+    filter 0.16s ease-out;
+
+  &:active {
+    scale: 0.97;
+  }
+}
+
+/* La marca de la pestaña o sección activa se desliza hasta la nueva. */
+.deslizante-activa {
+  background: #ffffff;
+  border-radius: var(--radio, 1rem 1rem 0 0);
+}
+
+@supports (anchor-scope: --activa) {
+  .deslizante {
+    anchor-scope: --activa;
+
+    &::before {
+      content: "";
+      position: absolute;
+      position-anchor: --activa;
+      inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+      background: #ffffff;
+      border-radius: var(--radio, 1rem 1rem 0 0);
+      transition: inset 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+
+  .deslizante-activa {
+    anchor-name: --activa;
+    background: none;
+  }
+}
+
+/* Desplegables que se abren como una carpeta. */
+.despliega {
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    overflow-clip-margin: 1.5rem;
+    transition:
+      block-size 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.25s ease-out,
+      content-visibility 0.32s allow-discrete;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* Ventanas y menús que salen encima. */
+.aparece {
+  opacity: 0;
+  translate: 0 -0.5rem;
+  scale: 0.98;
+  transition:
+    opacity 0.18s ease-out,
+    translate 0.18s ease-out,
+    scale 0.18s ease-out,
+    overlay 0.18s allow-discrete,
+    display 0.18s allow-discrete;
+
+  &:is([open], :popover-open) {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.5rem;
+      scale: 0.98;
+    }
+  }
+}
+
+/* Cambios de pantalla. Los nombres los pone cada <ViewTransition>. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(cabecera) {
+  animation-duration: 0.3s;
+  z-index: 5;
+}
+
+::view-transition-group(menu) {
+  animation: none;
+  z-index: 10;
+}
+
+::view-transition-old(menu) {
+  display: none;
+}
+
+::view-transition-new(menu) {
+  animation: none;
+}
+
+::view-transition-old(.adelante),
+::view-transition-old(.atras),
+::view-transition-old(.seccion),
+::view-transition-old(.pestana) {
+  animation: aparecer 0.13s ease-in both reverse;
+}
+
+::view-transition-new(.adelante),
+::view-transition-new(.atras),
+::view-transition-new(.seccion),
+::view-transition-new(.pestana) {
+  --desde: 0 1.625rem;
+  animation:
+    aparecer 0.22s ease-out 0.08s both,
+    llegar 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+::view-transition-new(.pestana) {
+  --desde: 0 0.75rem;
+}
+
+::view-transition-new(.atras) {
+  --desde: 0 -1.625rem;
+}
+
+/* La carpeta o la hoja que se abre crece desde donde estaba. */
+::view-transition-group(.carpeta-abierta),
+::view-transition-group(.hoja-abierta) {
+  animation-duration: 0.46s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-image-pair(.carpeta-abierta),
+::view-transition-image-pair(.hoja-abierta) {
+  overflow: clip;
+  border-radius: 1.25rem;
+}
+
+/* La nueva aparece encima de la anterior, que no se apaga: así no se transparenta el fondo. */
+::view-transition-old(.carpeta-abierta),
+::view-transition-old(.hoja-abierta) {
+  animation: none;
+}
+
+::view-transition-new(.carpeta-abierta),
+::view-transition-new(.hoja-abierta) {
+  animation: aparecer 0.22s ease-out both;
+  mix-blend-mode: normal;
+}
+
+/* Lo que se termina sale hacia la derecha y el resto ocupa su sitio. */
+::view-transition-old(.tarea-hecha) {
+  animation: salir 0.3s ease-in both;
+}
+
+::view-transition-group(.recolocar) {
+  animation-duration: 0.35s;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes llegar {
+  from {
+    translate: var(--desde);
+  }
+}
+
+@keyframes salir {
+  to {
+    opacity: 0;
+    translate: 3rem 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
-  ::after {
+  ::after,
+  ::details-content,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
 }

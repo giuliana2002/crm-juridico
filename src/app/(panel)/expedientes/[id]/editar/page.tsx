@@ -15,7 +15,11 @@ export default async function EditarExpedientePage({
   if (!expediente) notFound();
 
   return (
-    <Pagina titulo={`Editar ${expediente.referencia}`}>
+    <Pagina
+      titulo={`Editar ${expediente.referencia}`}
+      formulario
+      padre={{ href: `/expedientes/${expediente.id}`, nombre: expediente.titulo }}
+    >
       <FormularioExpediente id={expediente.id} hoy={hoy()} clientes={{}} expediente={expediente} />
     </Pagina>
   );

@@ -7,7 +7,13 @@ import { CampoBusqueda } from "./campo";
 
 const ABRIR = "abrir-buscador";
 
-export function BotonBuscar({ claro = false }: { claro?: boolean }) {
+export function BotonBuscar({
+  claro = false,
+  corto = false,
+}: {
+  claro?: boolean;
+  corto?: boolean;
+}) {
   return (
     <button
       type="button"
@@ -21,8 +27,10 @@ export function BotonBuscar({ claro = false }: { claro?: boolean }) {
       )}
     >
       <Search aria-hidden className="size-5" />
-      <span className="max-[26rem]:sr-only">Buscar</span>
-      <kbd className="hidden font-sans text-sm opacity-80 md:pointer-fine:inline">Ctrl K</kbd>
+      <span className={corto ? "sr-only" : "max-[26rem]:sr-only"}>Buscar</span>
+      {!corto && (
+        <kbd className="hidden font-sans text-sm opacity-80 md:pointer-fine:inline">Ctrl K</kbd>
+      )}
     </button>
   );
 }
@@ -61,7 +69,7 @@ export function VentanaBusqueda() {
       onClick={(evento) => {
         if (evento.target === evento.currentTarget) cerrar();
       }}
-      className="hoja mx-auto mt-[8vh] max-h-[84vh] w-[min(42rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[1.625rem] text-foreground backdrop:bg-[#020816]/60 backdrop:backdrop-blur-sm"
+      className="aparece hoja mx-auto mt-[8vh] max-h-[84vh] w-[min(42rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[1.625rem] text-foreground backdrop:bg-[#020816]/60 backdrop:backdrop-blur-sm"
     >
       <div className="relative p-5 md:p-7">
         <button

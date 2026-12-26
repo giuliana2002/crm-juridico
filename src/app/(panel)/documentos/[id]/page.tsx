@@ -2,7 +2,7 @@ import { Download, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cache } from "react";
+import { cache, ViewTransition } from "react";
 import { Pagina } from "@/components/pagina";
 import { Button } from "@/components/ui/button";
 import { formatearTamano, nombreTipo, vistaPrevia } from "@/features/documentos/archivo";
@@ -23,7 +23,17 @@ export default async function DocumentoPage({ params }: PageProps<"/documentos/[
   const vista = vistaPrevia(documento.nombre);
 
   return (
-    <Pagina titulo={documento.nombre}>
+    <Pagina
+      titulo={documento.nombre}
+      padre={
+        documento.expediente_id && documento.expediente
+          ? {
+              href: `/expedientes/${documento.expediente_id}?parte=documentos`,
+              nombre: documento.expediente,
+            }
+          : { href: `/clientes/${documento.cliente_id}`, nombre: documento.cliente ?? "Clientes" }
+      }
+    >
       <p className="-mt-3 text-lg">
         De{" "}
         <Link href={`/clientes/${documento.cliente_id}`} className="underline underline-offset-4">
@@ -64,11 +74,13 @@ export default async function DocumentoPage({ params }: PageProps<"/documentos/[
       </div>
       {vista === "pdf" && (
         // Los móviles no enseñan un PDF dentro de otra página; allí se abre aparte.
-        <iframe
-          src={archivo}
-          title={`Vista de ${documento.nombre}`}
-          className="hoja mt-7 h-[80vh] w-full rounded-2xl pointer-coarse:hidden"
-        />
+        <ViewTransition name={`documento-${documento.id}`} share="hoja-abierta" default="none">
+          <iframe
+            src={archivo}
+            title={`Vista de ${documento.nombre}`}
+            className="hoja mt-7 h-[80vh] w-full rounded-2xl pointer-coarse:hidden"
+          />
+        </ViewTransition>
       )}
       {vista === "imagen" && (
         // El enlace caduca y es privado: no puede pasar por el optimizador de imágenes.

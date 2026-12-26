@@ -105,6 +105,7 @@ export function FormularioExpediente({
         </Button>
         <Link
           href={cancelar as Route}
+          transitionTypes={["atras"]}
           className="flex min-h-11 items-center px-3 text-lg underline underline-offset-4"
         >
           Cancelar

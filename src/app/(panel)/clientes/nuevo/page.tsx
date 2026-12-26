@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Nuevo cliente" };
 export default async function NuevoClientePage() {
   await connection();
   return (
-    <Pagina titulo="Nuevo cliente">
+    <Pagina titulo="Nuevo cliente" formulario padre={{ href: "/clientes", nombre: "Clientes" }}>
       <FormularioCliente id={crypto.randomUUID()} />
     </Pagina>
   );
