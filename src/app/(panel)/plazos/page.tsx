@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Pagina } from "@/components/pagina";
 import { listarOpciones } from "@/features/expedientes/datos";
 import { listarPlazos } from "@/features/plazos/datos";
+import { DiezDias } from "@/features/plazos/diez-dias";
 import { FormularioPlazo } from "@/features/plazos/formulario-plazo";
 import { Anadir, PlazosHechos, PlazosPendientes } from "@/features/plazos/lista";
+import { hoy, sumarDias } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Plazos" };
@@ -16,6 +18,7 @@ export default async function PlazosPage() {
     listarPlazos(supabase, { hechos: true, limite: 10 }),
     listarOpciones(supabase),
   ]);
+  const dia = hoy();
 
   return (
     <Pagina titulo="Plazos">
@@ -37,6 +40,12 @@ export default async function PlazosPage() {
             </Link>
           </p>
         )}
+        <div className="mt-9 max-w-xl">
+          <DiezDias
+            dias={Array.from({ length: 10 }, (_, indice) => sumarDias(dia, indice))}
+            plazos={plazos}
+          />
+        </div>
         {plazos.length === 0 && (
           <p className="mt-9 text-lg text-muted-foreground">No hay plazos pendientes.</p>
         )}
