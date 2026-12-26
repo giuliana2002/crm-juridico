@@ -91,7 +91,7 @@ Cada parte se hizo en su rama y llegó a `main` con una pull request.
 
 **Qué construir**
 
-- Hacer solo la web y dejar el escritorio, para centrarse en lo importante y llegar al 30 de diciembre.
+- Hacer solo la web y dejar el escritorio, para centrarme en lo importante y llegar al 30 de diciembre.
 - Que el bufete controle quién entra, con códigos de invitación o solicitudes que tiene que aceptar.
 - Que el cliente pida ayuda solo con su nombre, su teléfono, una explicación breve y cuándo llamarle.
 - Dar perfil y personalización al bufete, al abogado y al cliente.
