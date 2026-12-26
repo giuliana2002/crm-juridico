@@ -531,6 +531,12 @@ async function guardarUsuario(email: string): Promise<string> {
   if (errorLista) throw errorLista;
 
   const existente = lista.users.find((usuario) => usuario.email === email);
+  // Mientras está marcada como compartida, la base de datos no deja tocar su contraseña.
+  if (existente) {
+    const { error: errorMarca } = await supabase
+      .from("perfiles").update({ compartida: false }).eq("id", existente.id);
+    if (errorMarca) throw errorMarca;
+  }
   const { data, error } = existente
     ? await supabase.auth.admin.updateUserById(existente.id, { password: contrasena })
     : await supabase.auth.admin.createUser({ email, password: contrasena, email_confirm: true });
@@ -551,7 +557,7 @@ for (const { email, ...perfil } of usuarios) {
   const { error } = await supabase.from("perfiles").upsert({
     id, activo: true, cliente_id: null, foto_en: null, presencia: "en_linea", vuelta_en: null,
     suplente_id: null, fondo: null, orden: "movimiento", aviso_dias: 7, trato: null, letra: "normal",
-    avisar_por: null, ...perfil,
+    avisar_por: null, compartida: true, ...perfil,
   });
   if (error) throw error;
 }

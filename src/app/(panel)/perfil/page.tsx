@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Pagina } from "@/components/pagina";
 import { obtenerPerfil } from "@/features/acceso/perfil";
+import { leerSegundoPaso } from "@/features/perfiles/datos";
+import { SegundoPaso } from "@/features/perfiles/segundo-paso";
 import { Ajustes } from "@/features/personalizar/ajustes";
 import { CambiarFoto } from "@/features/perfiles/cambiar-foto";
 import { leerMiPerfil } from "@/features/perfiles/datos";
@@ -23,6 +25,9 @@ export default async function PerfilPage() {
       <FormularioPerfil perfil={actual} companeros={companeros}>
         <CambiarFoto id={id} nombre={perfil.nombre} fotoEn={perfil.foto_en} />
       </FormularioPerfil>
+      {papel === "administracion" && (
+        <SegundoPaso puesto={await leerSegundoPaso()} compartida={perfil.compartida} />
+      )}
     </Pagina>
   );
 }

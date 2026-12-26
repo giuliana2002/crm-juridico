@@ -6,7 +6,7 @@ import { Formulario } from "@/components/formulario";
 import { Button } from "@/components/ui/button";
 import { HORARIOS } from "@/features/accesos/validacion";
 import { CAMPO_CRISTAL, CampoCristal, ERROR_CRISTAL } from "./campo-cristal";
-import { pedirAcceso } from "./registro";
+import { pedirAcceso } from "./solicitud";
 
 const ENLACE =
   "rounded-sm underline underline-offset-4 outline-offset-3 outline-sidebar-ring focus-visible:outline-3";

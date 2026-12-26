@@ -7,7 +7,7 @@ export async function leerMiPerfil(id: string) {
     supabase
       .from("perfiles")
       .select(
-        "id, nombre, foto_en, telefono, colegiacion, especialidad, presentacion, presencia, vuelta_en, suplente_id",
+        "id, nombre, foto_en, telefono, colegiacion, especialidad, presentacion, presencia, vuelta_en, suplente_id, compartida",
       )
       .eq("id", id)
       .single(),
@@ -24,6 +24,13 @@ export async function leerMiPerfil(id: string) {
   return { perfil: perfil.data!, companeros: companeros.data! };
 }
 export type MiPerfil = Awaited<ReturnType<typeof leerMiPerfil>>["perfil"];
+
+/** Si la cuenta pide un código del móvil después de la contraseña. */
+export async function leerSegundoPaso(): Promise<boolean> {
+  const { data, error } = await (await crearClienteServidor()).auth.mfa.listFactors();
+  if (error) throw new Error("No se ha podido leer el segundo paso.", { cause: error });
+  return data.totp.length > 0;
+}
 
 export async function leerMiFicha() {
   const { data, error } = await (await crearClienteServidor()).rpc("mi_ficha").single();
