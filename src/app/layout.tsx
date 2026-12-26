@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const texto = Inter({ subsets: ["latin"], variable: "--font-texto" });
+const texto = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-texto" });
 
 export const metadata: Metadata = {
   title: { default: "CRM jurídico", template: "%s | CRM jurídico" },
