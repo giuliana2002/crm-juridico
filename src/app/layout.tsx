@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const texto = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
-const titulos = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
+const texto = Inter({ subsets: ["latin"], variable: "--font-texto" });
 
 export const metadata: Metadata = {
   title: { default: "CRM jurídico", template: "%s | CRM jurídico" },
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${texto.variable} ${titulos.variable}`}>
+    <html lang="es" className={texto.variable}>
       <body>{children}</body>
     </html>
   );

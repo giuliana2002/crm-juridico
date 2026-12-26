@@ -48,7 +48,7 @@ export function Buscador({
           onChange={(evento) => buscar(evento.target.value)}
           placeholder={ejemplo}
           autoComplete="off"
-          className="h-15 min-w-0 flex-1 bg-transparent font-titulo text-xl outline-none placeholder:text-muted-foreground md:text-2xl"
+          className="h-15 min-w-0 flex-1 bg-transparent font-titulo text-lg sm:text-xl outline-none placeholder:text-muted-foreground md:text-2xl"
         />
       </div>
     </Form>
