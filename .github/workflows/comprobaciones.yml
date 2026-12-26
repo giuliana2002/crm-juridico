@@ -15,7 +15,7 @@ concurrency:
 jobs:
   comprobar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -26,5 +26,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - name: Base de datos de pruebas
+        run: npm run bd:iniciar > /dev/null
+      - run: npm run test:permisos
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

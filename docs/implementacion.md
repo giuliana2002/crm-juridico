@@ -73,17 +73,17 @@ tests/e2e/                  recorridos en el navegador
 - [x] Prueba: `formatearFecha("2026-12-30")` devuelve `"30/12/2026"`. Comprobar que falla, implementarla y comprobar que pasa.
 - [x] Definir colores, tipografía y menú lateral: Inicio, Clientes, Expedientes, Documentos y Plazos. En el móvil, el menú se abre con un botón.
 - [x] Añadir en GitHub Actions las comprobaciones de cada pull request.
-- [ ] Conectar Vercel con el repositorio y comprobar que la dirección de prueba abre.
+- [x] Conectar Vercel con el repositorio y comprobar que la dirección de prueba abre.
 
 ## Tarea 2. `feat/acceso`
 
-**Produce:** `crearClienteServidor()` y `crearClienteNavegador()` en `src/lib/supabase/`; `obtenerPerfil(): Promise<Perfil>` con `{ id, despachoId, nombre }`; función SQL `mi_despacho(): uuid`.
+**Produce:** `crearClienteServidor()` en `src/lib/supabase/servidor.ts`; `obtenerPerfil(): Promise<Perfil>` con `{ id, nombre, despachoId, despacho }`; función SQL `privado.mi_despacho(): uuid`.
 
-- [ ] Migración con `despachos`, `perfiles`, `mi_despacho()` y sus permisos. Desactivar el registro de usuarios en Supabase.
-- [ ] Script de datos con dos despachos y un usuario en cada uno; la contraseña se lee de `.env.local`.
-- [ ] Prueba de permisos: el usuario del despacho A no lee ni modifica filas del despacho B.
-- [ ] Prueba en navegador: sin sesión, `/clientes` lleva a `/login`; con datos incorrectos aparece «Correo o contraseña incorrectos»; con datos correctos se entra; al salir, la página vuelve a estar protegida.
-- [ ] Implementar `proxy.ts` con `getClaims()`, la pantalla de acceso y el cierre de sesión.
+- [x] Migración con `despachos`, `perfiles`, `mi_despacho()` y sus permisos. Desactivar el registro de usuarios en Supabase.
+- [x] Script de datos con dos despachos y un usuario en cada uno; la contraseña se lee de `.env.local`.
+- [x] Prueba de permisos: el usuario del despacho A no lee ni modifica filas del despacho B.
+- [x] Prueba en navegador: sin sesión, `/clientes` lleva a `/login`; con datos incorrectos aparece «Correo o contraseña incorrectos»; con datos correctos se entra; al salir, la página vuelve a estar protegida.
+- [x] Implementar `proxy.ts` con `getClaims()`, la pantalla de acceso y el cierre de sesión.
 
 ## Tarea 3. `feat/clientes`
 

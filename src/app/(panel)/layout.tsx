@@ -1,7 +1,10 @@
 import { MenuLateral } from "@/components/menu-lateral";
 import { MenuMovil } from "@/components/menu-movil";
+import { obtenerPerfil } from "@/features/acceso/perfil";
 
-export default function PanelLayout({ children }: { children: React.ReactNode }) {
+export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  const perfil = await obtenerPerfil();
+
   return (
     <div className="flex min-h-dvh flex-col bg-sidebar text-sidebar-foreground md:flex-row">
       <a
@@ -10,8 +13,8 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
       >
         Saltar al contenido
       </a>
-      <MenuMovil />
-      <MenuLateral />
+      <MenuMovil perfil={perfil} />
+      <MenuLateral perfil={perfil} />
       <main
         id="contenido"
         tabIndex={-1}
