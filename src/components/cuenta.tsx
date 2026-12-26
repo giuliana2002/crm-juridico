@@ -2,20 +2,42 @@ import { LogOut } from "lucide-react";
 import { salir } from "@/features/acceso/acciones";
 import type { Perfil } from "@/features/acceso/perfil";
 
+function iniciales(nombre: string) {
+  const palabras = nombre.trim().split(/\s+/);
+  return palabras
+    .slice(0, 2)
+    .map((palabra) => palabra[0].toUpperCase())
+    .join("");
+}
+
 export function Cuenta({ perfil }: { perfil: Pick<Perfil, "nombre" | "despacho"> }) {
   return (
-    <div className="mt-auto pr-3 pb-5">
-      <p className="truncate px-4 font-semibold text-white">{perfil.nombre}</p>
-      <p className="truncate px-4 text-sm">{perfil.despacho}</p>
-      <form action={salir} className="mt-2">
-        <button
-          type="submit"
-          className="flex min-h-11 w-full items-center gap-3 rounded-lg px-4 outline-none hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-sidebar-ring"
-        >
-          <LogOut aria-hidden className="size-5" />
-          Cerrar sesión
-        </button>
-      </form>
-    </div>
+    <>
+      <button
+        type="button"
+        popoverTarget="cuenta"
+        aria-label={`Cuenta de ${perfil.nombre}`}
+        className="size-11 rounded-full bg-foreground text-sm font-semibold text-white outline-offset-3 focus-visible:outline-3"
+      >
+        {iniciales(perfil.nombre)}
+      </button>
+      <div
+        id="cuenta"
+        popover="auto"
+        className="hoja fixed inset-auto top-20 right-5 w-72 max-w-[calc(100vw-2.5rem)] rounded-2xl p-5 text-foreground"
+      >
+        <p className="font-semibold wrap-anywhere">{perfil.nombre}</p>
+        <p className="text-muted-foreground wrap-anywhere">{perfil.despacho}</p>
+        <form action={salir} className="mt-3 border-t pt-3">
+          <button
+            type="submit"
+            className="-mx-2 flex min-h-11 w-full items-center gap-3 rounded-lg px-2 hover:bg-secondary focus-visible:outline-3"
+          >
+            <LogOut aria-hidden className="size-5" />
+            Cerrar sesión
+          </button>
+        </form>
+      </div>
+    </>
   );
 }

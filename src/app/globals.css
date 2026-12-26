@@ -3,8 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @theme inline {
-  --font-sans: var(--font-atkinson), system-ui, sans-serif;
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-funnel-sans), system-ui, sans-serif;
+  --font-titulo: var(--font-funnel-display), system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -34,7 +34,7 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Colores de despachator.com: azul marino, dorado y grises azulados. */
+/* Azul marino y dorado de despachator.com. */
 :root {
   --background: #f5f7fb;
   --foreground: #0b1f3a;
@@ -71,28 +71,67 @@
   }
 }
 
-/* La sección activa es la pestaña de la hoja: se une a ella con una curva. */
-@utility pestana {
-  position: relative;
-  box-shadow: inset 5px 0 0 var(--dorado);
+/* Superficies de la maqueta: luz arriba, sombra abajo. */
+@utility claro {
+  background:
+    radial-gradient(900px 620px at 0% 0%, #ffffff, transparent 72%),
+    linear-gradient(165deg, #f8faff, #e6edfa 70%, #d9e4f7);
+}
 
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    width: 0.75rem;
-    height: 0.75rem;
-    pointer-events: none;
+@utility noche {
+  background:
+    radial-gradient(1100px 760px at 92% -6%, #234f9f, transparent 70%),
+    radial-gradient(900px 700px at -8% 62%, #17386f, transparent 70%),
+    linear-gradient(180deg, #0a1a38, #050d1e);
+}
+
+@utility hoja {
+  background: linear-gradient(180deg, #ffffff, #f4f7fe);
+  box-shadow:
+    0 1px 2px rgb(16 38 84 / 0.1),
+    0 10px 24px -10px rgb(16 38 84 / 0.28);
+}
+
+@utility aviso {
+  background:
+    radial-gradient(120% 160% at 100% 0%, #fff3cf, transparent 60%),
+    linear-gradient(180deg, #ffffff, #eef3fd);
+  box-shadow:
+    0 1px 2px rgb(16 38 84 / 0.12),
+    0 26px 60px -22px rgb(6 18 48 / 0.55);
+}
+
+@utility oro {
+  background: linear-gradient(180deg, #f3d781, #d9b03c 55%, #c69a22);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(80 56 0 / 0.3),
+    0 12px 26px -8px rgb(190 142 20 / 0.6);
+  color: #1b1400;
+
+  &:hover {
+    filter: brightness(1.05);
   }
-  &::before {
-    bottom: 100%;
-    background: radial-gradient(circle at 0 0, transparent 0.72rem, var(--card) 0.75rem);
-  }
-  &::after {
-    top: 100%;
-    background: radial-gradient(circle at 0 100%, transparent 0.72rem, var(--card) 0.75rem);
-  }
+}
+
+@utility cristal {
+  background: linear-gradient(180deg, rgb(44 78 142 / 0.86), rgb(12 28 62 / 0.92));
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 2px 6px rgb(4 11 24 / 0.3),
+    0 24px 48px -12px rgb(4 11 24 / 0.6);
+}
+
+/* Más oscuro que en la maqueta para leer bien sobre las zonas blancas del metal. */
+@utility cristal-acceso {
+  background: linear-gradient(150deg, rgb(17 34 62 / 0.74), rgb(4 11 24 / 0.84));
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 0.42),
+    inset -1px -1px 0 rgb(255 255 255 / 0.16),
+    0 40px 90px rgb(0 0 0 / 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {

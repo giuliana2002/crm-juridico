@@ -2,24 +2,20 @@ import { expect, test } from "@playwright/test";
 
 const secciones = ["Clientes", "Expedientes", "Documentos", "Plazos", "Inicio"];
 
-test("se llega a cada sección desde el menú", async ({ page, isMobile }) => {
+test("se llega a cada sección desde el menú", async ({ page }) => {
   await page.goto("/");
   const menu = page.getByRole("navigation", { name: "Principal" });
 
   for (const nombre of secciones) {
-    if (isMobile) await page.getByRole("button", { name: "Abrir menú" }).click();
     await menu.getByRole("link", { name: nombre }).click();
     await expect(page.getByRole("heading", { level: 1, name: nombre })).toBeVisible();
 
-    if (isMobile) {
-      await expect(menu).toBeHidden();
-    } else {
-      await expect(menu.locator('[aria-current="page"]')).toHaveText(nombre);
-    }
+    await expect(menu.locator('[aria-current="page"]')).toHaveText(nombre);
   }
 });
 
 test("la página cabe a lo ancho", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/expedientes");
   const sobra = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
