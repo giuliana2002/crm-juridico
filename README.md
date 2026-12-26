@@ -16,7 +16,7 @@ Todos los datos son ficticios: personas, empresas, juzgados y documentos.
 - **Anotar una llamada:** desde la ficha o la carpeta, una sola ventana guarda qué se ha hablado y la siguiente tarea con su fecha.
 - **Conflicto de intereses:** al dar de alta un cliente o un expediente, avisa si la parte contraria ya es cliente o si quien llega es el contrario en otro asunto. Solo compara nombres; decide el abogado.
 - **Lectura de documentos con IA, simulada:** resume un documento, dice quién aparece y qué fechas trae, con la frase de donde salen, y propone qué apuntar. Nada se guarda hasta que el abogado lo confirma. [Qué hay de simulado](#lectura-de-documentos-simulada).
-- **Plazos y tareas:** ordenados por urgencia, con los vencidos primero. Inicio enseña lo más urgente y los próximos diez días.
+- **Plazos y tareas:** ordenados por urgencia, con los vencidos primero. Inicio enseña lo más urgente, y Plazos, además, los próximos diez días.
 - **Quién puede entrar:** la administración acepta o rechaza solicitudes, invita con códigos de un solo uso y quita accesos. Quien necesita un abogado deja su nombre, su teléfono y cuándo llamarle. Cada cliente ve solo por dónde van sus asuntos.
 - **Perfiles:** cada abogado pone su foto, sus datos y si está en línea, no disponible o de vacaciones, con quién atiende mientras. Cada cliente completa su foto, su DNI y sus datos, que solo ve su despacho.
 - **A gusto de cada uno:** el despacho pone su nombre, logotipo, color y saludo; cada abogado, su fondo, el orden de las carpetas y con cuántos días se destaca un plazo; cada cliente, el tamaño de la letra, el fondo, cómo se le llama y cómo prefiere que le avisen.
@@ -44,7 +44,7 @@ tests/           pruebas de permisos y recorridos en el navegador
 - Los archivos están en un almacén privado y se abren con enlaces que caducan a los cinco minutos.
 - La actividad de un expediente no se puede editar ni borrar. Los clientes no se borran: pasan a inactivos.
 - Las claves están en variables de entorno, fuera del repositorio.
-- **Contraseñas:** para cambiarla hay que escribir la actual. Tras ocho fallos, esa persona espera un cuarto de hora; las demás siguen entrando.
+- **Contraseñas:** cambiarla exige la actual, aunque todavía no hay pantalla para hacerlo. Tras ocho fallos, esa persona espera un cuarto de hora; las demás siguen entrando.
 - **Segundo paso:** la administración puede pedir, además, un código del móvil desde «Mi perfil». Sin él, la base de datos no enseña nada. Quien pierda el móvil necesita que se quite su factor en Supabase, en Authentication, Users.
 - **Cuentas de prueba:** están marcadas como compartidas y nadie puede cambiarles la contraseña ni ponerles el segundo paso.
 - **Solicitudes de la web:** cinco por hora y persona. Quien envíe muchas se frena solo a sí mismo.
@@ -142,6 +142,7 @@ Lo demás funciona de verdad: revisar cada propuesta, apuntarla en Plazos y guar
 ## Mejoras pendientes
 
 - Conectar la lectura de documentos a una IA de verdad.
+- Una pantalla para cambiar la contraseña y otra para recuperarla.
 - Avisos por correo. Por ahora, lo que elige el cliente se ve en su ficha y el despacho le avisa a mano.
 - Quitar un documento subido por error. Hoy no se puede.
 - Reanudar subidas grandes si se corta la conexión. Hoy se reintentan desde el principio.
