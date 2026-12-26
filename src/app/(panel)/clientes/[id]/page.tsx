@@ -17,6 +17,7 @@ import { buscarDocumentos } from "@/features/documentos/datos";
 import { Documentos } from "@/features/documentos/hojas";
 import { CarpetaPequena } from "@/features/expedientes/carpetas";
 import { listarExpedientes } from "@/features/expedientes/datos";
+import { ApuntarLlamada } from "@/features/llamadas/ventana";
 import { Volver } from "@/features/navegacion/volver";
 import { cuentaDeCliente } from "@/features/perfiles/datos";
 import { CANALES } from "@/features/personalizar/opciones";
@@ -46,6 +47,12 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
     resumenLlamada(supabase, expedientes),
     buscarConflictos(supabase, { clienteId: cliente.id, cliente: cliente.nombre }),
   ]);
+
+  // La llamada se guarda en un asunto abierto; si no queda ninguno, en cualquiera de los suyos.
+  const abiertos = expedientes.filter(({ estado }) => estado === "abierto");
+  const paraLlamada = Object.fromEntries(
+    (abiertos.length > 0 ? abiertos : expedientes).map(({ id, titulo }) => [id, titulo]),
+  );
 
   const datos = [
     ["Correo", cliente.email],
@@ -116,6 +123,14 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
                 </a>
               </Button>
             )
+          )}
+          {expedientes.length > 0 && (
+            <div className="mt-3">
+              <ApuntarLlamada
+                expedientes={paraLlamada}
+                className="flex h-13 w-full items-center justify-center gap-2.5 rounded-xl border border-white/50 px-5 text-lg outline-offset-3 outline-sidebar-ring hover:bg-white/10 focus-visible:outline-3"
+              />
+            </div>
           )}
           <dl className="mt-7">
             {datos.map(([nombre, valor]) => (

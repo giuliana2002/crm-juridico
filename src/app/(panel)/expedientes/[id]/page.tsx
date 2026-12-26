@@ -24,6 +24,7 @@ import {
   MATERIAS,
   type Fase,
 } from "@/features/expedientes/validacion";
+import { ApuntarLlamada } from "@/features/llamadas/ventana";
 import { Volver } from "@/features/navegacion/volver";
 import { listarPlazos, type Plazo } from "@/features/plazos/datos";
 import { FormularioPlazo } from "@/features/plazos/formulario-plazo";
@@ -131,6 +132,10 @@ export default async function ExpedientePage({
                         {cliente.telefono}
                       </a>
                     )}
+                    <ApuntarLlamada
+                      expedientes={{ [expediente.id]: expediente.titulo }}
+                      className="flex h-13 items-center gap-2.5 rounded-2xl bg-white/20 px-5 text-lg font-medium outline-offset-3 outline-sidebar-ring hover:bg-white/30 focus-visible:outline-3"
+                    />
                     <Link
                       href={`/expedientes/${expediente.id}/editar`}
                       className="flex h-13 items-center gap-2.5 rounded-2xl bg-white px-5 text-lg font-medium text-foreground outline-offset-3 outline-sidebar-ring focus-visible:outline-3"
