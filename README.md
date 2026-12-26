@@ -60,7 +60,7 @@ Lo hice entre el 22 y el 26 de diciembre de 2026.
 
 ### 1. Planificar
 
-Antes de programar preparé con Claude un [plan](docs/plan.md) con el problema, el alcance y las ramas, y otro [de implementación](docs/implementacion.md) con los pasos y las pruebas de cada parte. Son los planes del principio: algunas cosas cambiaron después, como el portal del cliente, que al final sí entró.
+Antes de programar preparé con Claude un plan con el problema, el alcance y las ramas, y otro de implementación con los pasos y las pruebas de cada parte. Algunas cosas cambiaron después, como el portal del cliente, que al final sí entró.
 
 | Pieza | Elección | Por qué |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ La aplicación publicada no envía datos a ninguna IA.
 
 ### 5. Probar
 
-Hay 79 pruebas de reglas, 91 de permisos y 132 recorridos en el navegador, entre ordenador y móvil. GitHub las ejecuta todas en cada pull request.
+Hay 47 pruebas de reglas, 89 de permisos y 80 recorridos en el navegador, entre ordenador y móvil. GitHub las ejecuta todas en cada pull request. Durante el desarrollo hubo más; para la entrega dejé las que cubren el acceso, los permisos, la seguridad y el trabajo diario.
 
 Las de permisos entran como distintos usuarios e intentan leer o cambiar lo que no les toca. Así se comprueba la base de datos, y no solo lo que enseñan las pantallas.
 
@@ -154,7 +154,6 @@ Lo demás funciona de verdad: revisar cada propuesta, apuntarla en Plazos y guar
   - No se comprueba que el contenido de un archivo sea del tipo que dice.
   - Un cliente puede averiguar si un NIF ya está en el despacho.
   - Se puede crear una cuenta sin código y con una contraseña fácil, aunque no ve nada.
-- Dos pruebas del navegador fallan a veces cuando coinciden con otras que usan los mismos datos.
 
 La aplicación no calcula plazos procesales: la fecha la pone el abogado.
 
@@ -177,5 +176,5 @@ npm run dev
 | `npm run lint` | Estilo del código |
 | `npm run typecheck` | Tipos |
 | `npm test` | Reglas |
-| `npm run test:permisos` | Que un despacho no ve los datos de otro, y que funciona con más de mil clientes |
+| `npm run test:permisos` | Que un despacho no ve los datos de otro |
 | `npm run test:e2e` | Recorridos en el navegador, en ordenador y móvil. La primera vez: `npx playwright install chromium` |
