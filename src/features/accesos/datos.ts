@@ -3,7 +3,6 @@ import { cache } from "react";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { leerTodas } from "@/lib/supabase/todas";
 
-/** Solicitudes sin responder. La base de datos solo se las enseña a la administración. */
 export const contarPendientes = cache(async (): Promise<number> => {
   const { count, error } = await (
     await crearClienteServidor()
@@ -53,7 +52,6 @@ export async function leerAccesos() {
     rechazadas: rechazadas.data!,
     invitaciones: invitaciones.data!,
     personas: personas.data!,
-    /** Fichas que todavía no tienen cuenta, para invitar a su cliente. */
     fichas: clientes.data!.filter(({ id }) => !personas.data!.some((p) => p.cliente_id === id)),
   };
 }

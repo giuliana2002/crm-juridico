@@ -28,7 +28,6 @@ function opciones(resultados: Resultados): Opcion[] {
   return lista.length > 0 ? lista : [{ href: "/clientes/nuevo", titulo: "Crear cliente" }];
 }
 
-/** Busca mientras se escribe. Las flechas eligen e Intro abre. */
 export function CampoBusqueda({
   etiqueta,
   alAbrir,
@@ -38,7 +37,6 @@ export function CampoBusqueda({
   etiqueta: string;
   alAbrir?: () => void;
   autoFocus?: boolean;
-  /** Campo recuadrado, con los resultados por encima de lo que haya debajo. */
   enCaja?: boolean;
 }) {
   const router = useRouter();
@@ -47,7 +45,6 @@ export function CampoBusqueda({
   const [respuesta, setRespuesta] = useState<{ q: string; lista: Opcion[] } | null>(null);
   const [fallo, setFallo] = useState(false);
   const [activa, setActiva] = useState(0);
-  // Intro pulsado antes de que lleguen los resultados.
   const pendiente = useRef(false);
   const q = texto.trim();
   const alDia = respuesta?.q === q;

@@ -26,7 +26,6 @@ export function FormularioExpediente({
   const [estado, accion, guardando] = useActionState(guardar.bind(null, !expediente), null);
   const errores: ErroresExpediente = estado?.errores ?? {};
   const [conflictos, mirar] = useConflictos();
-  // Lo elegido y lo escrito hasta ahora; al cambiar uno se vuelven a mirar los dos.
   const partes = useRef({
     clienteId: expediente?.cliente_id ?? clienteId,
     contrario: expediente?.contrario ?? "",

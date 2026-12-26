@@ -12,7 +12,6 @@ export type Resultados = Record<"clientes" | "expedientes" | "documentos", Resul
 export const MINIMO_LETRAS = 2;
 const POR_GRUPO = 5;
 
-/** Busca a la vez en clientes, expedientes y documentos. */
 export async function buscarTodo(supabase: Supabase, texto: string): Promise<Resultados> {
   if (texto.trim().length < MINIMO_LETRAS) {
     return { clientes: [], expedientes: [], documentos: [] };
@@ -55,7 +54,6 @@ async function buscarExpedientes(supabase: Supabase, texto: string): Promise<Res
   for (const termino of terminosBusqueda(texto)) {
     consulta = consulta.ilike("busqueda", `%${termino.replace(/[\\%_]/g, "\\$&")}%`);
   }
-  // «abierto» va antes que «cerrado» y «archivado», en el orden del tipo.
   const { data, error } = await consulta
     .order("estado")
     .order("actualizado_en", { ascending: false })

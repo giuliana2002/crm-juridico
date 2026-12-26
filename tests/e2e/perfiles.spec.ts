@@ -7,7 +7,6 @@ const admin = createClient(
   { auth: { persistSession: false } },
 );
 const DESPACHO = "a0000000-0000-4000-8000-000000000001";
-// Un punto de color, suficiente para comprobar que se reduce y se guarda.
 const PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
   "base64",

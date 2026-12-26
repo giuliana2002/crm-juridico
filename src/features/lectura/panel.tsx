@@ -10,13 +10,11 @@ import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { guardarResumen } from "./acciones";
 import { idPropuesta, leerDocumento, type Propuesta } from "./lectura";
 
-/** Lo que se saca de un documento. No guarda nada: cada cosa la confirma el abogado. */
 export async function PanelLectura({
   documento,
   apuntar,
 }: {
   documento: Documento;
-  /** Propuesta que se está revisando. */
   apuntar?: string;
 }) {
   const supabase = await crearClienteServidor();

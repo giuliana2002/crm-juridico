@@ -6,7 +6,6 @@ export type Orden = Enums["orden_carpetas"];
 export type Letra = Enums["tamano_letra"];
 export type Canal = Enums["canal_aviso"];
 
-/** Sus colores están en `globals.css`, en `data-fondo`. */
 export const FONDOS: Record<Fondo, string> = {
   noche: "Noche",
   bosque: "Bosque",

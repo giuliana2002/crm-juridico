@@ -17,11 +17,9 @@ test("avisa al escribir los nombres y después en la ficha y en la carpeta", asy
   const cliente = crypto.randomUUID();
   const contrario = `Muebles ${marca} SL`;
   const titulo = `Conflicto ${marca}`;
-  // El enlace «Volver» puede llevar el mismo nombre que el del aviso.
   const aviso = page.getByRole("listitem").filter({ hasText: "coincide con la parte contraria" });
   await admin.from("clientes").insert({ id: cliente, despacho_id, nombre: `Persona ${marca}` });
   try {
-    // Un asunto normal: ningún nombre coincide.
     await page.goto(`/expedientes/nuevo?cliente=${cliente}`);
     await page.getByLabel("Asunto", { exact: true }).fill(titulo);
     await page.getByLabel("Materia").selectOption("civil");
@@ -31,17 +29,14 @@ test("avisa al escribir los nombres y después en la ficha y en la carpeta", asy
     await expect(page.getByRole("heading", { level: 1, name: titulo })).toBeVisible();
     await expect(page.getByText("Puede haber conflicto de intereses")).toHaveCount(0);
 
-    // Ahora llama la otra parte y quiere ser cliente.
     await page.goto("/clientes/nuevo");
     await page.getByLabel("Nombre completo").fill(`muebles ${marca}, S.L.`);
     await expect(page.getByText("Puede haber conflicto de intereses")).toBeVisible();
     await expect(aviso.getByRole("link", { name: titulo })).toHaveAttribute("target", "_blank");
-    // Avisa, pero decide el abogado.
     await page.getByRole("button", { name: "Guardar cliente" }).click();
     await expect(page.getByRole("heading", { level: 1, name: /^muebles/ })).toBeVisible();
     await expect(page.getByText(/apunta la fecha en «Editar sus datos»/)).toBeVisible();
 
-    // Y la carpeta del primero avisa de que su contrario ya es cliente.
     await aviso.getByRole("link", { name: titulo }).click();
     await expect(page.getByText(/La parte contraria coincide con un cliente/)).toBeVisible();
     const sobra = await page.evaluate(

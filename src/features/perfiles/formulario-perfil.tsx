@@ -9,7 +9,6 @@ import { FichaAbogado } from "./ficha-abogado";
 import { Opciones } from "./opciones";
 import { PRESENCIAS, type Presencia } from "./presencia";
 
-/** Perfil de quien trabaja en el despacho. La ficha del lado cambia mientras se escribe. */
 export function FormularioPerfil({
   perfil,
   companeros,
@@ -17,7 +16,6 @@ export function FormularioPerfil({
 }: {
   perfil: MiPerfil;
   companeros: { id: string; nombre: string; telefono: string | null }[];
-  /** La foto, que se guarda aparte. */
   children: React.ReactNode;
 }) {
   const [estado, accion, guardando] = useActionState(guardarPerfil, null);

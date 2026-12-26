@@ -22,7 +22,6 @@ describe("mirar un código sin tener cuenta", () => {
       .single();
     try {
       const { data } = await clienteSinSesion().rpc("mirar_codigo", { codigo: codigo! });
-      // Exacto: si algún día la función enseña un dato de más, esta prueba falla.
       expect(data).toEqual([
         {
           papel: "abogado",

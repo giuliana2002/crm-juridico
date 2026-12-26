@@ -9,7 +9,6 @@ test("se llega a cada sección desde Inicio y desde el menú", async ({ page }) 
   const menu = page.getByRole("navigation", { name: "Principal" });
 
   for (const nombre of secciones) {
-    // En Inicio no hay menú: la cuadrícula ocupa su lugar.
     await expect(inicio).toBeVisible();
     await expect(menu).toHaveCount(0);
     await iconos.getByRole("link", { name: nombre }).click();

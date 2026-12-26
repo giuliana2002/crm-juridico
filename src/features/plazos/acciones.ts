@@ -19,7 +19,6 @@ export async function guardar(
 
   revalidatePath("/", "layout");
   if (!nuevo) redirect(`/expedientes/${resultado.expedienteId}?parte=plazos`);
-  // Identificador para el siguiente plazo; al cambiar, el formulario se vacía.
   return { siguiente: crypto.randomUUID() };
 }
 

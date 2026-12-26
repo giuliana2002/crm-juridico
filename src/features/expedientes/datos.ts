@@ -20,7 +20,6 @@ type Resultado<Errores> = { ok: true; id: string } | { ok: false; errores: Error
 
 export const EXPEDIENTES_POR_PAGINA = 50;
 
-/** Como en los clientes, el `id` lo pone el formulario para que enviarlo dos veces no duplique. */
 export async function guardarExpediente(
   supabase: Supabase,
   datos: DatosExpediente,
@@ -54,7 +53,6 @@ export async function registrarActuacion(
   if (!revision.success) return { ok: false, errores: erroresPorCampo(revision.error) };
 
   const { error } = await supabase.from("actuaciones").insert(revision.data);
-  // 23505: el mismo formulario ya se había enviado.
   if (error && error.code !== "23505") {
     console.error("Error al apuntar una actuación", error.code);
     return { ok: false, errores: { general: await explicarFallo(supabase) } };
@@ -85,7 +83,6 @@ export async function listarActuaciones(supabase: Supabase, expedienteId: string
   return data;
 }
 
-/** Sin `estado` devuelve todos. Cada expediente trae su última actuación y su próximo plazo. */
 export async function listarExpedientes(
   supabase: Supabase,
   {
@@ -128,7 +125,6 @@ export async function listarExpedientes(
   return { expedientes, total: count ?? 0 };
 }
 
-/** Expedientes abiertos, para elegir uno en un formulario. */
 export async function listarOpciones(supabase: Supabase) {
   const { data, error } = await leerTodas((desde, hasta) =>
     supabase

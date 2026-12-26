@@ -1,7 +1,3 @@
-/**
- * Reduce una imagen en el navegador. De paso quita los datos ocultos, como el lugar de la foto.
- * La foto se recorta en cuadrado; el logotipo se conserva entero y con su transparencia.
- */
 export async function reducirImagen(archivo: File, tipo: "foto" | "logotipo"): Promise<Blob> {
   const imagen = await createImageBitmap(archivo);
   const lienzo = document.createElement("canvas");

@@ -1,7 +1,6 @@
 import { Pestanas } from "@/components/pestanas";
 import type { Papel } from "@/features/acceso/perfil";
 
-/** Lo que se puede ajustar desde el despacho. Lo común solo lo toca la administración. */
 export function Ajustes({ papel }: { papel: Papel }) {
   return (
     <Pestanas

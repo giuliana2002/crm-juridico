@@ -12,13 +12,11 @@ const ADMINISTRACION: Seccion[] = [
   { href: "/accesos", nombre: "Accesos", icono: UserRoundCheck },
 ];
 
-/** Todas las secciones a la vista, cada una con su icono. */
 export function Lanzador({
   administracion,
   avisos,
 }: {
   administracion: boolean;
-  /** Lo que espera en cada sección, por su dirección. */
   avisos: Record<string, { cuantos: number; que: string }>;
 }) {
   const secciones = [...SECCIONES, ...PROPIAS, ...(administracion ? ADMINISTRACION : [])];

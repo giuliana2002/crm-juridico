@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
 import { COLOR_PRESENCIA, type Presencia } from "./presencia";
 
-/** Botones de los que se elige uno. */
 export function Opciones({
   nombre,
   titulo,
@@ -16,9 +15,7 @@ export function Opciones({
   ayuda?: string;
   opciones: Record<string, string>;
   actual: string | null;
-  /** Con el punto del estado de cada persona. */
   conColor?: boolean;
-  /** Con una muestra de cada fondo. */
   muestras?: boolean;
 }) {
   return (

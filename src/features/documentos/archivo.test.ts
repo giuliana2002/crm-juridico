@@ -19,7 +19,6 @@ describe("archivos", () => {
   it("conserva el nombre original y solo quita lo que da problemas", () => {
     expect(limpiarNombre("Demanda nº 1 #final.pdf")).toBe("Demanda nº 1 #final.pdf");
     expect(limpiarNombre("../../a\\b\n.pdf")).toBe("..-..-a-b.pdf");
-    // Los Mac separan la tilde de la letra.
     expect(limpiarNombre("No\u0301mina.pdf")).toBe("Nómina.pdf");
     expect(limpiarNombre("  ")).toBe("Archivo");
   });

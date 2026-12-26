@@ -4,7 +4,6 @@ import { salir } from "@/features/acceso/acciones";
 import { obtenerPerfilCliente } from "@/features/acceso/perfil";
 import { MarcaDespacho } from "@/features/personalizar/marca-despacho";
 
-/** Lo que ve un cliente, con la imagen de su despacho o el fondo que haya elegido. */
 export default async function MiCarpetaLayout({ children }: LayoutProps<"/mi-carpeta">) {
   const perfil = await obtenerPerfilCliente();
 

@@ -23,7 +23,6 @@ export type Fase = keyof typeof FASES;
 export const ESTADOS = { abierto: "Abierto", cerrado: "Cerrado", archivado: "Archivado" } as const;
 export type Estado = keyof typeof ESTADOS;
 
-/** Lo que se puede apuntar a mano; los cambios de fase los apunta la base de datos. */
 export const ACTUACIONES = {
   llamada: "Llamada",
   correo: "Correo",

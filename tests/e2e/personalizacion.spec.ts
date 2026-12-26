@@ -13,7 +13,6 @@ const PNG = Buffer.from(
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-/** Un despacho con una cuenta, solo para la prueba. */
 async function conCuenta(
   page: Page,
   papel: "administracion" | "cliente",

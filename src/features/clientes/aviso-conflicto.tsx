@@ -9,7 +9,6 @@ import type { Conflictos } from "./conflictos";
 type Datos = Parameters<typeof mirarConflictos>[0];
 type Resultado = Conflictos | "sin mirar" | "fallo";
 
-/** Busca mientras se escribe, cuando se deja de teclear un momento. */
 export function useConflictos() {
   const [resultado, setResultado] = useState<Resultado>("sin mirar");
   const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -25,7 +24,6 @@ export function useConflictos() {
         datos.cliente?.trim() || datos.contrario?.trim()
           ? await mirarConflictos(datos).catch(() => "fallo" as const)
           : "sin mirar";
-      // Una respuesta lenta no pisa a la de lo último que se escribió.
       if (esta === ultima.current) setResultado(nuevo);
     }, 500);
   }, []);
@@ -33,7 +31,6 @@ export function useConflictos() {
   return [resultado, mirar] as const;
 }
 
-/** Resultado de la búsqueda dentro de un formulario. Avisa, pero no impide guardar. */
 export function ResultadoConflicto({ resultado }: { resultado: Resultado }) {
   return (
     <div role="status" className="min-h-7">
@@ -60,7 +57,6 @@ export function AvisoConflicto({
   children,
 }: {
   conflictos: Conflictos;
-  /** Abre los enlaces en otra pestaña, para no perder un formulario a medias. */
   aparte?: boolean;
   children?: React.ReactNode;
 }) {

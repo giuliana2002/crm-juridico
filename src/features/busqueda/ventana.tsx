@@ -35,7 +35,6 @@ export function BotonBuscar({
   );
 }
 
-/** Buscador general. Se abre con Ctrl+K o con `BotonBuscar` desde cualquier pantalla. */
 export function VentanaBusqueda() {
   const ventana = useRef<HTMLDialogElement>(null);
   const [abierta, setAbierta] = useState(false);

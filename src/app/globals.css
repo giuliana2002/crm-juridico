@@ -41,9 +41,7 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Los colores del metal del acceso: azul noche, azul apagado, crema y dorado cálido. */
 :root {
-  /* Sustituye al blanco puro en toda la aplicación (`text-white`, `bg-white`…). */
   --crema: #fef6eb;
   --background: #c9c5be;
   --foreground: #10151c;
@@ -68,17 +66,11 @@
   --sidebar-foreground: #d9d4ca;
   --sidebar-accent: #1d2938;
   --sidebar-ring: #debf7a;
-  /* Texto secundario sobre fondos oscuros. */
   --suave: #d9d4ca;
-  /* Rayas entre filas. */
   --linea: #cdc6ba;
-  /* Fila elegida o zona donde se suelta un archivo. */
   --marcado: #ead9b0;
-  /* Campo de búsqueda activo. */
   --realce: #496178;
-  /* Lo que oscurece la pantalla detrás de una ventana. */
   --velo: #080b10;
-  /* Color en que acaban las hojas claras. */
   --hoja-fin: #ece4d8;
   --radius: 0.625rem;
 }
@@ -92,7 +84,6 @@
   }
 }
 
-/* Fondos que se pueden elegir. Sin elegir, «noche». */
 :root,
 [data-fondo="noche"] {
   --noche-1: #3f566d;
@@ -126,7 +117,6 @@
   --muestra: #555b66;
 }
 
-/* Letra más grande para quien lo elige: todo se mide en rem, así que crece la página entera. */
 html:has([data-letra="grande"]) {
   font-size: 115%;
 }
@@ -135,7 +125,6 @@ html:has([data-letra="enorme"]) {
   font-size: 130%;
 }
 
-/* Superficies de la maqueta: luz arriba, sombra abajo. */
 @utility claro {
   background:
     radial-gradient(900px 620px at 0% 0%, #e6e0d6, transparent 72%),
@@ -149,7 +138,6 @@ html:has([data-letra="enorme"]) {
     linear-gradient(180deg, var(--noche-3), var(--noche-4));
 }
 
-/* El color de un despacho o de un fondo, para siglas y muestras. */
 @utility muestra {
   background: var(--muestra);
 }
@@ -193,7 +181,6 @@ html:has([data-letra="enorme"]) {
     0 24px 48px -12px rgb(12 17 24 / 0.6);
 }
 
-/* Más oscuro que en la maqueta para leer bien sobre las zonas blancas del metal. */
 @utility cristal-acceso {
   background: linear-gradient(150deg, rgb(29 41 56 / 0.7), rgb(14 18 26 / 0.84));
   backdrop-filter: blur(20px) saturate(1.5);
@@ -206,7 +193,6 @@ html:has([data-letra="enorme"]) {
     llegar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --desde: 0 0.875rem;
 
-  /* Un reflejo dorado recorre el borde al llegar, y otra vez al pasar el ratón. */
   &::before {
     content: "";
     position: absolute;
@@ -249,7 +235,6 @@ html:has([data-letra="enorme"]) {
   color: var(--crema);
 }
 
-/* Carpetas: la materia elige los colores; la pestaña acaba en el color en que empieza el cuerpo. */
 @utility carpeta-zafiro {
   --pestana: linear-gradient(180deg, #5a7390, #4a6280);
   --cuerpo:
@@ -291,7 +276,6 @@ html:has([data-letra="enorme"]) {
     0 26px 50px -20px rgb(12 17 24 / 0.7);
 }
 
-/* Los botones ceden un poco al pulsarlos. */
 .oro,
 .tinta {
   transition:
@@ -303,7 +287,6 @@ html:has([data-letra="enorme"]) {
   }
 }
 
-/* La marca de la pestaña o sección activa se desliza hasta la nueva. */
 .deslizante-activa {
   background: var(--crema);
   border-radius: var(--radio, 1rem 1rem 0 0);
@@ -330,7 +313,6 @@ html:has([data-letra="enorme"]) {
   }
 }
 
-/* Desplegables que se abren como una carpeta. */
 .despliega {
   interpolate-size: allow-keywords;
 
@@ -351,7 +333,6 @@ html:has([data-letra="enorme"]) {
   }
 }
 
-/* Ventanas y menús que salen encima. */
 .aparece {
   opacity: 0;
   translate: 0 -0.5rem;
@@ -376,7 +357,6 @@ html:has([data-letra="enorme"]) {
   }
 }
 
-/* Cambios de pantalla. Los nombres los pone cada <ViewTransition>. */
 ::view-transition {
   pointer-events: none;
 }
@@ -424,7 +404,6 @@ html:has([data-letra="enorme"]) {
   --desde: 0 -1.625rem;
 }
 
-/* La carpeta o la hoja que se abre crece desde donde estaba. */
 ::view-transition-group(.carpeta-abierta),
 ::view-transition-group(.hoja-abierta) {
   animation-duration: 0.46s;
@@ -437,7 +416,6 @@ html:has([data-letra="enorme"]) {
   border-radius: 1.25rem;
 }
 
-/* La nueva aparece encima de la anterior, que no se apaga: así no se transparenta el fondo. */
 ::view-transition-old(.carpeta-abierta),
 ::view-transition-old(.hoja-abierta) {
   animation: none;
@@ -449,7 +427,6 @@ html:has([data-letra="enorme"]) {
   mix-blend-mode: normal;
 }
 
-/* Lo que se termina sale hacia la derecha y el resto ocupa su sitio. */
 ::view-transition-old(.tarea-hecha) {
   animation: salir 0.3s ease-in both;
 }
@@ -464,7 +441,6 @@ html:has([data-letra="enorme"]) {
   }
 }
 
-/* Dos nombres para lo mismo: al cambiar de uno a otro, la animación vuelve a empezar. */
 @keyframes reflejo {
   from {
     --giro: -60deg;

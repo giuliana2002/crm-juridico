@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  // Una página guardada de antemano no llevaría el pase que piden sus programas.
   await connection();
   return (
     <html lang="es" className={texto.variable}>

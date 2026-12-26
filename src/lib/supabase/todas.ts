@@ -1,10 +1,5 @@
-/** Filas que entrega la base de datos como mucho en cada consulta. */
 const POR_CONSULTA = 1000;
 
-/**
- * Lee todas las filas aunque pasen de mil. La consulta tiene que ir ordenada por algo que no se
- * repita, como el `id`, para que ninguna fila se salte ni salga dos veces.
- */
 export async function leerTodas<Fila, Fallo>(
   consultar: (
     desde: number,

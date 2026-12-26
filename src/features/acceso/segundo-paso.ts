@@ -2,13 +2,11 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/tipos";
 
-/** Ha entrado con la contraseña, pero su cuenta pide además el código del móvil. */
 export async function faltaSegundoPaso(supabase: SupabaseClient<Database>): Promise<boolean> {
   const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   return data?.currentLevel === "aal1" && data.nextLevel === "aal2";
 }
 
-/** Comprueba el código del móvil. Devuelve qué ha ido mal, o `null` si vale. */
 export async function comprobarCodigoMovil(
   supabase: SupabaseClient<Database>,
   factorId: string,

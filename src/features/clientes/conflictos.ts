@@ -4,9 +4,7 @@ import type { Database } from "@/lib/supabase/tipos";
 import { leerTodas } from "@/lib/supabase/todas";
 
 export type Conflictos = {
-  /** La parte contraria es cliente del despacho. */
   clientes: { id: string; nombre: string }[];
-  /** El cliente es la parte contraria en un asunto de otro. */
   expedientes: { id: string; titulo: string }[];
 };
 
@@ -14,7 +12,6 @@ const NO_DISTINGUEN = new Set(
   "sl sa slu sau sll slp sc cb de del la las el los y e en don dona".split(" "),
 );
 
-/** Palabras que distinguen un nombre: sin tildes, sin «SL» y sin artículos. */
 function palabras(nombre: string): string[] {
   const todas = normalizarBusqueda(nombre)
     .replace(/\./g, "")
@@ -23,14 +20,12 @@ function palabras(nombre: string): string[] {
   return [...new Set(todas)];
 }
 
-/** «Elena Prieto» y «PRIETO SANZ, Elena» pueden ser la misma persona; «Elena» sola, no basta. */
 export function puedenSerLosMismos(uno: string, otro: string): boolean {
   const [corto, largo] = [palabras(uno), palabras(otro)].sort((a, b) => a.length - b.length);
   if (corto.length === 0 || !corto.every((palabra) => largo.includes(palabra))) return false;
   return corto.length > 1 || largo.length === 1;
 }
 
-/** Busca al cliente entre las partes contrarias, y a la parte contraria entre los clientes. */
 export async function buscarConflictos(
   supabase: SupabaseClient<Database>,
   {
@@ -43,7 +38,6 @@ export async function buscarConflictos(
     contrario?: string | null;
   },
 ): Promise<Conflictos> {
-  // La base de datos trae los que comparten alguna palabra; aquí se comparan enteros.
   const alguna = (nombre: string) =>
     palabras(nombre)
       .slice(0, 12)

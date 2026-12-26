@@ -1,6 +1,5 @@
 "use client";
 
-/** Lo que se ve cuando una pantalla no se puede enseñar. */
 export function AlgoHaFallado() {
   return (
     <main className="claro grid min-h-dvh place-content-center gap-3 px-6">
@@ -11,13 +10,11 @@ export function AlgoHaFallado() {
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <button
           type="button"
-          // Recargar trae los datos de nuevo y, si la sesión se acabó, lleva a entrar.
           onClick={() => window.location.reload()}
           className="tinta h-13 rounded-2xl px-5 text-lg font-medium outline-offset-3 focus-visible:outline-3"
         >
           Volver a probar
         </button>
-        {/* Un enlace normal: hace falta cargar la página entera para salir del fallo. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/"

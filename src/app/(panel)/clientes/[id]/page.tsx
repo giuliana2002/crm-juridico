@@ -48,7 +48,6 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
     buscarConflictos(supabase, { clienteId: cliente.id, cliente: cliente.nombre }),
   ]);
 
-  // La llamada se guarda en un asunto abierto; si no queda ninguno, en cualquiera de los suyos.
   const abiertos = expedientes.filter(({ estado }) => estado === "abierto");
   const paraLlamada = Object.fromEntries(
     (abiertos.length > 0 ? abiertos : expedientes).map(({ id, titulo }) => [id, titulo]),

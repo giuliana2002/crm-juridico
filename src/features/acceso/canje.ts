@@ -2,10 +2,6 @@ import "server-only";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/tipos";
 
-/**
- * Al registrarse, el código queda apuntado en la cuenta hasta que se confirma el correo.
- * La base de datos comprueba que siga valiendo.
- */
 export async function unirseConCodigoGuardado(
   supabase: SupabaseClient<Database>,
   usuario: User,

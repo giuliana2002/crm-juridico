@@ -12,7 +12,6 @@ const admin = createClient<Database>(
   { auth: { persistSession: false } },
 );
 
-/** Texto de un PDF de la demo, que lo guarda sin comprimir. */
 async function textoDe(ruta: string) {
   const { data } = await admin.storage.from(ALMACEN).download(ruta);
   const pdf = Buffer.from(await data!.arrayBuffer()).toString("latin1");
@@ -92,7 +91,6 @@ describe("lectura simulada de documentos", () => {
       });
       expect(error).toBeNull();
       expect(await leerDocumento(a, { ruta, tamano: contenido.length })).toBeNull();
-      // Uno grande ni siquiera se descarga.
       expect(await leerDocumento(a, { ruta: "no/existe", tamano: 1024 * 1024 })).toBeNull();
     } finally {
       await admin.storage.from(ALMACEN).remove([ruta]);

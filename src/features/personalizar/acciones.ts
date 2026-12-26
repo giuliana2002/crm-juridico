@@ -54,7 +54,6 @@ export async function guardarDespacho(
   );
 }
 
-/** El logotipo llega ya reducido desde el navegador. Sin imagen, se quita el que hubiera. */
 export async function cambiarLogotipo(formulario: FormData): Promise<{ error?: string }> {
   const perfil = await buscarPerfil();
   if (perfil?.papel !== "administracion") return { error: SOLO_ADMINISTRACION };

@@ -9,7 +9,6 @@ const admin = createClient<Database>(
   process.env.SUPABASE_SECRET_KEY!,
   { auth: { persistSession: false } },
 );
-// Letras solas: así no se parece a ningún nombre de otras pruebas.
 const marca = `zorr${Array.from({ length: 8 }, () => String.fromCharCode(97 + Math.floor(Math.random() * 26))).join("")}`;
 const empresa = { id: crypto.randomUUID(), nombre: `Talleres ${marca} SL` };
 const persona = { id: crypto.randomUUID(), nombre: `Persona ${marca}` };

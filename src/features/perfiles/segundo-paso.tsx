@@ -9,7 +9,6 @@ import {
   quitarSegundoPaso,
 } from "./acciones-segundo-paso";
 
-/** Pone o quita el código del móvil que se pide después de la contraseña. */
 export function SegundoPaso({ puesto, compartida }: { puesto: boolean; compartida: boolean }) {
   return (
     <section aria-labelledby="segundo-paso" className="mt-12 max-w-[60ch]">

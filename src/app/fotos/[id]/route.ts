@@ -2,7 +2,6 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
-/** Las fotos son privadas: el almacén decide quién ve cada una. */
 export async function GET(_request: NextRequest, { params }: RouteContext<"/fotos/[id]">) {
   const { id } = await params;
   const nada = () => new Response(null, { status: 404 });

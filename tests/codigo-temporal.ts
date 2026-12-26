@@ -2,7 +2,6 @@ import { createHmac } from "node:crypto";
 
 const LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
-/** El código de seis cifras que enseñaría la aplicación del móvil (RFC 6238). */
 export function codigoTemporal(secreto: string, ahora = Date.now()): string {
   const bits = [...secreto.replace(/=+$/, "")]
     .map((letra) => LETRAS.indexOf(letra).toString(2).padStart(5, "0"))

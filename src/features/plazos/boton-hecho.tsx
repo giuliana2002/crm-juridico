@@ -4,7 +4,6 @@ import { Check, Undo2 } from "lucide-react";
 import { useFormStatus } from "react-dom";
 import { cn } from "@/lib/utils";
 
-/** Al pulsarlo se marca en el momento, sin esperar a que se guarde. */
 export function BotonHecho({
   titulo,
   hecho,

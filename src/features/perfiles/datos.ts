@@ -25,7 +25,6 @@ export async function leerMiPerfil(id: string) {
 }
 export type MiPerfil = Awaited<ReturnType<typeof leerMiPerfil>>["perfil"];
 
-/** Si la cuenta pide un código del móvil después de la contraseña. */
 export async function leerSegundoPaso(): Promise<boolean> {
   const { data, error } = await (await crearClienteServidor()).auth.mfa.listFactors();
   if (error) throw new Error("No se ha podido leer el segundo paso.", { cause: error });
@@ -35,7 +34,6 @@ export async function leerSegundoPaso(): Promise<boolean> {
 export async function leerMiFicha() {
   const { data, error } = await (await crearClienteServidor()).rpc("mi_ficha").single();
   if (error) throw new Error("No se ha podido leer la ficha.", { cause: error });
-  // Los tipos generados no saben que estas columnas pueden estar vacías.
   return data as { [Campo in keyof typeof data]: (typeof data)[Campo] | null };
 }
 export type MiFicha = Awaited<ReturnType<typeof leerMiFicha>>;
@@ -55,7 +53,6 @@ export async function leerEquipo() {
   }));
 }
 
-/** La cuenta de un cliente, si ya la tiene, para enseñar su foto en la ficha. */
 export async function cuentaDeCliente(clienteId: string) {
   const { data, error } = await (
     await crearClienteServidor()

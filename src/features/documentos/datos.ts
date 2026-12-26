@@ -35,7 +35,6 @@ export type Documento = {
 const COLUMNAS =
   "id, nombre, tamano, creado_en, ruta, cliente_id, cliente, expediente_id, expediente";
 
-/** Anuncia un archivo y devuelve la dirección a la que el navegador lo sube directamente. */
 export async function prepararSubida(supabase: Supabase, datos: DatosSubida): Promise<Subida> {
   const revision = esquemaSubida.safeParse(datos);
   if (!revision.success) return { ok: false, error: NO_SUBIDO };
@@ -68,7 +67,6 @@ export async function prepararSubida(supabase: Supabase, datos: DatosSubida): Pr
   return { ok: true, id: documento.id, url: data.signedUrl };
 }
 
-/** Hasta que no se confirma, el documento no aparece en ningún listado. */
 export async function confirmarSubida(supabase: Supabase, id: string): Promise<boolean> {
   if (!z.uuid().safeParse(id).success) return false;
   const { data, error } = await supabase
@@ -92,7 +90,6 @@ export async function obtenerDocumento(supabase: Supabase, id: string): Promise<
   return data;
 }
 
-/** Enlace al archivo, válido 5 minutos. Con `descargar` se guarda con su nombre original. */
 export async function obtenerEnlace(
   supabase: Supabase,
   id: string,
@@ -106,12 +103,10 @@ export async function obtenerEnlace(
   if (error) throw new Error("No se ha podido abrir el archivo.", { cause: error });
 
   const enlace = new URL(data.signedUrl);
-  // Se añade aquí para que nombres con «#» o «&» lleguen enteros.
   if (descargar) enlace.searchParams.set("download", documento.nombre);
   return enlace.toString();
 }
 
-/** Busca por nombre del archivo, cliente o expediente. Los más recientes, primero. */
 export async function buscarDocumentos(
   supabase: Supabase,
   {

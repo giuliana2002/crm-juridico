@@ -3,7 +3,6 @@ import { Marca } from "@/components/marca";
 import { cn } from "@/lib/utils";
 import { FondoAcceso } from "./fondo-acceso";
 
-/** Pantallas que se ven sin haber entrado. */
 export function MarcoAcceso({
   titulo,
   texto,
@@ -14,7 +13,6 @@ export function MarcoAcceso({
   titulo: string;
   texto?: string;
   volver?: boolean;
-  /** Para los formularios de dos o tres campos. */
   estrecho?: boolean;
   children: React.ReactNode;
 }) {

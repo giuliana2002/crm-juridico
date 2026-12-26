@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 test("con Ctrl+K, las flechas e Intro se llega a una ficha", async ({ page }) => {
   await page.goto("/documentos");
   const ventana = page.getByRole("dialog", { name: "Buscar" });
-  // El atajo no responde hasta que la página termina de cargar.
   await expect(async () => {
     await page.keyboard.press("Control+k");
     await expect(ventana.getByRole("combobox")).toBeFocused({ timeout: 500 });

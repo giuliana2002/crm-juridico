@@ -12,7 +12,6 @@ describe("quién entra al despacho", () => {
   const marca = `Prueba ${randomUUID().slice(0, 8)}`;
   const cuentas: string[] = [];
 
-  /** Cuenta recién creada, todavía sin despacho. */
   async function cuentaNueva() {
     const cliente = clienteSinSesion();
     const { data, error } = await cliente.auth.signUp({
@@ -120,7 +119,6 @@ describe("quién entra al despacho", () => {
       for (const { error } of intentos) expect(error?.code).toBe("42501");
     }
 
-    // La administración de otro despacho no toca este.
     expect((await otro.from("solicitudes").select("id")).data).toEqual([]);
     expect((await otro.rpc("aceptar_solicitud", { solicitud: solicitud!.id })).error?.code).toBe(
       "P0002",

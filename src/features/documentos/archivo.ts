@@ -10,7 +10,6 @@ function extension(nombre: string): string {
   return /\.([a-z0-9]{1,8})$/i.exec(nombre)?.[1].toLowerCase() ?? "";
 }
 
-/** Quita lo que un nombre de archivo no puede llevar y lo acorta sin perder la extensión. */
 export function limpiarNombre(nombre: string): string {
   const limpio =
     nombre
@@ -26,7 +25,6 @@ export function limpiarNombre(nombre: string): string {
 
 export type Vista = "pdf" | "imagen" | null;
 
-/** Cómo se puede ver sin descargarlo. Lo decide la extensión, igual que `tipoMime`. */
 export function vistaPrevia(nombre: string): Vista {
   const final = extension(nombre);
   if (final === "pdf") return "pdf";

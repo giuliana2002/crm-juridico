@@ -13,7 +13,6 @@ export const COLOR_PRESENCIA: Record<Presencia, string> = {
   vacaciones: "bg-[#b9790c]",
 };
 
-/** El día que vuelve, deja de estar de vacaciones sin tener que cambiarlo a mano. */
 export function presenciaActual(
   presencia: Presencia,
   vuelta: string | null,
@@ -22,7 +21,6 @@ export function presenciaActual(
   return presencia === "vacaciones" && vuelta && vuelta <= hoy(ahora) ? "en_linea" : presencia;
 }
 
-/** Lo que lee un cliente junto al estado. */
 export function explicarPresencia(
   presencia: Presencia,
   vuelta: string | null,

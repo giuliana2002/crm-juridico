@@ -2,10 +2,6 @@ import { createClient } from "@supabase/supabase-js";
 import { supabaseClave, supabaseUrl } from "@/lib/supabase/entorno";
 import type { Database } from "@/lib/supabase/tipos";
 
-/**
- * Supabase pausa los proyectos gratuitos que pasan una semana sin uso. Vercel llama aquí cada día.
- * No necesita clave: solo pregunta la hora a la base de datos.
- */
 export async function GET() {
   const supabase = createClient<Database>(supabaseUrl, supabaseClave, {
     auth: { persistSession: false },

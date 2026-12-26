@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import type { Respuesta } from "./acciones";
 import { useCodigoNuevo } from "./codigo-nuevo";
 
-/** Ejecuta un cambio de acceso y, si crea un código, lo enseña. */
 export function BotonAcceso({
   accion,
   nombre,
@@ -13,7 +12,6 @@ export function BotonAcceso({
   children,
 }: {
   accion: () => Promise<Respuesta>;
-  /** A quién afecta: completa el nombre del botón para quien no ve la fila. */
   nombre: string;
   principal?: boolean;
   children: string;

@@ -1,4 +1,3 @@
-/** Crea un PDF de una página con texto. Basta para los documentos ficticios de la demo. */
 export function crearPdf(titulo: string, parrafos: string[]): Buffer {
   const lineas = parrafos.flatMap((parrafo) => [...partir(parrafo, 78), ""]);
   const texto = [

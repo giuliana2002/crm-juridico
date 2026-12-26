@@ -2,7 +2,6 @@ import { Phone } from "lucide-react";
 import { Foto } from "@/components/foto";
 import { explicarPresencia, PRESENCIAS, type Presencia } from "./presencia";
 
-/** Cómo ve un cliente a quien le atiende. */
 export function FichaAbogado({
   persona,
 }: {

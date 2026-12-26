@@ -61,14 +61,12 @@ test("poner el segundo paso, entrar con él y quitarlo", async ({ page }) => {
   await page.goto("/login?siguiente=/perfil");
   await entrar(page, correo, contrasena);
   await expect(page.getByRole("heading", { name: "Escribe el código de tu móvil" })).toBeVisible();
-  // Con la contraseña sola no se pasa a ninguna otra pantalla.
   await page.goto("/clientes");
   await expect(page).toHaveURL(/\/segundo-paso/);
   await page.goto("/segundo-paso?siguiente=/perfil");
   await page.getByLabel("Código de seis cifras").fill(codigoTemporal(secreto));
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await expect(page).toHaveURL(/\/perfil$/);
-  // La pantalla anterior tiene un campo con el mismo nombre.
   await expect(page.getByText("Está puesto.")).toBeVisible();
 
   await page.getByLabel("Código de seis cifras").fill(codigoTemporal(secreto));
@@ -77,7 +75,6 @@ test("poner el segundo paso, entrar con él y quitarlo", async ({ page }) => {
 });
 
 test("tras ocho contraseñas malas hay que esperar", async ({ page }) => {
-  // Desde otro sitio, para no gastar los intentos del resto de las pruebas.
   await page.setExtraHTTPHeaders({
     "x-forwarded-for": `203.0.113.7-${randomBytes(4).toString("hex")}`,
   });

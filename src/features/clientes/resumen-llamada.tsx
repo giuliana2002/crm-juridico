@@ -7,7 +7,6 @@ import type { AsuntoLlamada } from "./llamada";
 
 const VISIBLES = 3;
 
-/** Lo que hay que saber para contestar sin abrir ninguna carpeta. */
 export function ResumenLlamada({ asuntos }: { asuntos: AsuntoLlamada[] }) {
   if (asuntos.length === 0) {
     return <p className="mt-3 text-lg">No tiene ningún asunto abierto.</p>;

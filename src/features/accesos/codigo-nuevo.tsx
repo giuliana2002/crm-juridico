@@ -7,10 +7,8 @@ import { Button } from "@/components/ui/button";
 type Nuevo = { codigo: string; nombre: string };
 const Contexto = createContext<(nuevo: Nuevo) => void>(() => {});
 
-/** Enseña un código recién creado. */
 export const useCodigoNuevo = () => use(Contexto);
 
-/** El código se ve solo esta vez: en la base de datos no queda guardado. */
 export function CodigoNuevo({ children }: { children: React.ReactNode }) {
   const [nuevo, setNuevo] = useState<Nuevo | null>(null);
   const [copiado, setCopiado] = useState(false);
@@ -54,7 +52,6 @@ export function CodigoNuevo({ children }: { children: React.ReactNode }) {
                 await navigator.clipboard.writeText(nuevo.codigo);
                 setCopiado(true);
               } catch {
-                // Sin permiso para copiar, el código sigue a la vista.
               }
             }}
           >

@@ -37,7 +37,6 @@ async function cuentaDeAdministracion() {
   return { cliente, email, password, id: data.user.id };
 }
 
-/** Como si llamara alguien desde esa dirección de internet. */
 function desde(ip: string) {
   return createClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

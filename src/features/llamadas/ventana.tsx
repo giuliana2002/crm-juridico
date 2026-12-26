@@ -7,17 +7,14 @@ import { Button } from "@/components/ui/button";
 import { TIPOS } from "@/features/plazos/validacion";
 import { apuntarLlamada } from "./acciones";
 
-/** Botón y ventana para dejar apuntada una llamada y lo siguiente que hay que hacer. */
 export function ApuntarLlamada({
   expedientes,
   className,
 }: {
-  /** Nombre de cada expediente posible. Si solo hay uno, no se pregunta. */
   expedientes: Record<string, string>;
   className: string;
 }) {
   const ventana = useRef<HTMLDialogElement>(null);
-  // Cada llamada lleva sus identificadores. Lo escrito se conserva al cerrar sin guardar.
   const [llamada, setLlamada] = useState<{ id: string; tareaId: string } | null>(null);
   const [aviso, setAviso] = useState("");
 
@@ -92,7 +89,6 @@ function FormularioLlamada({
 
   useEffect(() => {
     if (guardada) alGuardar();
-    // Solo cuando se guarda: `alGuardar` cambia en cada pintado.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [guardada]);
 

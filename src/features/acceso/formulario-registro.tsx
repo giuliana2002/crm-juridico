@@ -9,7 +9,6 @@ import { CampoCristal, ERROR_CRISTAL } from "./campo-cristal";
 import { MarcoAcceso } from "./marco";
 import { comprobarCodigo, crearCuenta, type Invitado } from "./registro";
 
-/** Primero el código; si vale, los datos de la cuenta. */
 export function FormularioRegistro() {
   const [estado, accion, comprobando] = useActionState(comprobarCodigo, null);
   if (estado?.invitado) return <Cuenta invitado={estado.invitado} />;

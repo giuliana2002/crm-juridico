@@ -21,7 +21,6 @@ export async function guardar(
   _anterior: EstadoExpediente,
   formulario: FormData,
 ): Promise<EstadoExpediente> {
-  // Los datos se comprueban en `guardarExpediente`; el despacho, en la base de datos.
   const datos = Object.fromEntries(formulario) as unknown as DatosExpediente;
   const resultado = await guardarExpediente(await crearClienteServidor(), datos, { nuevo });
   if (!resultado.ok) return { errores: resultado.errores };
@@ -47,6 +46,5 @@ export async function apuntar(
   if (!resultado.ok) return { errores: resultado.errores };
 
   revalidatePath("/", "layout");
-  // Identificador para la siguiente anotación; al cambiar, el formulario se vacía.
   return { siguiente: crypto.randomUUID() };
 }

@@ -1,7 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
 
-/** `parametros` son los filtros que se conservan al cambiar de página. */
 export function Paginacion({
   ruta,
   parametros = {},
@@ -40,7 +39,6 @@ export function Paginacion({
   );
 }
 
-/** Primer valor de un parámetro de la dirección, o vacío. */
 export function primero(valor: string | string[] | undefined): string {
   return (Array.isArray(valor) ? valor[0] : valor) ?? "";
 }
