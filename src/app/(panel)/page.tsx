@@ -6,18 +6,40 @@ import { obtenerPerfil } from "@/features/acceso/perfil";
 import { CampoBusqueda } from "@/features/busqueda/campo";
 import { Mesa } from "@/features/expedientes/carpetas";
 import { listarExpedientes } from "@/features/expedientes/datos";
-import { saludo } from "@/lib/fechas";
+import { listarPlazos, type Plazo } from "@/features/plazos/datos";
+import { DiezDias } from "@/features/plazos/diez-dias";
+import { BotonMarcar, fechaYHora } from "@/features/plazos/lista";
+import { cuandoEs, estadoPlazo, formatearFecha, hoy, saludo, sumarDias } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
 export const metadata: Metadata = { title: "Inicio" };
 
 const EN_LA_MESA = 5;
 
+/** Lo más urgente, en una frase. Los plazos llegan ordenados por fecha. */
+function resumen(plazos: Plazo[]): string {
+  if (plazos.length === 0) return "No hay plazos pendientes.";
+  const cuantos = (estado: string) =>
+    plazos.filter(({ fecha }) => estadoPlazo(fecha) === estado).length;
+  const vencidos = cuantos("vencido");
+  if (vencidos > 0) return vencidos === 1 ? "Hay un plazo vencido." : `Hay ${vencidos} plazos vencidos.`;
+  const paraHoy = cuantos("hoy");
+  if (paraHoy > 0) return paraHoy === 1 ? "Hoy hay algo que hacer." : `Hoy hay ${paraHoy} cosas que hacer.`;
+  const [{ fecha }] = plazos;
+  return cuandoEs(fecha) === "Mañana"
+    ? "Lo próximo es mañana."
+    : `Lo próximo es el ${formatearFecha(fecha)}.`;
+}
+
 export default async function InicioPage() {
-  const [perfil, { expedientes, total }] = await Promise.all([
+  const supabase = await crearClienteServidor();
+  const [perfil, { expedientes }, { plazos }] = await Promise.all([
     obtenerPerfil(),
-    listarExpedientes(await crearClienteServidor(), { estado: "abierto" }),
+    listarExpedientes(supabase, { estado: "abierto" }),
+    listarPlazos(supabase),
   ]);
+  const primero = plazos.at(0);
+  const dia = hoy();
 
   return (
     <main id="contenido" tabIndex={-1} className="flex min-h-dvh flex-wrap outline-none">
@@ -29,12 +51,34 @@ export default async function InicioPage() {
         <h1 className="mt-2 font-titulo text-4xl leading-tight font-medium tracking-tight text-balance wrap-anywhere md:text-5xl">
           {saludo()}, {perfil.nombre.split(" ")[0]}.{" "}
           <span className="block">
-            {total === 0
-              ? "No hay asuntos abiertos."
-              : `Hay ${total} ${total === 1 ? "asunto abierto" : "asuntos abiertos"}.`}
+            {resumen(plazos)}
           </span>
         </h1>
+        {primero && (
+          <section aria-label="Lo más urgente" className="aviso rounded-[1.625rem] p-5 md:p-6">
+            <p className="font-semibold">
+              {cuandoEs(primero.fecha)}, {fechaYHora(primero)}
+            </p>
+            <p className="mt-1 font-titulo text-2xl leading-tight font-medium wrap-anywhere">
+              {primero.titulo}
+            </p>
+            <p className="mt-1 wrap-anywhere">{primero.expedientes.titulo}</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                href={`/expedientes/${primero.expedientes.id}`}
+                className="oro flex h-12 items-center rounded-[0.875rem] px-5 font-semibold outline-offset-3 focus-visible:outline-3"
+              >
+                Abrir su carpeta
+              </Link>
+              <BotonMarcar id={primero.id} titulo={primero.titulo} hecho={false} />
+            </div>
+          </section>
+        )}
         <CampoBusqueda etiqueta="¿Quién ha llamado? ¿Qué necesitas?" />
+        <DiezDias
+          dias={Array.from({ length: 10 }, (_, indice) => sumarDias(dia, indice))}
+          plazos={plazos}
+        />
       </div>
       <section
         aria-labelledby="mesa"
