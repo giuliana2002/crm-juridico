@@ -30,7 +30,7 @@ export function Foto({
           className="size-full rounded-full object-cover"
         />
       ) : (
-        <span className="grid size-full place-items-center rounded-full bg-[#1c3f99] font-semibold text-white ring-1 ring-white/40">
+        <span className="grid size-full place-items-center rounded-full bg-primary font-semibold text-white ring-1 ring-white/40">
           {iniciales(nombre)}
         </span>
       )}

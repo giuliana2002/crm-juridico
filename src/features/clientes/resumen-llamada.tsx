@@ -68,7 +68,7 @@ export function ResumenLlamada({ asuntos }: { asuntos: AsuntoLlamada[] }) {
 
 function Linea({ nombre, children }: { nombre: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-[#d5dce6] py-2.5 sm:flex sm:gap-5">
+    <div className="border-t border-linea py-2.5 sm:flex sm:gap-5">
       <dt className="shrink-0 text-muted-foreground sm:w-36">{nombre}</dt>
       <dd className="min-w-0 text-lg wrap-anywhere">{children}</dd>
     </div>

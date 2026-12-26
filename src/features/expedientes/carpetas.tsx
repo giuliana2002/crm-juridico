@@ -45,7 +45,7 @@ export function Mesa({ expedientes }: { expedientes: ResumenExpediente[] }) {
                 </span>
                 <span className="shrink-0 text-sm font-medium">{FASES[expediente.fase]}</span>
               </summary>
-              <div className="grid gap-6 rounded-[0.625rem] bg-linear-to-b from-white to-[#f1f5fd] p-5 text-foreground shadow-lg @lg:grid-cols-2 md:p-6">
+              <div className="grid gap-6 rounded-[0.625rem] bg-linear-to-b from-white to-hoja-fin p-5 text-foreground shadow-lg @lg:grid-cols-2 md:p-6">
                 <div className="min-w-0">
                   {expediente.proximo && (
                     <div className="mb-5">

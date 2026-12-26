@@ -103,7 +103,7 @@ export function CampoBusqueda({
       <label htmlFor={`${id}-campo`} className="text-muted-foreground">
         {etiqueta}
       </label>
-      <div className="mt-1 flex items-center gap-3.5 border-b-[2.5px] border-foreground focus-within:border-[#2f5fd0] focus-within:shadow-[0_3px_0_0_#2f5fd0]">
+      <div className="mt-1 flex items-center gap-3.5 border-b-[2.5px] border-foreground focus-within:border-realce focus-within:shadow-[0_3px_0_0_var(--realce)]">
         <Search aria-hidden className="size-6 shrink-0" />
         <input
           id={`${id}-campo`}
@@ -123,7 +123,7 @@ export function CampoBusqueda({
           }}
           onKeyDown={alPulsar}
           placeholder="Cliente, asunto o archivo"
-          className="h-15 min-w-0 flex-1 bg-transparent [&::-webkit-search-cancel-button]:hidden font-titulo text-xl outline-none placeholder:text-[#5c6b84] md:text-2xl"
+          className="h-15 min-w-0 flex-1 bg-transparent [&::-webkit-search-cancel-button]:hidden font-titulo text-xl outline-none placeholder:text-muted-foreground md:text-2xl"
         />
       </div>
       <p role="status" className={cn("mt-4", !fallo && !vacia && "sr-only")}>
@@ -156,7 +156,7 @@ export function CampoBusqueda({
               onMouseEnter={() => setActiva(indice)}
               className={cn(
                 "block rounded-xl px-4 py-2.5",
-                indice === activa && "bg-[#dfe8fb]",
+                indice === activa && "bg-marcado",
               )}
             >
               <span className="block text-lg leading-snug font-medium wrap-anywhere">

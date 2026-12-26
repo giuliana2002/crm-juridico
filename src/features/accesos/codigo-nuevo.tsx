@@ -30,7 +30,7 @@ export function CodigoNuevo({ children }: { children: React.ReactNode }) {
           setNuevo(null);
           setCopiado(false);
         }}
-        className="aparece hoja m-auto w-[min(30rem,calc(100vw-1.5rem))] rounded-[1.625rem] p-6 text-foreground backdrop:bg-[#020816]/60 backdrop:backdrop-blur-sm md:p-8"
+        className="aparece hoja m-auto w-[min(30rem,calc(100vw-1.5rem))] rounded-[1.625rem] p-6 text-foreground backdrop:bg-velo/60 backdrop:backdrop-blur-sm md:p-8"
       >
         <h2 id="titulo-codigo" className="font-titulo text-2xl font-medium text-balance">
           Dale este código a {nuevo?.nombre}

@@ -19,7 +19,7 @@ export default async function MiCarpetaPage() {
       <h1 className="font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
         Hola, {perfil.trato ?? perfil.nombre.split(" ")[0]}
       </h1>
-      <p className="mt-3 text-lg text-[#d8dfeb]">
+      <p className="mt-3 text-lg text-suave">
         {asuntos.length === 0
           ? `${perfil.despacho} todavía no ha abierto tu asunto. Cuando lo haga, lo verás aquí.`
           : (perfil.saludo ?? SALUDO)}

@@ -13,7 +13,7 @@ const AVISOS: Record<string, string> = {
 };
 
 const ENLACE =
-  "grid min-h-13 place-items-center rounded-2xl border border-white/45 px-4 text-center font-medium outline-offset-3 outline-sidebar-ring transition-colors hover:bg-white/10 focus-visible:outline-3";
+  "grid min-h-12 place-items-center rounded-2xl border border-white/45 px-2 text-center text-sm font-medium outline-offset-3 outline-sidebar-ring transition-colors hover:bg-white/10 focus-visible:outline-3";
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   if (await buscarPerfil()) redirect("/");
@@ -21,15 +21,15 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const aviso = typeof correo === "string" && Object.hasOwn(AVISOS, correo) ? AVISOS[correo] : null;
 
   return (
-    <MarcoAcceso titulo="Entra en tu despacho" volver={false}>
-      <div className="mx-auto max-w-md">
+    <MarcoAcceso titulo="Entra en tu despacho" volver={false} estrecho>
+      <div>
         {aviso && (
           <p role="status" className="mb-6 rounded-2xl bg-white/12 px-5 py-4 text-lg">
             {aviso}
           </p>
         )}
         <FormularioAcceso siguiente={typeof siguiente === "string" ? siguiente : undefined} />
-        <div className="mt-8 grid gap-3 border-t border-white/25 pt-7 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 border-t border-white/25 pt-5 sm:grid-cols-2">
           <Link href="/registro" className={ENLACE}>
             Tengo un código
           </Link>

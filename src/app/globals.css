@@ -24,6 +24,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-dorado: var(--dorado);
+  --color-white: var(--crema);
+  --color-suave: var(--suave);
+  --color-linea: var(--linea);
+  --color-marcado: var(--marcado);
+  --color-realce: var(--realce);
+  --color-velo: var(--velo);
+  --color-hoja-fin: var(--hoja-fin);
   --color-sidebar: var(--sidebar);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -34,31 +41,45 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Azul marino y dorado de despachator.com. */
+/* Los colores del metal del acceso: azul noche, azul apagado, crema y dorado cálido. */
 :root {
-  --background: #f5f7fb;
-  --foreground: #0b1f3a;
-  --card: #ffffff;
-  --card-foreground: #0b1f3a;
-  --popover: #ffffff;
-  --popover-foreground: #0b1f3a;
-  --primary: #0b1f3a;
-  --primary-foreground: #ffffff;
-  --secondary: #e4e9f0;
-  --secondary-foreground: #0b1f3a;
-  --muted: #f4f6f9;
-  --muted-foreground: #4b5c78;
-  --accent: #e4e9f0;
-  --accent-foreground: #0b1f3a;
-  --destructive: #b3261e;
-  --border: #dfe5ed;
-  --input: #8493a8;
-  --ring: #0b1f3a;
-  --dorado: #c9a227;
-  --sidebar: #08172c;
-  --sidebar-foreground: #d8dce3;
-  --sidebar-accent: #17294a;
-  --sidebar-ring: #e3c574;
+  /* Sustituye al blanco puro en toda la aplicación (`text-white`, `bg-white`…). */
+  --crema: #fef6eb;
+  --background: #c9c5be;
+  --foreground: #10151c;
+  --card: var(--crema);
+  --card-foreground: #10151c;
+  --popover: var(--crema);
+  --popover-foreground: #10151c;
+  --primary: #1d2938;
+  --primary-foreground: var(--crema);
+  --secondary: #ddd7cc;
+  --secondary-foreground: #10151c;
+  --muted: #e6dfd4;
+  --muted-foreground: #3a4555;
+  --accent: #ddd7cc;
+  --accent-foreground: #10151c;
+  --destructive: #85170f;
+  --border: #cfc8bc;
+  --input: #737c88;
+  --ring: #1d2938;
+  --dorado: #b8943a;
+  --sidebar: #10151c;
+  --sidebar-foreground: #d9d4ca;
+  --sidebar-accent: #1d2938;
+  --sidebar-ring: #debf7a;
+  /* Texto secundario sobre fondos oscuros. */
+  --suave: #d9d4ca;
+  /* Rayas entre filas. */
+  --linea: #cdc6ba;
+  /* Fila elegida o zona donde se suelta un archivo. */
+  --marcado: #ead9b0;
+  /* Campo de búsqueda activo. */
+  --realce: #496178;
+  /* Lo que oscurece la pantalla detrás de una ventana. */
+  --velo: #080b10;
+  /* Color en que acaban las hojas claras. */
+  --hoja-fin: #ece4d8;
   --radius: 0.625rem;
 }
 
@@ -74,35 +95,35 @@
 /* Fondos que se pueden elegir. Sin elegir, «noche». */
 :root,
 [data-fondo="noche"] {
-  --noche-1: #234f9f;
-  --noche-2: #17386f;
-  --noche-3: #0a1a38;
-  --noche-4: #050d1e;
-  --muestra: #1c3f99;
+  --noche-1: #3f566d;
+  --noche-2: #2a3b4e;
+  --noche-3: #151c27;
+  --noche-4: #0b0f16;
+  --muestra: #3f566d;
 }
 
 [data-fondo="bosque"] {
-  --noche-1: #1b6458;
-  --noche-2: #12463f;
-  --noche-3: #08282a;
-  --noche-4: #041416;
-  --muestra: #126b5f;
+  --noche-1: #355f55;
+  --noche-2: #25453f;
+  --noche-3: #132624;
+  --noche-4: #0a1413;
+  --muestra: #355f55;
 }
 
 [data-fondo="vino"] {
-  --noche-1: #7d3058;
-  --noche-2: #4c1c3c;
-  --noche-3: #2c0f26;
-  --noche-4: #150712;
-  --muestra: #843468;
+  --noche-1: #6d4259;
+  --noche-2: #472b3d;
+  --noche-3: #281824;
+  --noche-4: #130b11;
+  --muestra: #6d4259;
 }
 
 [data-fondo="grafito"] {
-  --noche-1: #4a5976;
-  --noche-2: #2c374e;
-  --noche-3: #1a2132;
-  --noche-4: #0c101a;
-  --muestra: #4a5977;
+  --noche-1: #555b66;
+  --noche-2: #383d47;
+  --noche-3: #1f2229;
+  --noche-4: #0f1115;
+  --muestra: #555b66;
 }
 
 /* Letra más grande para quien lo elige: todo se mide en rem, así que crece la página entera. */
@@ -117,8 +138,8 @@ html:has([data-letra="enorme"]) {
 /* Superficies de la maqueta: luz arriba, sombra abajo. */
 @utility claro {
   background:
-    radial-gradient(900px 620px at 0% 0%, #ffffff, transparent 72%),
-    linear-gradient(165deg, #f8faff, #e6edfa 70%, #d9e4f7);
+    radial-gradient(900px 620px at 0% 0%, #e6e0d6, transparent 72%),
+    linear-gradient(165deg, #dcd7cd, #c6c3be 70%, #b2b6bb);
 }
 
 @utility noche {
@@ -134,23 +155,23 @@ html:has([data-letra="enorme"]) {
 }
 
 @utility hoja {
-  background: linear-gradient(180deg, #ffffff, #f4f7fe);
+  background: linear-gradient(180deg, var(--crema), var(--hoja-fin));
   box-shadow:
-    0 1px 2px rgb(16 38 84 / 0.1),
-    0 10px 24px -10px rgb(16 38 84 / 0.28);
+    0 1px 2px rgb(12 17 24 / 0.1),
+    0 10px 24px -10px rgb(12 17 24 / 0.28);
 }
 
 @utility aviso {
   background:
-    radial-gradient(120% 160% at 100% 0%, #fff3cf, transparent 60%),
-    linear-gradient(180deg, #ffffff, #eef3fd);
+    radial-gradient(120% 160% at 100% 0%, #f1dda9, transparent 60%),
+    linear-gradient(180deg, var(--crema), var(--hoja-fin));
   box-shadow:
-    0 1px 2px rgb(16 38 84 / 0.12),
-    0 26px 60px -22px rgb(6 18 48 / 0.55);
+    0 1px 2px rgb(12 17 24 / 0.12),
+    0 26px 60px -22px rgb(12 17 24 / 0.55);
 }
 
 @utility oro {
-  background: linear-gradient(180deg, #f3d781, #d9b03c 55%, #c69a22);
+  background: linear-gradient(180deg, #ecd189, #d3b05a 55%, #c19d42);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.7),
     0 1px 2px rgb(80 56 0 / 0.3),
@@ -163,73 +184,111 @@ html:has([data-letra="enorme"]) {
 }
 
 @utility cristal {
-  background: linear-gradient(180deg, rgb(44 78 142 / 0.86), rgb(12 28 62 / 0.92));
+  background: linear-gradient(180deg, rgb(58 78 99 / 0.9), rgb(20 28 40 / 0.94));
   backdrop-filter: blur(22px) saturate(1.6);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.38),
     inset 0 0 0 1px rgb(255 255 255 / 0.14),
-    0 2px 6px rgb(4 11 24 / 0.3),
-    0 24px 48px -12px rgb(4 11 24 / 0.6);
+    0 2px 6px rgb(12 17 24 / 0.3),
+    0 24px 48px -12px rgb(12 17 24 / 0.6);
 }
 
 /* Más oscuro que en la maqueta para leer bien sobre las zonas blancas del metal. */
 @utility cristal-acceso {
-  background: linear-gradient(150deg, rgb(17 34 62 / 0.74), rgb(4 11 24 / 0.84));
+  background: linear-gradient(150deg, rgb(29 41 56 / 0.7), rgb(14 18 26 / 0.84));
   backdrop-filter: blur(20px) saturate(1.5);
   box-shadow:
     inset 1px 1px 0 rgb(255 255 255 / 0.42),
     inset -1px -1px 0 rgb(255 255 255 / 0.16),
     0 40px 90px rgb(0 0 0 / 0.5);
+  animation:
+    aparecer 0.5s ease-out both,
+    llegar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --desde: 0 0.875rem;
+
+  /* Un reflejo dorado recorre el borde al llegar, y otra vez al pasar el ratón. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--giro),
+      transparent 62%,
+      #debf7a 84%,
+      var(--crema) 90%,
+      transparent 94%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+    opacity: 0;
+    animation: reflejo 3.2s 0.5s cubic-bezier(0.45, 0.05, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    &:hover::before {
+      animation: reflejo-otra 3.2s cubic-bezier(0.45, 0.05, 0.3, 1);
+    }
+  }
+}
+
+@property --giro {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
 @utility tinta {
-  background: linear-gradient(180deg, #27488a, #122b5c 55%, #0b1f45);
+  background: linear-gradient(180deg, #3d536a, #233244 55%, #16202d);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.22),
-    0 12px 26px -10px rgb(11 31 69 / 0.65);
-  color: #ffffff;
+    0 12px 26px -10px rgb(12 17 24 / 0.65);
+  color: var(--crema);
 }
 
 /* Carpetas: la materia elige los colores; la pestaña acaba en el color en que empieza el cuerpo. */
 @utility carpeta-zafiro {
-  --pestana: linear-gradient(180deg, #3f6fdd, #2f5fd0);
+  --pestana: linear-gradient(180deg, #5a7390, #4a6280);
   --cuerpo:
-    radial-gradient(95% 130% at 100% 100%, rgb(88 160 255 / 0.46), transparent 62%),
-    linear-gradient(180deg, #2f5fd0, #1c3f99 48%, #122a68);
+    radial-gradient(95% 130% at 100% 100%, rgb(150 180 208 / 0.3), transparent 62%),
+    linear-gradient(180deg, #4a6280, #31455c 48%, #1c2938);
 }
 
 @utility carpeta-esmeralda {
-  --pestana: linear-gradient(180deg, #197d6d, #126b5f);
+  --pestana: linear-gradient(180deg, #4a7268, #3c6158);
   --cuerpo:
-    radial-gradient(95% 130% at 100% 100%, rgb(74 222 180 / 0.3), transparent 62%),
-    linear-gradient(180deg, #126b5f, #0b4a47 48%, #072f33);
+    radial-gradient(95% 130% at 100% 100%, rgb(150 205 188 / 0.24), transparent 62%),
+    linear-gradient(180deg, #3c6158, #28453f 48%, #172b28);
 }
 
 @utility carpeta-ciruela {
-  --pestana: linear-gradient(180deg, #a04a80, #843468);
+  --pestana: linear-gradient(180deg, #7f5570, #6c445e);
   --cuerpo:
-    radial-gradient(95% 130% at 100% 100%, rgb(255 130 170 / 0.32), transparent 62%),
-    linear-gradient(180deg, #843468, #571f4b 48%, #32122f);
+    radial-gradient(95% 130% at 100% 100%, rgb(215 160 185 / 0.24), transparent 62%),
+    linear-gradient(180deg, #6c445e, #472c40 48%, #271724);
 }
 
 @utility carpeta-pizarra {
-  --pestana: linear-gradient(180deg, #5d6d8b, #4a5977);
+  --pestana: linear-gradient(180deg, #686d78, #575c68);
   --cuerpo:
-    radial-gradient(95% 130% at 100% 100%, rgb(160 190 240 / 0.28), transparent 62%),
-    linear-gradient(180deg, #4a5977, #303c56 48%, #1e2740);
+    radial-gradient(95% 130% at 100% 100%, rgb(180 190 205 / 0.24), transparent 62%),
+    linear-gradient(180deg, #575c68, #393e49 48%, #22262e);
 }
 
 @utility carpeta-pestana {
   background: var(--pestana);
-  color: #ffffff;
+  color: var(--crema);
 }
 
 @utility carpeta-cuerpo {
   background: var(--cuerpo);
-  color: #ffffff;
+  color: var(--crema);
   box-shadow:
-    0 -16px 34px -6px rgb(2 8 22 / 0.5),
-    0 26px 50px -20px rgb(2 8 22 / 0.7);
+    0 -16px 34px -6px rgb(12 17 24 / 0.5),
+    0 26px 50px -20px rgb(12 17 24 / 0.7);
 }
 
 /* Los botones ceden un poco al pulsarlos. */
@@ -246,7 +305,7 @@ html:has([data-letra="enorme"]) {
 
 /* La marca de la pestaña o sección activa se desliza hasta la nueva. */
 .deslizante-activa {
-  background: #ffffff;
+  background: var(--crema);
   border-radius: var(--radio, 1rem 1rem 0 0);
 }
 
@@ -259,7 +318,7 @@ html:has([data-letra="enorme"]) {
       position: absolute;
       position-anchor: --activa;
       inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
-      background: #ffffff;
+      background: var(--crema);
       border-radius: var(--radio, 1rem 1rem 0 0);
       transition: inset 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -401,6 +460,37 @@ html:has([data-letra="enorme"]) {
 
 @keyframes aparecer {
   from {
+    opacity: 0;
+  }
+}
+
+/* Dos nombres para lo mismo: al cambiar de uno a otro, la animación vuelve a empezar. */
+@keyframes reflejo {
+  from {
+    --giro: -60deg;
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  to {
+    --giro: 300deg;
+    opacity: 0;
+  }
+}
+
+@keyframes reflejo-otra {
+  from {
+    --giro: -60deg;
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  to {
+    --giro: 300deg;
     opacity: 0;
   }
 }

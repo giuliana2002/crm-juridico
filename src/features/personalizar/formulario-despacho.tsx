@@ -81,7 +81,7 @@ export function FormularioDespacho({
             </p>
           </div>
           <p className="mt-8 font-titulo text-3xl font-medium">Hola, Elena</p>
-          <p className="mt-3 text-lg text-[#d8dfeb] wrap-anywhere">
+          <p className="mt-3 text-lg text-suave wrap-anywhere">
             {valores.saludo.trim() || SALUDO}
           </p>
         </>

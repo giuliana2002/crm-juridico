@@ -46,7 +46,7 @@ export function ApuntarLlamada({
       <dialog
         ref={ventana}
         aria-labelledby="titulo-llamada"
-        className="aparece hoja m-auto max-h-[92dvh] w-[min(38rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[1.625rem] text-foreground backdrop:bg-[#020816]/60 backdrop:backdrop-blur-sm"
+        className="aparece hoja m-auto max-h-[92dvh] w-[min(38rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[1.625rem] text-foreground backdrop:bg-velo/60 backdrop:backdrop-blur-sm"
       >
         <div className="relative p-5 md:p-7">
           <h2 id="titulo-llamada" className="pr-12 font-titulo text-2xl font-medium">
@@ -122,7 +122,7 @@ function FormularioLlamada({
         autoFocus
         error={errores.llamada_texto}
       />
-      <fieldset className="grid gap-5 border-t border-[#d5dce6] pt-5">
+      <fieldset className="grid gap-5 border-t border-linea pt-5">
         <legend className="float-left w-full font-titulo text-xl font-medium">
           Y ahora, ¿qué toca?
           <span className="ml-2 font-sans text-base text-muted-foreground">

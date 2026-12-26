@@ -104,7 +104,7 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
           <h1 className="mt-3 font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
             {cliente.nombre}
           </h1>
-          <p className="mt-3 mb-7 text-lg text-[#d8dfeb]">
+          <p className="mt-3 mb-7 text-lg text-suave">
             {estados[cliente.estado]} desde el {formatearFecha(cliente.creado_en)}
           </p>
           {cliente.telefono ? (
@@ -135,7 +135,7 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
           <dl className="mt-7">
             {datos.map(([nombre, valor]) => (
               <div key={nombre} className="border-t border-white/20 py-3.5">
-                <dt className="text-[#c3cddc]">{nombre}</dt>
+                <dt className="text-suave">{nombre}</dt>
                 <dd className="mt-0.5 text-lg wrap-anywhere">{valor ?? "Sin apuntar"}</dd>
               </div>
             ))}

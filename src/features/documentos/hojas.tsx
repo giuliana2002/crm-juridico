@@ -32,7 +32,7 @@ export function Hojas({
               >
                 <span className="mb-2 text-sm font-semibold">{nombreTipo(documento.nombre)}</span>
                 {["w-11/12", "w-full", "w-4/5", "w-3/5", "w-11/12", "w-2/5"].map((ancho, linea) => (
-                  <span key={linea} className={`h-1 rounded-full bg-[#c5cedb] ${ancho}`} />
+                  <span key={linea} className={`h-1 rounded-full bg-linea ${ancho}`} />
                 ))}
               </span>
             </ViewTransition>

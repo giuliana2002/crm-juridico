@@ -63,7 +63,7 @@ export function FormularioSolicitud({ quien }: { quien: "cliente" | "abogado" })
               placeholder="Una frase basta"
               aria-invalid={errores.motivo ? true : undefined}
               aria-describedby={errores.motivo ? "nota-motivo" : undefined}
-              className={`${CAMPO_CRISTAL} h-auto py-3 placeholder:text-[#b4bfd0]`}
+              className={`${CAMPO_CRISTAL} h-auto py-3 placeholder:text-suave`}
             />
             <p id="nota-motivo" className={ERROR_CRISTAL}>
               {errores.motivo}

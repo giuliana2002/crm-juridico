@@ -182,7 +182,7 @@ export default async function ExpedientePage({
                     </Link>
                   ))}
                 </nav>
-                <div className="min-h-[60vh] rounded-t-[0.875rem] bg-linear-to-b from-white to-[#f3f6fd] px-4 pt-7 pb-36 text-foreground md:px-11 md:pt-11">
+                <div className="min-h-[60vh] rounded-t-[0.875rem] bg-linear-to-b from-white to-hoja-fin px-4 pt-7 pb-36 text-foreground md:px-11 md:pt-11">
                   <ViewTransition key={parte} enter="pestana" exit="pestana" default="none">
                     <div>
                       {parte === "resumen" && (
@@ -298,7 +298,7 @@ function Resumen({
         <h2 className="font-titulo text-2xl font-medium">Datos del asunto</h2>
         <dl className="mt-4">
           {datos.map(([nombre, valor]) => (
-            <div key={nombre} className="flex gap-4 border-t border-[#d5dce6] py-3">
+            <div key={nombre} className="flex gap-4 border-t border-linea py-3">
               <dt className="w-28 shrink-0 text-muted-foreground">{nombre}</dt>
               <dd className="min-w-0 wrap-anywhere">{valor ?? "Sin apuntar"}</dd>
             </div>
@@ -359,7 +359,7 @@ function Actividad({ expedienteId, actividad }: { expedienteId: string; activida
       <FormularioActuacion id={crypto.randomUUID()} expedienteId={expedienteId} hoy={hoy()} />
       <h2 className="mt-10 font-titulo text-2xl font-medium">Todo lo que ha pasado</h2>
       {actividad.length === 0 && <p className="mt-3 text-lg">Todavía no hay nada apuntado.</p>}
-      <ol className="mt-5 ml-2 border-l-3 border-[#7f9fe6]">
+      <ol className="mt-5 ml-2 border-l-3 border-dorado">
         {actividad.map(({ id, tipo, texto, fecha, perfiles }) => (
           <li
             key={id}

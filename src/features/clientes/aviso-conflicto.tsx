@@ -71,7 +71,7 @@ export function AvisoConflicto({
   };
 
   return (
-    <div className="flex gap-3.5 rounded-2xl border-2 border-dorado bg-[#fff6da] p-5 text-foreground">
+    <div className="flex gap-3.5 rounded-2xl border-2 border-dorado bg-[#f6e6bd] p-5 text-foreground">
       <TriangleAlert aria-hidden className="mt-0.5 size-6 shrink-0" />
       <div className="min-w-0 text-lg wrap-anywhere">
         <p className="font-semibold">Puede haber conflicto de intereses</p>
