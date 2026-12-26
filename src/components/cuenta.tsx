@@ -1,6 +1,7 @@
 import { LogOut } from "lucide-react";
 import { salir } from "@/features/acceso/acciones";
 import type { Perfil } from "@/features/acceso/perfil";
+import { cn } from "@/lib/utils";
 
 function iniciales(nombre: string) {
   const palabras = nombre.trim().split(/\s+/);
@@ -10,14 +11,23 @@ function iniciales(nombre: string) {
     .join("");
 }
 
-export function Cuenta({ perfil }: { perfil: Pick<Perfil, "nombre" | "despacho"> }) {
+export function Cuenta({
+  perfil,
+  oscura = false,
+}: {
+  perfil: Pick<Perfil, "nombre" | "despacho">;
+  oscura?: boolean;
+}) {
   return (
     <>
       <button
         type="button"
         popoverTarget="cuenta"
         aria-label={`Cuenta de ${perfil.nombre}`}
-        className="size-11 rounded-full bg-foreground text-sm font-semibold text-white outline-offset-3 focus-visible:outline-3"
+        className={cn(
+          "size-11 rounded-full text-sm font-semibold outline-offset-3 focus-visible:outline-3",
+          oscura ? "bg-white text-foreground outline-sidebar-ring" : "bg-foreground text-white",
+        )}
       >
         {iniciales(perfil.nombre)}
       </button>

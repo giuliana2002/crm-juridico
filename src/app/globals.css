@@ -134,6 +134,56 @@
     0 40px 90px rgb(0 0 0 / 0.5);
 }
 
+@utility tinta {
+  background: linear-gradient(180deg, #27488a, #122b5c 55%, #0b1f45);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 12px 26px -10px rgb(11 31 69 / 0.65);
+  color: #ffffff;
+}
+
+/* Carpetas: la materia elige los colores; la pestaña acaba en el color en que empieza el cuerpo. */
+@utility carpeta-zafiro {
+  --pestana: linear-gradient(180deg, #3f6fdd, #2f5fd0);
+  --cuerpo:
+    radial-gradient(95% 130% at 100% 100%, rgb(88 160 255 / 0.46), transparent 62%),
+    linear-gradient(180deg, #2f5fd0, #1c3f99 48%, #122a68);
+}
+
+@utility carpeta-esmeralda {
+  --pestana: linear-gradient(180deg, #197d6d, #126b5f);
+  --cuerpo:
+    radial-gradient(95% 130% at 100% 100%, rgb(74 222 180 / 0.3), transparent 62%),
+    linear-gradient(180deg, #126b5f, #0b4a47 48%, #072f33);
+}
+
+@utility carpeta-ciruela {
+  --pestana: linear-gradient(180deg, #a04a80, #843468);
+  --cuerpo:
+    radial-gradient(95% 130% at 100% 100%, rgb(255 130 170 / 0.32), transparent 62%),
+    linear-gradient(180deg, #843468, #571f4b 48%, #32122f);
+}
+
+@utility carpeta-pizarra {
+  --pestana: linear-gradient(180deg, #5d6d8b, #4a5977);
+  --cuerpo:
+    radial-gradient(95% 130% at 100% 100%, rgb(160 190 240 / 0.28), transparent 62%),
+    linear-gradient(180deg, #4a5977, #303c56 48%, #1e2740);
+}
+
+@utility carpeta-pestana {
+  background: var(--pestana);
+  color: #ffffff;
+}
+
+@utility carpeta-cuerpo {
+  background: var(--cuerpo);
+  color: #ffffff;
+  box-shadow:
+    0 -16px 34px -6px rgb(2 8 22 / 0.5),
+    0 26px 50px -20px rgb(2 8 22 / 0.7);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

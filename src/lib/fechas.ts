@@ -5,6 +5,13 @@ const formatoFecha = new Intl.DateTimeFormat("es-ES", {
   timeZone: "Europe/Madrid",
 });
 
+const formatoIso = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" });
+
+/** Día de hoy en España, como `2026-12-30`. */
+export function hoy(ahora = new Date()): string {
+  return formatoIso.format(ahora);
+}
+
 /** Acepta una fecha (`2026-12-30`) o una fecha con hora y devuelve `30/12/2026`. */
 export function formatearFecha(iso: string): string {
   return formatoFecha.format(new Date(iso));

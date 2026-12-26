@@ -1,19 +1,6 @@
 import { z } from "zod";
 import { normalizarNif, validarNif } from "@/lib/nif";
-
-const opcional = (maximo: number, mensaje: string) =>
-  z
-    .string()
-    .trim()
-    .max(maximo, mensaje)
-    .transform((valor) => valor || null)
-    .nullish()
-    .transform((valor) => valor ?? null);
-
-const fecha = z
-  .union([z.literal(""), z.iso.date("La fecha no es correcta.")], "La fecha no es correcta.")
-  .nullish()
-  .transform((valor) => valor || null);
+import { fechaOpcional, opcional } from "@/lib/validacion";
 
 export const esquemaCliente = z.object({
   id: z.uuid(),
@@ -36,8 +23,8 @@ export const esquemaCliente = z.object({
   direccion: opcional(300, "La dirección es demasiado larga."),
   notas: opcional(5000, "El texto es demasiado largo."),
   origen: opcional(200, "El texto es demasiado largo."),
-  consentimiento_en: fecha,
-  conflicto_revisado_en: fecha,
+  consentimiento_en: fechaOpcional,
+  conflicto_revisado_en: fechaOpcional,
 });
 
 export type DatosCliente = z.input<typeof esquemaCliente>;
