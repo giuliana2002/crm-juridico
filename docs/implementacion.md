@@ -117,9 +117,9 @@ tests/e2e/                  recorridos en el navegador
 
 **Consume:** `normalizarBusqueda`. **Produce:** `buscarTodo(texto): Promise<{ clientes, expedientes, documentos }>` en `src/features/busqueda/`.
 
-- [ ] Prueba: buscar por nombre, teléfono, NIF, número de autos y nombre de archivo devuelve el elemento correcto en su grupo.
-- [ ] Prueba en navegador: `Ctrl+K` abre el buscador; con las flechas y `Intro` se llega a la ficha.
-- [ ] Implementar el buscador en todas las pantallas y el inicio con expedientes recientes. Sin resultados, ofrecer «Crear cliente».
+- [x] Prueba: buscar por nombre, teléfono, NIF, número de autos y nombre de archivo devuelve el elemento correcto en su grupo.
+- [x] Prueba en navegador: `Ctrl+K` abre el buscador; con las flechas y `Intro` se llega a la ficha.
+- [x] Implementar el buscador en todas las pantallas y el inicio con expedientes recientes. Sin resultados, ofrecer «Crear cliente».
 
 ## Tarea 7. `feat/plazos-tareas`
 

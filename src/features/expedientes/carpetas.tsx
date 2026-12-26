@@ -18,7 +18,7 @@ export const COLOR: Record<Materia, string> = {
 /** Carpetas apiladas como sobre una mesa. Al abrir una se cierra la anterior. */
 export function Mesa({ expedientes }: { expedientes: ResumenExpediente[] }) {
   return (
-    <ul>
+    <ul className="@container">
       {expedientes.map((expediente, posicion) => (
         <li key={expediente.id} className={cn("relative", COLOR[expediente.materia], posicion > 0 && "-mt-3")}>
           <div
@@ -38,7 +38,7 @@ export function Mesa({ expedientes }: { expedientes: ResumenExpediente[] }) {
               </span>
               <span className="shrink-0 text-sm font-medium">{FASES[expediente.fase]}</span>
             </summary>
-            <div className="grid gap-6 rounded-[0.625rem] bg-linear-to-b from-white to-[#f1f5fd] p-5 text-foreground shadow-lg sm:grid-cols-2 md:p-6">
+            <div className="grid gap-6 rounded-[0.625rem] bg-linear-to-b from-white to-[#f1f5fd] p-5 text-foreground shadow-lg @lg:grid-cols-2 md:p-6">
               <div className="min-w-0">
                 <p className="text-sm text-muted-foreground">Lo último</p>
                 <p className="mt-1 line-clamp-4 text-lg leading-snug font-medium wrap-anywhere">

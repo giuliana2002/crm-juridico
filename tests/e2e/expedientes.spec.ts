@@ -19,9 +19,12 @@ test("se abre una carpeta desde el cliente, avanza de fase, se apunta una llamad
 }) => {
   const titulo = `Prueba ${crypto.randomUUID().slice(0, 8)}`;
   try {
-    await page.goto("/clientes/c0000000-0000-4000-8000-000000000001");
+    // Talleres Quimera: así no se cruza con las búsquedas de Elena de otras pruebas.
+    await page.goto("/clientes/c0000000-0000-4000-8000-000000000004");
     await page.getByRole("link", { name: "Nuevo expediente" }).click();
-    await expect(page.getByRole("combobox", { name: "Cliente" })).toHaveValue("c0000000-0000-4000-8000-000000000001");
+    await expect(page.getByRole("combobox", { name: "Cliente" })).toHaveValue(
+      "c0000000-0000-4000-8000-000000000004",
+    );
     await page.getByLabel("Asunto", { exact: true }).fill(titulo);
     await page.getByRole("button", { name: "Guardar expediente" }).click();
     await expect(page.getByText("Elige la materia.")).toBeVisible();

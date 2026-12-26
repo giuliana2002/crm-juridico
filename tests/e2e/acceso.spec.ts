@@ -35,7 +35,7 @@ test("se entra en la página pedida, y al salir vuelve a estar protegida", async
 test("con la sesión iniciada, /login lleva a Inicio", async ({ page }) => {
   await page.goto("/login");
   await entrar(page, process.env.DEMO_PASSWORD!);
-  await expect(page.getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Lucía\./ })).toBeVisible();
   await page.goto("/login");
-  await expect(page.getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Lucía\./ })).toBeVisible();
 });

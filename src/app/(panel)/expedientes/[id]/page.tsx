@@ -3,6 +3,7 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { BotonBuscar } from "@/features/busqueda/ventana";
 import { buscarDocumentos } from "@/features/documentos/datos";
 import { Documentos } from "@/features/documentos/hojas";
 import { cambiarFase } from "@/features/expedientes/acciones";
@@ -43,6 +44,7 @@ export default async function ExpedientePage({ params, searchParams }: PageProps
   return (
     <main id="contenido" tabIndex={-1} className="noche min-h-dvh pt-6 text-white outline-none">
       <div className="mx-auto max-w-7xl px-2 md:px-8">
+        <div className="flex items-center justify-between gap-3">
         <Link
           href="/expedientes"
           className="ml-2 inline-flex min-h-11 items-center gap-2 rounded-lg pr-3 text-lg outline-sidebar-ring focus-visible:outline-3"
@@ -50,6 +52,8 @@ export default async function ExpedientePage({ params, searchParams }: PageProps
           <ChevronLeft aria-hidden className="size-6" />
           Volver a expedientes
         </Link>
+          <BotonBuscar />
+        </div>
         <div className={cn("mt-6", COLOR[expediente.materia])}>
           <p className="carpeta-pestana ml-4 w-fit rounded-t-[1.125rem] px-6 py-3 font-medium md:ml-10">
             {MATERIAS[expediente.materia]} {expediente.referencia}

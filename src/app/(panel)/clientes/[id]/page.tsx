@@ -8,6 +8,7 @@ import { obtenerCliente } from "@/features/clientes/datos";
 import { buscarDocumentos } from "@/features/documentos/datos";
 import { Documentos } from "@/features/documentos/hojas";
 import { CarpetaPequena } from "@/features/expedientes/carpetas";
+import { BotonBuscar } from "@/features/busqueda/ventana";
 import { listarExpedientes } from "@/features/expedientes/datos";
 import { formatearFecha } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
@@ -56,6 +57,7 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
         aria-label="Datos del cliente"
         className="noche px-5 pt-6 pb-12 text-white md:px-11 lg:w-[31%] lg:min-w-88 lg:pb-36"
       >
+        <div className="flex items-center justify-between gap-3">
         <Link
           href="/clientes"
           className="-ml-1.5 inline-flex min-h-11 items-center gap-2 rounded-lg pr-3 text-lg outline-sidebar-ring focus-visible:outline-3"
@@ -63,6 +65,8 @@ export default async function ClientePage({ params }: PageProps<"/clientes/[id]"
           <ChevronLeft aria-hidden className="size-6" />
           Volver a clientes
         </Link>
+          <BotonBuscar />
+        </div>
         <h1 className="mt-8 font-titulo text-4xl leading-tight font-medium tracking-tight wrap-anywhere md:text-5xl">
           {cliente.nombre}
         </h1>

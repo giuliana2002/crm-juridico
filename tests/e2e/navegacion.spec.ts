@@ -8,7 +8,7 @@ test("se llega a cada sección desde el menú", async ({ page }) => {
 
   for (const nombre of secciones) {
     await menu.getByRole("link", { name: nombre }).click();
-    await expect(page.getByRole("heading", { level: 1, name: nombre })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: nombre === "Inicio" ? /Lucía\./ : nombre })).toBeVisible();
 
     await expect(menu.locator('[aria-current="page"]')).toHaveText(nombre);
   }
@@ -27,5 +27,5 @@ test("una dirección que no existe ofrece volver a Inicio", async ({ page }) => 
   const respuesta = await page.goto("/no-existe");
   expect(respuesta?.status()).toBe(404);
   await page.getByRole("link", { name: "Ir a Inicio" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Lucía\./ })).toBeVisible();
 });

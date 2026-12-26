@@ -1,4 +1,5 @@
 import { obtenerPerfil } from "@/features/acceso/perfil";
+import { BotonBuscar } from "@/features/busqueda/ventana";
 import { cn } from "@/lib/utils";
 import { Cuenta } from "./cuenta";
 import { Marca } from "./marca";
@@ -22,7 +23,10 @@ export async function Pagina({
     <div className="mx-auto max-w-6xl px-5 pt-7 pb-36 md:px-12">
       <header className="flex items-center justify-between gap-4">
         <Marca />
-        <Cuenta perfil={perfil} oscura={oscura} />
+        <div className="flex items-center gap-3">
+          <BotonBuscar claro={!oscura} />
+          <Cuenta perfil={perfil} oscura={oscura} />
+        </div>
       </header>
       <main id="contenido" tabIndex={-1} className="mt-10 outline-none md:mt-14">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
