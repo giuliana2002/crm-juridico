@@ -37,7 +37,7 @@ test("Intro sin esperar a los resultados también abre el primero", async ({ pag
 test("desde Inicio se busca, y sin resultados se ofrece crear el cliente", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /Lucía\./ })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Sobre la mesa" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Para revisar" })).toBeVisible();
   await page.getByRole("combobox").fill("nadie se llama así");
   await expect(page.getByText("Nada coincide con «nadie se llama así».")).toBeVisible();
   await page.getByRole("option", { name: "Crear cliente" }).click();

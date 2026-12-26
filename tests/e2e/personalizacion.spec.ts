@@ -128,9 +128,11 @@ test("cada persona elige el fondo, el orden y cuándo se destaca un plazo", asyn
       await page.getByText("3 días antes", { exact: true }).click();
       await guardar(page);
       await page.goto("/");
-      await expect(carpetas.first()).toContainText("Con plazo");
+      await expect(page.getByRole("heading", { level: 2, name: "Para revisar" })).toBeVisible();
       await expect(urgente).toBeHidden();
       await expect(page.locator("[data-fondo=grafito]")).toHaveCount(1);
+      await page.goto("/expedientes");
+      await expect(carpetas.first()).toContainText("Con plazo");
 
       await page.goto("/espacio");
       await page.getByText("Por materia", { exact: true }).click();

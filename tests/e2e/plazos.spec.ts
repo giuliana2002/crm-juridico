@@ -31,7 +31,7 @@ test("se crea un plazo, sale en Inicio y en su carpeta, se cambia, se completa y
     await expect(fila).toContainText("En 2 días");
     await expect(page.getByLabel("¿Qué hay que hacer?")).toHaveValue("");
 
-    await page.goto("/");
+    await page.goto("/plazos");
     const dias = page.getByRole("region", { name: "Los próximos diez días" });
     await dias.getByRole("button").nth(2).click();
     await expect(dias.getByRole("listitem").filter({ hasText: titulo })).toContainText("09:30");
