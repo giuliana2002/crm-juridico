@@ -142,9 +142,9 @@ tests/e2e/                  recorridos en el navegador
 
 ## Tarea 9. `docs/entrega`
 
-- [ ] Completar los datos ficticios: 12 clientes, 18 expedientes, 25 documentos y plazos relativos al día de ejecución. `npm run datos-demo` los restaura.
-- [ ] Programar la consulta diaria que mantiene activa la base de datos, protegida con una clave.
+- [x] Completar los datos ficticios: 12 clientes, 18 expedientes, 25 documentos y 16 plazos, casi todos relativos al día de ejecución. `npm run datos-demo` los restaura.
+- [x] Programar la consulta diaria que mantiene activa la base de datos. No necesita clave: solo pregunta la hora.
 - [ ] Revisar los avisos de seguridad de Supabase, los permisos y que no haya claves en el historial.
 - [ ] Recorrer en la web publicada, en ordenador y móvil, todo lo que probará quien evalúa.
-- [ ] Escribir el README: qué es, organización, herramientas de IA usadas y para qué, y mejoras pendientes. Preparar el guion del vídeo.
+- [x] Escribir el README: qué es, organización, herramientas de IA usadas y para qué, y mejoras pendientes. Preparar el guion del vídeo.
 - [ ] Preparar el mensaje de entrega con el enlace, el usuario de prueba y el acceso al repositorio.
