@@ -7,6 +7,7 @@ import {
   esquemaSolicitudAbogado,
   esquemaSolicitudCliente,
 } from "@/features/accesos/validacion";
+import type { Fondo } from "@/features/personalizar/opciones";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { erroresPorCampo } from "@/lib/validacion";
 import { unirseConCodigoGuardado } from "./canje";
@@ -44,7 +45,16 @@ export async function pedirAcceso(
   return { enviada: true };
 }
 
-export type Invitado = { codigo: string; papel: string; nombre: string; despacho: string };
+export type Invitado = {
+  codigo: string;
+  papel: string;
+  nombre: string;
+  despacho: string;
+  despacho_id: string;
+  color: Fondo;
+  saludo: string | null;
+  logo_en: string | null;
+};
 export type EstadoCodigo = { error?: string; invitado?: Invitado } | null;
 
 export async function comprobarCodigo(

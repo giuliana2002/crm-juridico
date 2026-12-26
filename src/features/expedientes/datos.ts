@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/lib/supabase/tipos";
+import type { Orden } from "@/features/personalizar/opciones";
 import { erroresPorCampo } from "@/lib/validacion";
 import {
   esquemaActuacion,
@@ -86,7 +87,12 @@ export async function listarActuaciones(supabase: Supabase, expedienteId: string
 /** Sin `estado` devuelve todos. Cada expediente trae su última actuación y su próximo plazo. */
 export async function listarExpedientes(
   supabase: Supabase,
-  { estado, clienteId, pagina = 0 }: { estado?: Estado; clienteId?: string; pagina?: number },
+  {
+    estado,
+    clienteId,
+    pagina = 0,
+    orden = "movimiento",
+  }: { estado?: Estado; clienteId?: string; pagina?: number; orden?: Orden },
 ) {
   let consulta = supabase
     .from("expedientes")
@@ -97,6 +103,8 @@ export async function listarExpedientes(
   consulta = consulta.eq("plazos.hecho", false);
   if (estado) consulta = consulta.eq("estado", estado);
   if (clienteId) consulta = consulta.eq("cliente_id", clienteId);
+  if (orden === "materia") consulta = consulta.order("materia");
+  if (orden === "plazo") consulta = consulta.order("proximo_plazo", { nullsFirst: false });
 
   const desde = pagina * EXPEDIENTES_POR_PAGINA;
   const { data, count, error } = await consulta
