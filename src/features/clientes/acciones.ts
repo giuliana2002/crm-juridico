@@ -15,7 +15,6 @@ export async function guardar(
   _anterior: EstadoCliente,
   formulario: FormData,
 ): Promise<EstadoCliente> {
-  // `guardarCliente` comprueba cada campo; la base de datos, de qué despacho es quien guarda.
   const datos = Object.fromEntries(formulario) as unknown as DatosCliente;
   const resultado = await guardarCliente(await crearClienteServidor(), datos, { nuevo });
   if (!resultado.ok) return { errores: resultado.errores };
@@ -30,7 +29,6 @@ const esquemaConflicto = z.object({
   contrario: z.string().max(200).optional(),
 });
 
-/** Se llama mientras se rellena un formulario, antes de aceptar el asunto. */
 export async function mirarConflictos(
   datos: z.input<typeof esquemaConflicto>,
 ): Promise<Conflictos> {

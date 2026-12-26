@@ -3,7 +3,6 @@ export const CAMPO_CRISTAL =
 
 export const ERROR_CRISTAL = "font-semibold text-[#ffc9c2] empty:hidden";
 
-/** Campo de texto para las pantallas de acceso, sobre el panel de cristal. */
 export function CampoCristal({
   id,
   etiqueta,

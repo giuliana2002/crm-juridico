@@ -18,13 +18,11 @@ function nombre(fecha: string) {
   return texto[0].toUpperCase() + texto.slice(1);
 }
 
-/** Cada columna es un día; la barra crece con lo que haya que hacer. */
 export function DiezDias({ dias, plazos }: { dias: string[]; plazos: Plazo[] }) {
   const porDia = (dia: string) => plazos.filter(({ fecha }) => fecha === dia);
   const [elegido, setElegido] = useState(
     () => dias.find((dia) => porDia(dia).length > 0) ?? dias[0],
   );
-  // Al pasar la medianoche, el día elegido puede haber salido de la lista.
   const activo = dias.includes(elegido) ? elegido : dias[0];
   const suyos = porDia(activo);
 

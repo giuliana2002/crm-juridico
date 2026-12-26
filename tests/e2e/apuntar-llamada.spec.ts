@@ -39,7 +39,6 @@ test("la llamada y la siguiente tarea se guardan juntas en la carpeta elegida", 
     await expect(ventana.getByText("Elige el expediente.")).toBeVisible();
     await expect(ventana.getByText("Pon una fecha correcta.")).toBeVisible();
 
-    // Cerrar sin querer no borra lo escrito.
     await page.keyboard.press("Escape");
     await expect(ventana).toBeHidden();
     await abrir.click();
@@ -52,12 +51,10 @@ test("la llamada y la siguiente tarea se guardan juntas en la carpeta elegida", 
     await guardar.click();
     await expect(ventana).toBeHidden();
     await expect(page.getByText("Llamada apuntada.")).toBeVisible();
-    // El resumen de la ficha ya lo cuenta, sin recargar.
     const resumen = page.getByRole("region", { name: "Resumen para la llamada" });
     await expect(resumen).toContainText("Mañana: Revisar el contrato");
     await expect(resumen).toContainText("Tiene ya el contrato.");
 
-    // Desde la carpeta no pregunta el asunto, y la tarea se puede dejar vacía.
     await page.goto(`/expedientes/${dos.id}?parte=actividad`);
     await expect(page.getByText("Tiene ya el contrato.")).toBeVisible();
     await abrir.click();

@@ -4,7 +4,6 @@ import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-/** Pestañas entre pantallas que van juntas, sobre fondo oscuro. */
 export function Pestanas({
   etiqueta,
   paginas,

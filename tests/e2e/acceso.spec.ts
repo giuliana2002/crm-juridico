@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Cada prueba empieza sin sesión.
 test.use({ storageState: { cookies: [], origins: [] } });
 
 async function entrar(page: Page, contrasena: string) {

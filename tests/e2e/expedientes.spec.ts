@@ -19,7 +19,6 @@ test("se abre una carpeta desde el cliente, avanza de fase, se apunta una llamad
 }) => {
   const titulo = `Prueba ${crypto.randomUUID().slice(0, 8)}`;
   try {
-    // Talleres Quimera: así no se cruza con las búsquedas de Elena de otras pruebas.
     await page.goto("/clientes/c0000000-0000-4000-8000-000000000004");
     await page.getByRole("link", { name: "Nuevo expediente" }).click();
     await expect(page.getByRole("combobox", { name: "Cliente" })).toHaveValue(

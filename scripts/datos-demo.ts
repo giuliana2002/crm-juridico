@@ -1,8 +1,3 @@
-/**
- * Crea o restaura los datos ficticios. Se puede ejecutar tantas veces como haga falta.
- * Uso: npm run datos-demo            (lee .env.local)
- *      npm run datos-demo -- .env.x  (lee otro archivo)
- */
 import { createClient } from "@supabase/supabase-js";
 import { hoy, sumarDias } from "../src/lib/fechas.ts";
 import { crearPdf } from "./pdf-demo.ts";
@@ -23,7 +18,6 @@ const supabase = createClient(leer("NEXT_PUBLIC_SUPABASE_URL"), leer("SUPABASE_S
 const despachos = [
   { id: "a0000000-0000-4000-8000-000000000001", nombre: "Robledo y Asociados", recibe_solicitudes: true,
     color: "noche", logo_en: null, saludo: "Estamos contigo. Aquí verás cómo va tu asunto." },
-  // Solo sirve para comprobar que los despachos no se ven entre sí.
   { id: "b0000000-0000-4000-8000-000000000001", nombre: "Bufete Marazul", recibe_solicitudes: false, color: "bosque", logo_en: null, saludo: null },
 ];
 
@@ -37,14 +31,12 @@ const usuarios = [
     telefono: "600 000 101", colegiacion: "Colegio de Madrid, 000022", especialidad: "Familia y alquileres",
     presentacion: "Primero escucho, luego te digo qué se puede hacer.",
   },
-  // La cuenta de Elena Prieto, la primera clienta de la lista.
   {
     email: "cliente@example.com", nombre: "Elena Prieto Sanz", despacho_id: despachos[0].id,
     papel: "cliente", cliente_id: "c0000000-0000-4000-8000-000000000001",
   },
 ];
 
-// Personas que esperan respuesta en «Quién puede entrar».
 const solicitudes = [
   {
     papel: "cliente", nombre: "Nuria Vidal Ramos", telefono: "600 000 201", horario: "tarde",
@@ -68,7 +60,6 @@ const solicitudes = [
   ...solicitud,
 }));
 
-// Personas inventadas. Los correos acaban en `.test`, un dominio que no puede existir.
 const clientes = [
   {
     nombre: "Elena Prieto Sanz", nif: "00000014Z", telefono: "600 000 141",
@@ -154,7 +145,6 @@ const clientes = [
   ...cliente,
 }));
 
-// El primero es el que se abre al entrar en Expedientes. La referencia la pone la base de datos.
 const expedientes = [
   {
     cliente: 1, titulo: "Despido de Elena Prieto", materia: "laboral", fase: "juicio",
@@ -497,8 +487,6 @@ const documentos = [
   };
 });
 
-// Cuentan desde el día en que se ejecuta, para que siempre haya algo urgente. El juicio es fijo:
-// su fecha sale también en el decreto de admisión.
 const plazos = [
   { expediente: 3, tipo: "tarea", titulo: "Presentar el monitorio contra Transportes Imaginarios", dias: -1 },
   { expediente: 1, tipo: "papel", titulo: "Pedir a Elena su evaluación de 2025", dias: 0 },
@@ -531,7 +519,6 @@ async function guardarUsuario(email: string): Promise<string> {
   if (errorLista) throw errorLista;
 
   const existente = lista.users.find((usuario) => usuario.email === email);
-  // Mientras está marcada como compartida, la base de datos no deja tocar su contraseña.
   if (existente) {
     const { error: errorMarca } = await supabase
       .from("perfiles").update({ compartida: false }).eq("id", existente.id);

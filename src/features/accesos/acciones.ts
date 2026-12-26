@@ -7,7 +7,6 @@ export type Respuesta = { codigo?: string; error?: string };
 
 const FALLO = "No se ha podido hacer. Recarga la página y vuelve a probar.";
 
-// Los permisos los comprueba cada función de la base de datos.
 function responder({ data, error }: { data?: unknown; error: { code: string } | null }): Respuesta {
   if (error) {
     console.error("Error al cambiar los accesos", error.code);

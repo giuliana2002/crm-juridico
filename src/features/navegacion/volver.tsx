@@ -23,7 +23,6 @@ function guardar(camino: Parada[]) {
   try {
     sessionStorage.setItem(CLAVE, JSON.stringify(camino));
   } catch {
-    // Sin almacén, «Volver» lleva a la pantalla de la que cuelga esta.
   }
   window.dispatchEvent(new Event(CAMBIO));
 }
@@ -41,13 +40,11 @@ function interpretar(texto: string): Parada[] {
   }
 }
 
-/** Olvida el camino: guarda nombres de clientes y no debe pasar a quien entre después. */
 export function OlvidarCamino() {
   useEffect(() => guardar([]), []);
   return null;
 }
 
-/** Botón para volver por donde se vino. Sin `padre` solo apunta que se pasó por aquí. */
 export function Volver({
   nombre,
   pestana,
@@ -58,7 +55,6 @@ export function Volver({
 }: Omit<Parada, "href"> & {
   padre?: { href: string; nombre: string };
   oscura?: boolean;
-  /** Enseña también las pantallas anteriores, si caben. */
   rastro?: boolean;
 }) {
   const ruta = usePathname();

@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import { Cuenta } from "./cuenta";
 import { Marca } from "./marca";
 
-/** Lo que está siempre arriba: logotipo, que lleva a Inicio, buscador y cuenta. */
 export async function Cabecera({
   oscura = false,
   buscador = true,
@@ -14,7 +13,6 @@ export async function Cabecera({
 }: {
   oscura?: boolean;
   buscador?: boolean;
-  /** Para columnas estrechas: el buscador se queda en su icono. */
   corta?: boolean;
 }) {
   const perfil = await obtenerPerfil();

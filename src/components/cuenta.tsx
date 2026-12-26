@@ -12,7 +12,6 @@ export function Cuenta({
   oscura = false,
 }: {
   perfil: Pick<Perfil, "id" | "nombre" | "despacho" | "fotoEn" | "presencia">;
-  /** Solicitudes sin responder. Solo lo recibe la administración, que es quien las ve. */
   pendientes?: number;
   oscura?: boolean;
 }) {

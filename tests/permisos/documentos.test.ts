@@ -48,7 +48,6 @@ describe("documentos", () => {
     });
     if (!subida.ok) throw new Error(subida.error);
     id = subida.id;
-    // Todavía no ha llegado nada: ni se confirma ni aparece.
     expect(await confirmarSubida(a, id)).toBe(false);
     expect(await obtenerDocumento(a, id)).toBeNull();
     expect((await enviar(subida.url)).status).toBe(200);

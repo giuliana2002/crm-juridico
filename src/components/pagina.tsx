@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 import { Cabecera } from "./cabecera";
 import { Pantalla } from "./pantalla";
 
-/** Página con la cabecera, el botón de volver y el título. */
 export function Pagina({
   titulo,
   padre = { href: "/", nombre: "Inicio" },
@@ -13,7 +12,6 @@ export function Pagina({
   children,
 }: {
   titulo: string;
-  /** Adónde lleva «Volver» si se entra directamente. */
   padre?: { href: string; nombre: string };
   formulario?: boolean;
   accion?: React.ReactNode;

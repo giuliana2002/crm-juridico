@@ -26,7 +26,6 @@ async function invitar(page: Page, elegir: () => Promise<unknown>) {
     .innerText();
 }
 
-/** Abre otro navegador y crea la cuenta con el código, como haría la persona invitada. */
 async function registrarse(browser: Browser, codigo: string) {
   const contexto = await browser.newContext({ storageState: { cookies: [], origins: [] } });
   const page = await contexto.newPage();
@@ -85,7 +84,6 @@ test("un despacho nuevo, de principio a fin: bufete, abogado, cliente y otro des
       despacho_id: despacho,
     });
 
-    // Un despacho vacío explica qué hacer en cada pantalla.
     await entrar(bufete, correo, contrasena);
     await expect(bufete.getByText("No hay plazos pendientes.", { exact: true })).toBeVisible();
     for (const ruta of ["/clientes", "/expedientes", "/documentos", "/plazos"]) {
@@ -93,7 +91,6 @@ test("un despacho nuevo, de principio a fin: bufete, abogado, cliente y otro des
       await expect(bufete.getByRole("heading", { level: 1 })).toBeVisible();
     }
 
-    // El bufete invita a un abogado, que crea su cuenta.
     const codigoAbogado = await invitar(bufete, async () => {
       await bufete.getByText("Abogado", { exact: true }).click();
       await bufete.getByLabel("Nombre y apellidos").fill("Nuria Letrada");
@@ -102,7 +99,6 @@ test("un despacho nuevo, de principio a fin: bufete, abogado, cliente y otro des
     abiertas.push(abogado);
     await expect(abogado.getByRole("heading", { level: 1, name: /Nuria\./ })).toBeVisible();
 
-    // El abogado abre la ficha, el expediente, sube un archivo y pone un plazo.
     await abogado.goto("/clientes/nuevo");
     await abogado.getByLabel("Nombre completo").fill("Tomás <b>Camino</b>");
     await abogado.getByLabel("Teléfono").fill("600 000 455");
@@ -144,7 +140,6 @@ test("un despacho nuevo, de principio a fin: bufete, abogado, cliente y otro des
       abogado.getByRole("listitem").filter({ hasText: "Papeleta de conciliación" }),
     ).toContainText("Hoy");
 
-    // Lo que hace el abogado lo ve el bufete: en Inicio y en el buscador.
     await bufete.goto("/");
     await expect(bufete.getByText("Hoy hay algo que hacer.", { exact: true })).toBeVisible();
     await expect(bufete.getByRole("region", { name: "Lo más urgente" })).toContainText(
@@ -154,7 +149,6 @@ test("un despacho nuevo, de principio a fin: bufete, abogado, cliente y otro des
     await expect(bufete.getByRole("option")).toHaveCount(2);
     await expect(bufete.getByRole("option", { name: /Carta de despido\.pdf/ })).toBeVisible();
 
-    // El cliente entra con el código de su ficha y sigue su asunto, sin ver lo interno.
     const codigoCliente = await invitar(bufete, () =>
       bufete.getByLabel("Su ficha").selectOption({ label: "Tomás <b>Camino</b>" }),
     );
@@ -182,7 +176,6 @@ test("un despacho nuevo, de principio a fin: bufete, abogado, cliente y otro des
     const encontrado = await (await cliente.request.get("/buscar?q=despido")).json();
     expect(encontrado).toEqual({ clientes: [], expedientes: [], documentos: [] });
 
-    // Otro despacho no llega a nada, ni con la dirección exacta.
     const contexto = await browser.newContext({ storageState: { cookies: [], origins: [] } });
     const ajeno = await contexto.newPage();
     abiertas.push(ajeno);
@@ -199,7 +192,6 @@ test("un despacho nuevo, de principio a fin: bufete, abogado, cliente y otro des
       expect((await ajeno.request.get(ruta)).status(), ruta).toBe(404);
     }
 
-    // El plazo se cumple y desaparece de Inicio.
     await bufete.goto("/");
     await bufete
       .getByRole("button", { name: "Marcar como hecho: Papeleta de conciliación" })

@@ -9,7 +9,6 @@ const admin = createClient(
 );
 const despacho_id = "a0000000-0000-4000-8000-000000000001";
 
-/** Un cliente con tantos asuntos abiertos como se pida, para no cruzarse con otras pruebas. */
 async function preparar(asuntos: string[]) {
   const cliente = crypto.randomUUID();
   const nombre = `Llamada ${cliente.slice(0, 8)}`;

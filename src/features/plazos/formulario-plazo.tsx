@@ -7,10 +7,6 @@ import { guardar } from "./acciones";
 import type { Plazo } from "./datos";
 import { TIPOS } from "./validacion";
 
-/**
- * Con `plazo` lo edita. Con `expedientes` deja elegir a cuál pertenece. Con `propuesta` empieza
- * relleno, pero no guarda nada hasta que se pulsa el botón.
- */
 export function FormularioPlazo({
   id,
   expedienteId,

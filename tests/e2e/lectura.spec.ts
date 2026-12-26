@@ -9,7 +9,6 @@ const admin = createClient(
 const ejemplo = (numero: number) =>
   `/documentos/f0000000-0000-4000-8000-${String(numero).padStart(12, "0")}`;
 
-/** Copia un documento de ejemplo en un expediente propio, para no cruzarse con otras pruebas. */
 async function preparar(contenido?: string) {
   const marca = `Lectura ${crypto.randomUUID().slice(0, 8)}`;
   const despacho_id = "a0000000-0000-4000-8000-000000000001";
@@ -65,7 +64,6 @@ test("se lee una citación y el juicio solo se guarda al confirmarlo", async ({ 
       { tipo: "vista", titulo: "Juicio de Ana Belén", fecha: "2027-02-18", hora: "12:00:00" },
     ]);
 
-    // Sin fecha en el documento, la tiene que poner el abogado.
     await lectura.getByRole("link", { name: /Revisar y apuntar: Preparar las pruebas/ }).click();
     await expect(lectura.getByLabel("Fecha", { exact: true })).toHaveValue("");
     await lectura.getByRole("button", { name: "Añadir" }).click();
@@ -97,7 +95,6 @@ test("de un documento que no es de ejemplo no se inventa nada", async ({ page })
 test("un juicio que ya estaba apuntado no se propone otra vez, y todo cabe", async ({ page }) => {
   await page.goto(`${ejemplo(4)}?leer=si`);
   await expect(page.getByText("Ya está en Plazos")).toBeVisible();
-  // Un correo sin expediente: se lee, pero no hay dónde apuntarlo.
   await page.goto(`${ejemplo(7)}?leer=si`);
   await expect(page.getByText(/tiene que estar en un expediente/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Revisar y apuntar/ })).toHaveCount(0);

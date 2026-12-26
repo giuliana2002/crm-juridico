@@ -8,7 +8,6 @@ import type { Fondo } from "./opciones";
 
 type Errores = NonNullable<NonNullable<EstadoPerfil>["errores"]>;
 
-/** Las opciones a un lado y, al otro, cómo queda mientras se elige. */
 export function Panel<Valores extends Record<string, string>>({
   accion,
   inicial,
@@ -19,7 +18,6 @@ export function Panel<Valores extends Record<string, string>>({
 }: {
   accion: (anterior: EstadoPerfil, formulario: FormData) => Promise<EstadoPerfil>;
   inicial: Valores;
-  /** Lo que se guarda aparte, encima del formulario. */
   antes?: React.ReactNode;
   campos: (errores: Errores) => React.ReactNode;
   fondo: (valores: Valores) => Fondo;

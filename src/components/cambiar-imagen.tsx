@@ -4,7 +4,6 @@ import { useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { reducirImagen } from "@/lib/imagen";
 
-/** Subir, cambiar o quitar una imagen. Se guarda al elegirla. */
 export function CambiarImagen({
   tipo,
   etiqueta,
@@ -15,9 +14,7 @@ export function CambiarImagen({
   tipo: "foto" | "logotipo";
   etiqueta: string;
   puesta: boolean;
-  /** Recibe la imagen en `imagen`, o nada si se quita. */
   accion: (datos: FormData) => Promise<{ error?: string }>;
-  /** Cómo se ve ahora. */
   children: React.ReactNode;
 }) {
   const selector = useRef<HTMLInputElement>(null);

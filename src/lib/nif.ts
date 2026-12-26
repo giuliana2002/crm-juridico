@@ -10,13 +10,11 @@ function controlCif(cifras: string): number {
   for (let i = 0; i < cifras.length; i++) {
     const cifra = Number(cifras[i]);
     const doble = cifra * 2;
-    // Las posiciones impares (1.ª, 3.ª…) se doblan y se suman sus dos cifras.
     suma += i % 2 === 0 ? Math.floor(doble / 10) + (doble % 10) : cifra;
   }
   return (10 - (suma % 10)) % 10;
 }
 
-/** Comprueba la letra o cifra de control de un DNI, un NIE o el NIF de una entidad (antiguo CIF). */
 export function validarNif(valor: string): boolean {
   const nif = normalizarNif(valor);
 

@@ -6,7 +6,6 @@ const admin = createClient(
   process.env.SUPABASE_SECRET_KEY!,
   { auth: { persistSession: false } },
 );
-// El de Óscar Núñez.
 const expediente = "/expedientes/e0000000-0000-4000-8000-000000000004";
 
 test("se crea un plazo, sale en Inicio y en su carpeta, se cambia, se completa y se deshace", async ({

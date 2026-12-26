@@ -18,7 +18,6 @@ export const metadata: Metadata = { title: "Inicio" };
 
 const AVISOS = 3;
 
-/** Lo más urgente, en una frase. Los plazos llegan ordenados por fecha. */
 function resumen(plazos: Plazo[]): string {
   if (plazos.length === 0) return "No hay plazos pendientes.";
   const cuantos = (estado: string) =>

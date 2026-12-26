@@ -15,7 +15,6 @@ const marca = `prueba${Date.now()}`;
 const nuevoId = () => crypto.randomUUID();
 const clienteA = nuevoId();
 const clienteB = nuevoId();
-// Un año que no usa nadie más, para poder comprobar la numeración.
 const base = { cliente_id: clienteA, titulo: marca, materia: "laboral", abierto_en: "2051-06-01" } as const;
 
 describe("expedientes", () => {

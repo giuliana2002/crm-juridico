@@ -47,7 +47,6 @@ export async function guardarFicha(
   const leidos = esquemaFicha.safeParse(Object.fromEntries(formulario));
   if (!leidos.success) return { errores: erroresPorCampo(leidos.error) };
 
-  // Los tipos generados no admiten datos vacíos en los parámetros, pero la función sí.
   const datos = leidos.data as { [Campo in keyof typeof leidos.data]: string };
   const { error } = await (await crearClienteServidor()).rpc("guardar_mi_ficha", datos);
   if (error?.code === "23505") {
@@ -63,7 +62,6 @@ export async function guardarFicha(
   return { guardado: true };
 }
 
-/** La foto llega ya reducida desde el navegador. Sin foto, se quita la que hubiera. */
 export async function cambiarFoto(formulario: FormData): Promise<{ error?: string }> {
   const perfil = await buscarPerfil();
   if (!perfil) return { error: "Vuelve a entrar para cambiar la foto." };

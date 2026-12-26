@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import type { ResumenExpediente } from "./datos";
 import { ESTADOS, FASES, MATERIAS, type Materia } from "./validacion";
 
-/** Color de cada materia; lo usan `carpeta-pestana` y `carpeta-cuerpo`. */
 export const COLOR: Record<Materia, string> = {
   laboral: "carpeta-zafiro",
   familia: "carpeta-ciruela",
@@ -16,7 +15,6 @@ export const COLOR: Record<Materia, string> = {
   otra: "carpeta-pizarra",
 };
 
-/** Carpetas apiladas como sobre una mesa. Al abrir una se cierra la anterior. */
 export function Mesa({ expedientes }: { expedientes: ResumenExpediente[] }) {
   return (
     <ul className="@container">
@@ -105,7 +103,6 @@ export function Mesa({ expedientes }: { expedientes: ResumenExpediente[] }) {
   );
 }
 
-/** Carpeta pequeña para la ficha del cliente. */
 export function CarpetaPequena({ expediente }: { expediente: ResumenExpediente }) {
   return (
     <ViewTransition name={`carpeta-${expediente.id}`} share="carpeta-abierta" default="none">

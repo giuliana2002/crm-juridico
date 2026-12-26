@@ -16,7 +16,6 @@ export async function crearClienteServidor() {
         try {
           for (const { name, value, options } of nuevas) almacen.set(name, value, options);
         } catch {
-          // Las páginas no pueden escribir cookies; de renovarlas se ocupa `proxy.ts`.
         }
       },
     },

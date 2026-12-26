@@ -6,7 +6,6 @@ import { clienteSinSesion, DESPACHO_B, entrar } from "./sesion";
 
 const marca = `prueba${Date.now()}`;
 const nuevoId = () => crypto.randomUUID();
-// El expediente de Carmen, de `npm run datos-demo`.
 const base = {
   expediente_id: "e0000000-0000-4000-8000-000000000005",
   titulo: marca,

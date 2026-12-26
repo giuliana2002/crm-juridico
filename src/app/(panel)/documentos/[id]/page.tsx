@@ -94,7 +94,6 @@ export default async function DocumentoPage({
         />
       )}
       {vista === "pdf" && (
-        // Los móviles no enseñan un PDF dentro de otra página; allí se abre aparte.
         <ViewTransition name={`documento-${documento.id}`} share="hoja-abierta" default="none">
           <iframe
             src={archivo}
@@ -104,7 +103,6 @@ export default async function DocumentoPage({
         </ViewTransition>
       )}
       {vista === "imagen" && (
-        // El enlace caduca y es privado: no puede pasar por el optimizador de imágenes.
         // eslint-disable-next-line @next/next/no-img-element
         <img src={archivo} alt={documento.nombre} className="hoja mt-7 max-w-full rounded-2xl" />
       )}

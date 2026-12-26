@@ -31,7 +31,6 @@ describe("plazos", () => {
   it.each([
     ["2026-12-20T12:00:00Z", "futuro", "En 8 días"],
     ["2026-12-21T12:00:00Z", "proximo", "En 7 días"],
-    // A las 23:29 UTC del 26 ya es día 27 en España.
     ["2026-12-26T23:29:00Z", "proximo", "Mañana"],
     ["2026-12-27T23:30:00Z", "hoy", "Hoy"],
     ["2026-12-28T22:59:00Z", "hoy", "Hoy"],

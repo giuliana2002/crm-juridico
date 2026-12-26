@@ -5,7 +5,6 @@ import type { Plazo } from "@/features/plazos/datos";
 import type { Database } from "@/lib/supabase/tipos";
 import { EJEMPLOS } from "./ejemplos";
 
-/** Sin `fecha`, la pone el abogado: la aplicación no calcula plazos. */
 export type Propuesta = Pick<Plazo, "tipo" | "titulo"> & { fecha?: string; hora?: string };
 export type Lectura = {
   resumen: string;
@@ -14,13 +13,8 @@ export type Lectura = {
   propuestas: Propuesta[];
 };
 
-/** Los documentos de ejemplo ocupan unos 2 KB. Uno mayor no se descarga para compararlo. */
 const TAMANO_EJEMPLO = 20 * 1024;
 
-/**
- * Lectura simulada: no interviene ninguna IA. Reconoce los documentos de ejemplo por su
- * contenido, aunque se hayan vuelto a subir. De cualquier otro devuelve `null`.
- */
 export async function leerDocumento(
   supabase: SupabaseClient<Database>,
   { ruta, tamano }: Pick<Documento, "ruta" | "tamano">,
@@ -34,7 +28,6 @@ export async function leerDocumento(
   return EJEMPLOS[huella] ?? null;
 }
 
-/** Siempre el mismo para la misma propuesta, así no se puede apuntar dos veces. */
 export function idPropuesta(documentoId: string, propuesta: string): string {
   const cifras = createHash("sha256").update(`${documentoId}/${propuesta}`).digest("hex");
   return cifras.replace(

@@ -9,7 +9,6 @@ import { ESTADOS, FASES, MATERIAS } from "@/features/expedientes/validacion";
 
 export const metadata: Metadata = { title: "Mi carpeta" };
 
-/** Lo que ve un cliente al entrar. */
 export default async function MiCarpetaPage() {
   const perfil = await obtenerPerfilCliente();
   const [asuntos, equipo] = await Promise.all([misAsuntos(), leerEquipo()]);

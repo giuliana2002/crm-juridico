@@ -8,7 +8,6 @@ import { Panel } from "./panel";
 
 const AUMENTO: Record<Letra, string> = { normal: "100%", grande: "115%", enorme: "130%" };
 
-/** Lo que cada cliente pone a su gusto. */
 export function FormularioManera({
   nombre,
   trato,
@@ -17,7 +16,6 @@ export function FormularioManera({
   avisarPor,
   colorDespacho,
 }: {
-  /** El nombre de pila, que es como se le llama si no dice otra cosa. */
   nombre: string;
   trato: string | null;
   letra: Letra;
@@ -69,7 +67,6 @@ export function FormularioManera({
         const aumento = AUMENTO[valores.letra as Letra];
         const actual = AUMENTO[letra];
         return (
-          // La página ya lleva el tamaño guardado: aquí solo se añade la diferencia.
           <div style={{ zoom: parseFloat(aumento) / parseFloat(actual) }}>
             <p className="font-titulo text-3xl font-medium wrap-anywhere">
               Hola, {valores.trato.trim() || nombre}

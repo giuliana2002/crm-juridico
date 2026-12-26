@@ -7,12 +7,10 @@ type Pendiente = Pick<
   "expediente_id" | "tipo" | "titulo" | "fecha" | "hora"
 >;
 export type AsuntoLlamada = Pick<ResumenExpediente, "id" | "titulo" | "fase" | "ultima"> & {
-  /** Lo más urgente, sin contar los papeles. */
   vence: Pendiente | null;
   papeles: string[];
 };
 
-/** Asuntos abiertos para contestar a una llamada, con lo más urgente primero. */
 export function resumirAsuntos(
   expedientes: Pick<ResumenExpediente, "id" | "titulo" | "fase" | "estado" | "ultima">[],
   pendientes: Pendiente[],
@@ -35,7 +33,6 @@ export function resumirAsuntos(
     .sort((a, b) => orden(a).localeCompare(orden(b)));
 }
 
-// Sin hora va al final del día; sin plazo, al final de todo.
 const cuando = ({ fecha, hora }: Pendiente) => `${fecha} ${hora ?? "24"}`;
 const orden = ({ vence }: AsuntoLlamada) => (vence ? cuando(vence) : "9999");
 

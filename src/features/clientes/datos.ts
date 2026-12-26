@@ -17,10 +17,6 @@ export type ResultadoCliente =
 const RESUMEN = "id, nombre, tipo, estado, nif, email, telefono";
 export const CLIENTES_POR_PAGINA = 50;
 
-/**
- * El `id` de un cliente nuevo lo pone el formulario al abrirse. Así, si se envía dos veces,
- * la segunda choca con la primera y no se crea otra ficha.
- */
 export async function guardarCliente(
   supabase: Supabase,
   datos: DatosCliente,
@@ -76,7 +72,6 @@ export async function buscarClientes(supabase: Supabase, texto = "", pagina = 0)
   return { clientes: data, total: count ?? 0 };
 }
 
-/** Nombre de cada cliente por su `id`, para elegir uno al abrir un expediente. */
 export async function nombresClientes(supabase: Supabase): Promise<Record<string, string>> {
   const { data, error } = await leerTodas((desde, hasta) =>
     supabase.from("clientes").select("id, nombre").order("nombre").order("id").range(desde, hasta),

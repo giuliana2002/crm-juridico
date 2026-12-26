@@ -87,7 +87,6 @@ test("cada respuesta lleva las cabeceras que protegen la sesión", async ({ requ
     const cabeceras = (await request.get(ruta)).headers();
     expect(cabeceras["x-content-type-options"], ruta).toBe("nosniff");
     expect(cabeceras["referrer-policy"], ruta).toBe("same-origin");
-    // Otra web no puede meter la aplicación dentro de un marco para engañar con un clic.
     expect(cabeceras["content-security-policy"], ruta).toContain("frame-ancestors 'self'");
     expect(cabeceras["x-powered-by"], ruta).toBeUndefined();
   }
@@ -121,7 +120,6 @@ test("si algo falla se explica en español y se puede seguir", async ({ page }) 
   await page.goto("/plazos");
   const boton = page.getByRole("button", { name: `Marcar como hecho: ${titulo}` });
   await expect(boton).toBeVisible();
-  // Otra persona lo borra mientras esta pantalla sigue abierta.
   await admin.from("plazos").delete().eq("titulo", titulo);
   await boton.click();
   await expect(page.getByRole("heading", { name: "Algo no ha ido bien" })).toBeVisible();

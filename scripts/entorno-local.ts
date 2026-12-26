@@ -1,4 +1,3 @@
-/** Escribe en `.env.local` los datos de la base de datos de pruebas de este ordenador. */
 import { execSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";

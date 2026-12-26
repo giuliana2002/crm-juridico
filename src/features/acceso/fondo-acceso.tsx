@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import fondo from "@/assets/fondo-acceso.jpg";
 
-/** Signo de párrafo en metal líquido; se desplaza un poco con el ratón. */
 export function FondoAcceso() {
   const imagen = useRef<HTMLImageElement>(null);
 

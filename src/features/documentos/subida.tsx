@@ -8,7 +8,6 @@ import { errorArchivo, tipoMime } from "./archivo";
 
 type Envio = { id: string; archivo: File; progreso: number; error?: string };
 
-/** `fetch` no informa del progreso de una subida; `XMLHttpRequest` sí. */
 function enviar(url: string, archivo: File, alAvanzar: (porcentaje: number) => void) {
   return new Promise<void>((resolver, rechazar) => {
     const peticion = new XMLHttpRequest();
@@ -31,7 +30,6 @@ export function Subida({ clienteId, expedienteId }: { clienteId: string; expedie
   const [aviso, setAviso] = useState("");
   const subiendo = envios.some((envio) => !envio.error);
 
-  // Cerrar la pestaña cortaría la subida: el navegador pregunta antes.
   useEffect(() => {
     if (!subiendo) return;
     const avisar = (evento: BeforeUnloadEvent) => evento.preventDefault();
@@ -75,7 +73,6 @@ export function Subida({ clienteId, expedienteId }: { clienteId: string; expedie
     }));
     setAviso("");
     setEnvios((lista) => [...lista, ...nuevos]);
-    // De uno en uno, para no saturar una conexión lenta.
     for (const envio of nuevos) if (!envio.error) await subir(envio);
   }
 
@@ -119,7 +116,6 @@ export function Subida({ clienteId, expedienteId }: { clienteId: string; expedie
         className="hidden"
         onChange={(evento) => {
           const archivos = [...(evento.target.files ?? [])];
-          // Permite volver a elegir el mismo archivo.
           evento.target.value = "";
           void anadir(archivos);
         }}

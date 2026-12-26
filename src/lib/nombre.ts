@@ -1,4 +1,3 @@
-/** Primeras letras de un nombre de persona. */
 export function iniciales(nombre: string): string {
   const palabras = nombre.trim().split(/\s+/);
   return palabras
@@ -7,7 +6,6 @@ export function iniciales(nombre: string): string {
     .join("");
 }
 
-/** Las de un despacho, sin contar «y», «de»… */
 export function siglas(nombre: string): string {
   const palabras = nombre
     .split(/\s+/)

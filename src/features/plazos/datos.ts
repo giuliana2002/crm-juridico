@@ -6,7 +6,6 @@ import { esquemaPlazo, type DatosPlazo, type ErroresPlazo } from "./validacion";
 
 type Supabase = SupabaseClient<Database>;
 
-/** El `id` lo pone el formulario para que enviarlo dos veces no duplique. */
 export async function guardarPlazo(
   supabase: Supabase,
   datos: DatosPlazo,
@@ -50,7 +49,6 @@ export async function completarPlazo(supabase: Supabase, id: string, hecho = tru
   }
 }
 
-/** Los pendientes, del más urgente al más lejano. Los hechos, del último al primero. */
 export async function listarPlazos(
   supabase: Supabase,
   { expedienteId, hechos = false, limite = 200 }: {

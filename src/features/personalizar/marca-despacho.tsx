@@ -2,7 +2,6 @@ import Image from "next/image";
 import { siglas } from "@/lib/nombre";
 import { cn } from "@/lib/utils";
 
-/** Logotipo de un despacho o, si no lo ha subido, sus siglas sobre su color. */
 export function Logotipo({
   id,
   nombre,

@@ -8,7 +8,6 @@ import type { MiFicha } from "./datos";
 import { Guardar } from "./formulario-perfil";
 import { Opciones } from "./opciones";
 
-/** Datos personales de un cliente. Solo el nombre es obligatorio. */
 export function FormularioFicha({ nombre, ficha }: { nombre: string; ficha: MiFicha }) {
   const [estado, accion, guardando] = useActionState(guardarFicha, null);
   const [cambiado, setCambiado] = useState(false);

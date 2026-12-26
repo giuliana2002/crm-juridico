@@ -7,7 +7,6 @@ import { hoy } from "@/lib/fechas";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { idPropuesta, leerDocumento } from "./lectura";
 
-/** Apunta el resumen en la actividad del expediente. */
 export async function guardarResumen(documentoId: string) {
   const supabase = await crearClienteServidor();
   const documento = await obtenerDocumento(supabase, documentoId);

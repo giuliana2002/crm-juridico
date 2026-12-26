@@ -14,7 +14,6 @@ type EstadoCodigo = { error?: string } | null;
 export async function empezarSegundoPaso(): Promise<EstadoAlta> {
   const supabase = await crearClienteServidor();
   const { data: lista } = await supabase.auth.mfa.listFactors();
-  // Uno que se dejó a medias impediría empezar de nuevo.
   for (const factor of lista?.all ?? []) {
     if (factor.status === "unverified") await supabase.auth.mfa.unenroll({ factorId: factor.id });
   }

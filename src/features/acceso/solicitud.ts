@@ -9,10 +9,6 @@ export type EstadoSolicitud = {
 
 const FALLO = "Ahora mismo no podemos recibirla. Vuelve a probar en un rato.";
 
-/**
- * Va del navegador a la base de datos sin pasar por el servidor: así la base de datos sabe desde
- * dónde llega y, si alguien envía muchas seguidas, solo se frena a esa persona.
- */
 export async function pedirAcceso(
   quien: "cliente" | "abogado",
   _anterior: EstadoSolicitud,

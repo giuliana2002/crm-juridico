@@ -38,8 +38,6 @@ scripts/         datos ficticios
 tests/           pruebas de permisos y recorridos en el navegador
 ```
 
-Cada parte se hizo en su rama y tiene su pull request. El porqué de cada decisión está en el [plan](docs/plan.md) y los pasos, en el [plan de implementación](docs/implementacion.md).
-
 ### Seguridad
 
 - Los permisos están en la base de datos: cada tabla comprueba el despacho de quien pregunta. Aunque fallara una pantalla, no se verían datos de otro despacho.
@@ -54,17 +52,86 @@ Cada parte se hizo en su rama y tiene su pull request. El porqué de cada decisi
 
 En un proyecto de Supabase publicado hay que activar a mano, en Authentication, Providers, Email, la opción que exige la contraseña actual para cambiarla.
 
-## Herramientas de IA
+## Cómo se ha elaborado
 
-Todo el proyecto se ha hecho con **Claude Code**, de Anthropic:
+Este proyecto es mío y lo he desarrollado trabajando con Claude Code, la herramienta de programación con IA de Anthropic, que he usado para programar, diseñar y probar más rápido. Yo decidí qué construir y en qué orden, dirigí el estilo, revisé la aplicación en cada paso y puse las reglas de trabajo.
 
-- **Planificar:** comparar tecnologías, repartir el trabajo en ramas y decidir qué dejar fuera.
+Lo hice entre el 22 y el 26 de diciembre de 2026.
+
+### 1. Planificar
+
+Antes de programar preparé con Claude un [plan](docs/plan.md) con el problema, el alcance y las ramas, y otro [de implementación](docs/implementacion.md) con los pasos y las pruebas de cada parte. Son los planes del principio: algunas cosas cambiaron después, como el portal del cliente, que al final sí entró.
+
+| Pieza | Elección | Por qué |
+| --- | --- | --- |
+| Aplicación | Next.js, React y TypeScript | Pantallas y servidor en un solo proyecto |
+| Diseño | Tailwind CSS y shadcn/ui | Componentes accesibles y fáciles de adaptar |
+| Datos, acceso y archivos | Supabase | Un solo servicio, con los permisos dentro de la base de datos |
+| Publicación | Vercel | Publica sola cada cambio que llega a `main` |
+| Pruebas | Vitest y Playwright | Reglas, permisos y recorridos completos en el navegador |
+
+Se descartaron Next.js con tres servicios separados, porque había más piezas que unir, y React con un servidor propio, porque eran dos aplicaciones que mantener. También se valoró un programa de escritorio.
+
+### 2. Construir por partes
+
+Cada parte se hizo en su rama y llegó a `main` con una pull request.
+
+| Pull requests | Qué se hizo |
+| --- | --- |
+| 1 a 3 | Base, inicio de sesión con permisos por despacho y diseño |
+| 4 a 8 | Clientes, expedientes, documentos, buscador y plazos |
+| 9 | Datos ficticios y documentación |
+| 10 a 13 | Volver desde cualquier pantalla, solicitudes e invitaciones, perfiles y personalización |
+| 14 | Prueba de la aplicación entera y arreglo de los fallos encontrados |
+| 15 a 18 | Lectura simulada de documentos, resumen para la llamada, conflicto de intereses y anotar una llamada |
+| 19 a 23 | Cambios de aspecto tras revisarla: tono, Inicio, tipografía y avisos |
+| 24 | Arreglo de los puntos débiles de la revisión de seguridad |
+
+### 3. Mis decisiones
+
+**Qué construir**
+
+- Hacer solo la web y dejar el escritorio, para centrarme en lo importante y llegar al 30 de diciembre.
+- Que el bufete controle quién entra, con códigos de invitación o solicitudes que tiene que aceptar.
+- Que el cliente pida ayuda solo con su nombre, su teléfono, una explicación breve y cuándo llamarle.
+- Dar perfil y personalización al bufete, al abogado y al cliente.
+- Simular la lectura con IA en vez de pagar una clave, y avisar de ello.
+
+**El estilo**
+
+- Los colores y el logotipo de Despachator.
+- El tono oscuro de toda la aplicación, sacado de una captura que elegí.
+- Un acceso más pequeño y refinado, con una animación sutil.
+- Un Inicio más formal, parecido al de Odoo, sin menú abajo y con lo urgente en una tarjeta pequeña.
+- La tipografía IBM Plex Sans, elegida entre tres.
+- Transiciones suaves entre pantallas.
+
+**La revisión y las pruebas**
+
+- Usar la aplicación a mano y señalar lo que no funcionaba bien, como las pantallas sin forma de volver atrás.
+- Pedir pruebas de toda la aplicación, parte por parte.
+- No cambiar nunca una prueba para que pase: si falla, se arregla la aplicación.
+- Atacar la web antes de entregarla y elegir qué se arreglaba primero.
+
+### 4. Para qué he usado Claude
+
+- **Planificar:** comparar tecnologías, repartir el trabajo en ramas y proponer qué dejar fuera.
 - **Diseñar:** estudiar otros programas para despachos y preparar una maqueta, corregida varias veces antes de programar.
 - **Programar:** escribir el código, las tablas y los permisos.
-- **Comprobar:** escribir y ejecutar las pruebas, y revisar capturas de cada pantalla en ordenador y móvil.
+- **Comprobar:** escribir y ejecutar las pruebas, revisar capturas en ordenador y móvil y buscar fallos de seguridad.
 - **Datos y textos:** inventar los datos de prueba y redactar esta documentación.
 
-Las decisiones de alcance, plazos y diseño las ha tomado Giuliana. La aplicación publicada no envía datos a ninguna IA.
+La aplicación publicada no envía datos a ninguna IA.
+
+### 5. Probar
+
+Hay 79 pruebas de reglas, 91 de permisos y 132 recorridos en el navegador, entre ordenador y móvil. GitHub las ejecuta todas en cada pull request.
+
+Las de permisos entran como distintos usuarios e intentan leer o cambiar lo que no les toca. Así se comprueba la base de datos, y no solo lo que enseñan las pantallas.
+
+### 6. Revisar la seguridad
+
+Antes de entregarla se atacó una copia local como lo haría alguien de fuera, y se buscaron claves en el repositorio y en la web publicada. Nadie vio datos de otro despacho ni apareció ninguna clave secreta, pero salieron diez puntos débiles. Se arreglaron los cuatro primeros: el cambio de contraseña, los intentos sin límite, las solicitudes falsas y el código ajeno en la página. Los demás están en [Mejoras pendientes](#mejoras-pendientes).
 
 ### Lectura de documentos, simulada
 
@@ -79,6 +146,14 @@ Lo demás funciona de verdad: revisar cada propuesta, apuntarla en Plazos y guar
 - Quitar un documento subido por error. Hoy no se puede.
 - Reanudar subidas grandes si se corta la conexión. Hoy se reintentan desde el principio.
 - Buscar dentro del texto de los documentos.
+- Seguridad:
+  - Una sesión robada puede servir hasta una hora después de salir.
+  - Todos los abogados de un despacho ven todos sus asuntos, y no queda registro de quién consulta qué.
+  - Se puede anotar un cambio de fase con una fecha pasada.
+  - No se comprueba que el contenido de un archivo sea del tipo que dice.
+  - Un cliente puede averiguar si un NIF ya está en el despacho.
+  - Se puede crear una cuenta sin código y con una contraseña fácil, aunque no ve nada.
+- Dos pruebas del navegador fallan a veces cuando coinciden con otras que usan los mismos datos.
 
 La aplicación no calcula plazos procesales: la fecha la pone el abogado.
 

@@ -4,17 +4,14 @@ import { politicaDeContenido } from "@/lib/politica";
 import { cookieOptions } from "./cookies";
 import { supabaseClave, supabaseUrl } from "./entorno";
 
-/** Se abren sin cuenta. */
 const PUBLICAS = ["/login", "/pedir-acceso", "/registro", "/confirmar"];
 
-/** Renueva la sesión y manda a `/login` a quien no la tenga. */
 export async function actualizarSesion(request: NextRequest) {
   const politica = politicaDeContenido(
     Buffer.from(crypto.randomUUID()).toString("base64"),
     supabaseUrl,
     process.env.NODE_ENV === "development",
   );
-  // Next.js lee el pase de la petición y lo pone en sus programas.
   request.headers.set("Content-Security-Policy", politica);
   const seguir = () => {
     const nueva = NextResponse.next({ request });
@@ -37,12 +34,9 @@ export async function actualizarSesion(request: NextRequest) {
     },
   });
 
-  // Tiene que ir justo después de crear el cliente: comprueba la sesión y la renueva.
   const { data } = await supabase.auth.getClaims();
   const { pathname, search } = request.nextUrl;
   if (data?.claims || PUBLICAS.includes(pathname)) return respuesta;
-  // Al guardar un formulario, una redirección rompería la página y se perdería lo escrito.
-  // Se deja pasar: la base de datos no guarda nada sin sesión y el formulario lo explica.
   if (request.method === "POST" && request.headers.has("next-action")) return respuesta;
 
   const login = new URL("/login", request.url);

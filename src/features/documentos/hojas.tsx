@@ -6,7 +6,6 @@ import { formatearTamano, nombreTipo } from "./archivo";
 import type { Documento } from "./datos";
 import { Subida } from "./subida";
 
-/** Documentos como hojas de papel. Con `origen` se indica de quién es cada una. */
 export function Hojas({
   documentos,
   origen = false,
@@ -54,7 +53,6 @@ export function Hojas({
   );
 }
 
-/** Subida y listado de los documentos de un cliente o de un expediente. */
 export function Documentos({
   documentos,
   total,

@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 const CAJA =
   "w-full rounded-xl border border-input bg-white px-4 text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive md:text-lg";
 
-/** Conserva lo escrito si el servidor devuelve errores y lleva el foco al primero. */
 export function Formulario({
   accion,
   estado,
@@ -31,7 +30,6 @@ export function Formulario({
       ref={formulario}
       action={accion}
       noValidate
-      // Sin esto, React vacía el formulario al terminar, también cuando hay errores.
       onSubmit={(evento) => {
         evento.preventDefault();
         const datos = new FormData(evento.currentTarget);

@@ -18,7 +18,6 @@ const PILAS: Record<Orden, (keyof typeof EJEMPLOS)[]> = {
   materia: ["despido", "salarios", "divorcio"],
 };
 
-/** Lo que cada persona del despacho ve a su gusto. No cambia nada para las demás. */
 export function FormularioEspacio({
   fondo,
   orden,

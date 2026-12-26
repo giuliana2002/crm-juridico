@@ -23,7 +23,6 @@ export const esquemaDespacho = z.object({
 export const esquemaManera = z.object({
   trato: opcional(80, "Es demasiado largo."),
   letra: z.enum(claves(LETRAS)),
-  // «El del despacho» llega vacío.
   fondo: z.union([z.literal(""), fondo]).transform((valor) => valor || null),
   avisar_por: z
     .enum(claves(CANALES))

@@ -6,7 +6,6 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useTransition } from "react";
 
-/** Busca mientras se escribe y deja el texto en la dirección, en `?q=`. */
 export function Buscador({
   ruta,
   etiqueta,

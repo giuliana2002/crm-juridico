@@ -3,7 +3,6 @@ import { COLOR_PRESENCIA, type Presencia } from "@/features/perfiles/presencia";
 import { iniciales } from "@/lib/nombre";
 import { cn } from "@/lib/utils";
 
-/** Foto de una persona o, si no la tiene, sus iniciales. Es un adorno: el nombre va al lado. */
 export function Foto({
   id,
   nombre,
@@ -21,7 +20,6 @@ export function Foto({
     <span aria-hidden className={cn("relative block size-22 shrink-0 text-2xl", className)}>
       {fotoEn ? (
         <Image
-          // La fecha cambia con cada foto: así nunca se ve la anterior.
           src={`/fotos/${id}?v=${Date.parse(fotoEn)}`}
           alt=""
           width={176}

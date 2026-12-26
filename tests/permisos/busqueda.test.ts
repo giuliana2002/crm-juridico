@@ -2,7 +2,6 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { buscarTodo } from "@/features/busqueda/datos";
 import { entrar } from "./sesion";
 
-/** Usa los datos de `npm run datos-demo`. */
 describe("búsqueda general", () => {
   let a: Awaited<ReturnType<typeof entrar>>;
   let b: typeof a;

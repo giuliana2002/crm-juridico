@@ -6,20 +6,17 @@ import { esquemaPlazo } from "@/features/plazos/validacion";
 import type { Database } from "@/lib/supabase/tipos";
 import { erroresPorCampo } from "@/lib/validacion";
 
-/** Cada campo se llama igual que en el formulario, para enseñar el error junto a él. */
 export type DatosLlamada = {
   id: string;
   tarea_id: string;
   llamada_expediente: string;
   llamada_texto: string;
-  /** Lo siguiente que hay que hacer es opcional: sin texto ni fecha, solo se apunta la llamada. */
   llamada_tarea?: string;
   llamada_fecha?: string;
   llamada_tipo?: string;
 };
 export type ErroresLlamada = Partial<Record<keyof DatosLlamada | "general", string>>;
 
-/** Los `id` los pone el formulario para que enviarlo dos veces no duplique nada. */
 export async function registrarLlamada(
   supabase: SupabaseClient<Database>,
   datos: DatosLlamada,
@@ -42,7 +39,6 @@ export async function registrarLlamada(
     fecha: datos.llamada_fecha ?? "",
   };
 
-  // Se comprueban las dos antes de guardar ninguna.
   const revisiones = [
     esquemaActuacion.safeParse(llamada),
     ...(conTarea ? [esquemaPlazo.safeParse(tarea)] : []),

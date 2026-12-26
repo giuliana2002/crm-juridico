@@ -20,7 +20,6 @@ export function fechaYHora({ fecha, hora }: Pick<Plazo, "fecha" | "hora">) {
   return formatearFecha(fecha) + (hora ? `, ${hora.slice(0, 5)}` : "");
 }
 
-/** Pendientes por urgencia. Con `conExpediente` dice a qué carpeta pertenece cada uno. */
 export function PlazosPendientes({
   plazos,
   conExpediente = false,
@@ -53,7 +52,6 @@ export function PlazosPendientes({
   });
 }
 
-/** Botón que despliega el formulario para añadir. */
 export function Anadir({ children }: { children: React.ReactNode }) {
   return (
     <details className="despliega">
